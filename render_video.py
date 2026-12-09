@@ -1,14 +1,11 @@
 """Step 2: High-pacing HyperFrames 9:16 motion-graphics renderer for Mentskool.
 
-1. Synthesizes voiceover WAV via Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`) using `tts_script`
-   (or reuses existing WAV when re-rendering).
-2. Runs local faster-whisper (`D:\\Ai-editing\\skills\\transcribe.py`) to extract exact speech
-   timestamps, and aligns clean Roman-script English/Hinglish captions (never Urdu/Arabic).
-3. Builds a fast-paced 1080x1920 (9:16, 30fps) HyperFrames + GSAP motion-graphics project:
-   - Mentskool official brand palette (#f8fafc, #0f172a, #10b981, #14b8a6)
-   - Animated SVG ring gauges, multi-bar charts, checklists, & kinetic typography every ~4s
-   - Engaging word-highlighted creator captions inside Instagram-safe margins
-4. Renders via HyperFrames CLI into D:\\export\\mentool\\<slug>.mp4.
+Matches reference style (ig-reel-1 / ig-reel-2):
+- Warm cream light canvas (#FAF8F3) with Mentskool Emerald (#10b981 / #059669) & Teal (#14b8a6)
+- Bold, short, animated Main Heading banner in the opening seconds
+- Progressive word-by-word reveal captions synced to exact Whisper `--language en` word timestamps
+- Fast-paced SVG/GSAP motion-graphic cards (ring gauges, bar charts, checklists) in the lower card
+- Renders via HyperFrames CLI into D:\\export\\mentool\\<slug>.mp4
 """
 
 from __future__ import annotations
@@ -17,6 +14,7 @@ import base64
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import wave
@@ -72,50 +70,68 @@ def synthesize_tts_wav(tts_text: str, out_wav: Path) -> Path:
     return out_wav
 
 
-def _align_clean_script_to_timestamps(
-    script: str, raw_segments: list[dict[str, Any]], duration: float
-) -> list[dict[str, Any]]:
-    """Map clean Roman-script English/Hinglish words onto real Whisper speech timestamps."""
-    words = script.split()
-    if not words:
-        return []
-    start_t = float(raw_segments[0]["start"]) if raw_segments else 0.15
-    end_t = float(raw_segments[-1]["end"]) if raw_segments else max(duration - 0.25, 1.0)
-    span = max(end_t - start_t, 1.0)
-    groups = [words[i : i + 3] for i in range(0, len(words), 3)]
-    step = span / len(groups)
-    return [
-        {"start": round(start_t + i * step, 2), "end": round(start_t + (i + 1) * step, 2), "words": grp}
-        for i, grp in enumerate(groups)
-    ]
+def _fix_caption_acronyms(word: str) -> str:
+    """Restore proper uppercase for JEE, NEET, PYQ, IIT, AIIMS in Whisper output."""
+    cleaned = re.sub(r"\bjee\b", "JEE", word, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bneet\b", "NEET", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bpyq\b", "PYQ", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\biit\b", "IIT", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\baiims\b", "AIIMS", cleaned, flags=re.IGNORECASE)
+    return cleaned
 
 
-def transcribe_audio_segments(
-    wav_path: Path, ai_editing_dir: Path, out_dir: Path, clean_script: str = "", duration: float = 40.0
-) -> list[dict[str, Any]]:
-    """Run local faster-whisper transcribe.py and return clean Roman-script timed caption groups."""
+def transcribe_word_groups(wav_path: Path, ai_editing_dir: Path, out_dir: Path, duration: float) -> list[dict[str, Any]]:
+    """Run transcribe.py with --language en to get exact per-word Roman-script timestamps."""
     transcribe_script = ai_editing_dir / "skills" / "transcribe.py"
     out_dir.mkdir(parents=True, exist_ok=True)
     if transcribe_script.exists():
         subprocess.run(
-            ["python", str(transcribe_script), str(wav_path), "--model", "base", "--out-dir", str(out_dir)],
+            [
+                "python",
+                str(transcribe_script),
+                str(wav_path),
+                "--model",
+                "base",
+                "--language",
+                "en",
+                "--out-dir",
+                str(out_dir),
+            ],
             check=False,
         )
 
     json_path = out_dir / f"{wav_path.stem}.transcript.json"
-    raw_segments: list[dict[str, Any]] = []
-    if json_path.exists():
-        data = json.loads(json_path.read_text(encoding="utf-8"))
-        raw_segments = data.get("segments", [])
+    if not json_path.exists():
+        return []
 
-    # Always align clean Roman-script words so Hinglish never turns into Urdu/Arabic
-    if clean_script.strip():
-        return _align_clean_script_to_timestamps(clean_script, raw_segments, duration)
+    data = json.loads(json_path.read_text(encoding="utf-8"))
+    words: list[dict[str, Any]] = []
+    for seg in data.get("segments", []):
+        for w in seg.get("words") or []:
+            txt = _fix_caption_acronyms(str(w.get("word", "")).strip())
+            if txt:
+                words.append({"text": txt, "start": float(w["start"]), "end": float(w["end"])})
 
-    return [
-        {"start": round(float(s["start"]), 2), "end": round(float(s["end"]), 2), "words": str(s["text"]).split()}
-        for s in raw_segments
-    ]
+    if not words:
+        return []
+
+    # Group into crisp 4-5 word phrases (like ig-reel-1 / ig-reel-2) while keeping exact per-word start times
+    groups: list[dict[str, Any]] = []
+    buf: list[dict[str, Any]] = []
+    for i, w in enumerate(words):
+        buf.append(w)
+        is_end = len(buf) >= 5 or w["text"].endswith((".", "!", "?", ",")) or i == len(words) - 1
+        if is_end:
+            next_start = words[i + 1]["start"] if i + 1 < len(words) else duration
+            groups.append(
+                {
+                    "start": round(buf[0]["start"], 2),
+                    "end": round(min(max(buf[-1]["end"] + 0.15, buf[0]["start"] + 0.4), next_start), 2),
+                    "words": buf,
+                }
+            )
+            buf = []
+    return groups
 
 
 def _normalize_beat(beat: Any, idx: int) -> dict[str, Any]:
@@ -157,7 +173,7 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
           </div>
         </div>
         """
-        tween = f'tl.to("#ring-{idx}", {{ attr: {{ "stroke-dashoffset": {target_offset} }}, duration: 0.75, ease: "power3.out" }}, __START__ + 0.15);'
+        tween = f'tl.to("#ring-{idx}", {{ attr: {{ "stroke-dashoffset": {target_offset} }}, duration: 0.7, ease: "power3.out" }}, __START__ + 0.12);'
         return graphic, tween
 
     if vtype in ("bar_chart", "comparison"):
@@ -176,11 +192,10 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
         """
         tween = (
             f'tl.fromTo(["#b1-{idx}", "#b2-{idx}", "#b3-{idx}"], {{ scaleY: 0, transformOrigin: "bottom center" }}, '
-            f'{{ scaleY: 1, duration: 0.55, stagger: 0.1, ease: "back.out(1.4)" }}, __START__ + 0.15);'
+            f'{{ scaleY: 1, duration: 0.5, stagger: 0.09, ease: "back.out(1.4)" }}, __START__ + 0.12);'
         )
         return graphic, tween
 
-    # checklist
     graphic = f"""
     <div class="check-layout">
       <div class="metric-tag">{label}</div>
@@ -193,8 +208,8 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
     </div>
     """
     tween = (
-        f'tl.fromTo("#chk-{idx}", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }}, __START__ + 0.18);'
-        f'tl.fromTo("#bar-{idx}", {{ scaleX: 0, transformOrigin: "left center" }}, {{ scaleX: 1, duration: 0.55, ease: "power2.out" }}, __START__ + 0.25);'
+        f'tl.fromTo("#chk-{idx}", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }}, __START__ + 0.14);'
+        f'tl.fromTo("#bar-{idx}", {{ scaleX: 0, transformOrigin: "left center" }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, __START__ + 0.22);'
     )
     return graphic, tween
 
@@ -207,7 +222,7 @@ def _build_hyperframes_project(
     caption_groups: list[dict[str, Any]],
     ai_editing_dir: Path,
 ) -> None:
-    """Create a fast-paced 1080x1920 Mentskool HyperFrames + GSAP motion-graphics project."""
+    """Create a 1080x1920 Mentskool HyperFrames project with progressive word captions & bold heading."""
     if build_dir.exists():
         shutil.rmtree(build_dir)
     assets_dir = build_dir / "assets"
@@ -241,42 +256,40 @@ def _build_hyperframes_project(
     raw_beats = content.get("visual_beats") or [content.get("hook", "")]
     beats = [_normalize_beat(b, i) for i, b in enumerate(raw_beats)]
     exam_tag = html.escape(f"{content.get('exam', 'JEE / NEET')} • {content.get('segment', '2027')}")
-    hook_text = html.escape(content.get("hook", ""))
+    short_heading = html.escape(" ".join(str(content.get("topic", "JEE & NEET 2027")).split()[:7]))
 
-    hook_dur = min(3.4, duration * 0.12)
+    heading_dur = min(4.5, duration * 0.16)
     cta_dur = min(3.2, duration * 0.11)
-    beats_window = max(duration - hook_dur - cta_dur, 4.0)
+    beats_window = max(duration - cta_dur, 4.0)
     per_beat = round(beats_window / max(len(beats), 1), 2)
 
     scene_html: list[str] = []
     tweens: list[str] = []
 
-    # Ambient background motion
-    tweens.append(f'tl.to("#orb-1", {{ x: 60, y: 80, scale: 1.15, duration: {duration:.2f}, ease: "sine.inOut" }}, 0);')
-    tweens.append(f'tl.to("#orb-2", {{ x: -50, y: -60, scale: 1.12, duration: {duration:.2f}, ease: "sine.inOut" }}, 0);')
+    tweens.append(f'tl.to("#orb-1", {{ x: 50, y: 70, scale: 1.12, duration: {duration:.2f}, ease: "sine.inOut" }}, 0);')
+    tweens.append(f'tl.to("#orb-2", {{ x: -45, y: -55, scale: 1.1, duration: {duration:.2f}, ease: "sine.inOut" }}, 0);')
 
-    # 1. Hook Hero
+    # Bold, short animated Main Heading banner in opening seconds (0 -> 4.5s)
     scene_html.append(
         f"""
-        <div id="scene-hook" class="clip scene-wrap" data-start="0" data-duration="{hook_dur:.2f}" data-track-index="1">
-          <div id="hook-inner" class="card hero-card">
-            <div class="badge">MENTSKOOL • {exam_tag}</div>
-            <h1 class="hero-title">{hook_text}</h1>
-            <div class="accent-bar"></div>
+        <div id="main-heading" class="clip heading-wrap" data-start="0" data-duration="{heading_dur:.2f}" data-track-index="1">
+          <div id="heading-in" class="heading-banner">
+            <span class="heading-kicker">{exam_tag}</span>
+            <h1 class="heading-text">{short_heading}</h1>
           </div>
         </div>
         """
     )
     tweens.append(
         f"""
-        tl.fromTo("#hook-inner", {{ y: 50, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.6)" }}, 0.04);
-        tl.to("#hook-inner", {{ y: -28, opacity: 0, scale: 0.97, duration: 0.22, ease: "power2.in" }}, {max(hook_dur - 0.25, 0.5):.2f});
+        tl.fromTo("#heading-in", {{ y: -24, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }}, 0.04);
+        tl.to("#heading-in", {{ y: -16, opacity: 0, duration: 0.25, ease: "power2.in" }}, {max(heading_dur - 0.28, 0.5):.2f});
         """
     )
 
-    # 2. Fast-paced SVG/GSAP Motion Graphic Beats
+    # Lower rounded motion-graphic cards (fast-paced ~3.5-4.5s each)
     for idx, beat in enumerate(beats):
-        st = round(hook_dur + idx * per_beat, 2)
+        st = round(idx * per_beat, 2)
         dur = round(per_beat if idx < len(beats) - 1 else max(duration - cta_dur - st, 1.5), 2)
         inner_graphic, extra_tween = _render_visual_graphic(beat, idx)
         scene_html.append(
@@ -284,7 +297,7 @@ def _build_hyperframes_project(
             <div id="scene-beat-{idx}" class="clip scene-wrap" data-start="{st:.2f}" data-duration="{dur:.2f}" data-track-index="1">
               <div id="beat-inner-{idx}" class="card beat-card">
                 <div class="beat-meta">
-                  <span class="step-pill">0{idx + 1}</span>
+                  <span class="step-pill">{idx + 1:02d}</span>
                   <span class="exam-mini">{exam_tag}</span>
                 </div>
                 {inner_graphic}
@@ -294,14 +307,14 @@ def _build_hyperframes_project(
         )
         tweens.append(
             f"""
-            tl.fromTo("#beat-inner-{idx}", {{ y: 40, opacity: 0, scale: 0.96 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.3)" }}, {st:.2f});
+            tl.fromTo("#beat-inner-{idx}", {{ y: 36, opacity: 0, scale: 0.97 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.3)" }}, {st:.2f});
             {extra_tween.replace("__START__", f"{st:.2f}")}
-            tl.to("#beat-inner-{idx}", {{ y: -24, opacity: 0, duration: 0.2, ease: "power2.in" }}, {max(st + dur - 0.22, st + 0.4):.2f});
+            tl.to("#beat-inner-{idx}", {{ y: -20, opacity: 0, duration: 0.18, ease: "power2.in" }}, {max(st + dur - 0.2, st + 0.4):.2f});
             """
         )
 
-    # 3. Mentskool CTA
-    cta_start = round(max(duration - cta_dur, hook_dur + 1.0), 2)
+    # Mentskool CTA card at end
+    cta_start = round(max(duration - cta_dur, 2.0), 2)
     scene_html.append(
         f"""
         <div id="scene-cta" class="clip scene-wrap" data-start="{cta_start:.2f}" data-duration="{max(duration - cta_start, 1.0):.2f}" data-track-index="1">
@@ -314,30 +327,31 @@ def _build_hyperframes_project(
         """
     )
     tweens.append(
-        f'tl.fromTo("#cta-inner", {{ y: 40, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.5)" }}, {cta_start:.2f});'
+        f'tl.fromTo("#cta-inner", {{ y: 36, opacity: 0, scale: 0.95 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.5)" }}, {cta_start:.2f});'
     )
 
-    # 4. Engaging Creator-Style Highlighted Captions (Roman Hinglish/English)
+    # Progressive word-by-word reveal captions (exact Whisper word timestamps, ig-reel-1 / ig-reel-2 look)
     cap_html: list[str] = []
-    for idx, ch in enumerate(caption_groups):
-        c_start = max(0.0, float(ch["start"]))
-        c_end = max(c_start + 0.25, float(ch["end"]))
-        c_dur = round(min(c_end - c_start, duration - c_start), 2)
-        words_list = ch.get("words") or []
-        if c_dur <= 0.05 or not words_list:
-            continue
-        # Highlight the focal (last or middle) word in Emerald
-        hi_idx = len(words_list) // 2
-        spans = "".join(
-            f'<span class="{"cap-hi" if wi == hi_idx else ""}">{html.escape(w)}</span> '
-            for wi, w in enumerate(words_list)
-        )
+    emphasis_re = re.compile(r"^(JEE|NEET|IIT|AIIMS|PYQ|100%|99%|NCERT|\d+[+%a-zA-Z]*)$", re.IGNORECASE)
+    for g_idx, grp in enumerate(caption_groups):
+        g_start = max(0.0, float(grp["start"]))
+        g_dur = round(max(float(grp["end"]) - g_start, 0.3), 2)
+        word_spans: list[str] = []
+        for w_idx, w in enumerate(grp["words"]):
+            wid = f"w-{g_idx}-{w_idx}"
+            is_emph = bool(emphasis_re.match(w["text"].strip(".,!?")))
+            cls = "cap-w cap-emph" if is_emph else "cap-w"
+            word_spans.append(f'<span id="{wid}" class="{cls}">{html.escape(w["text"])}</span>')
+            w_time = round(max(float(w["start"]), g_start), 2)
+            target_color = "#059669" if is_emph else "#0f172a"
+            tweens.append(
+                f'tl.fromTo("#{wid}", {{ opacity: 0.25, color: "#94a3b8", scale: 0.96 }}, '
+                f'{{ opacity: 1, color: "{target_color}", scale: 1, duration: 0.1, ease: "back.out(1.6)" }}, {w_time:.2f});'
+            )
+
         cap_html.append(
-            f'<div id="cap-{idx}" class="clip cap-wrap" data-start="{c_start:.2f}" data-duration="{c_dur:.2f}" data-track-index="2">'
-            f'<div id="cap-in-{idx}" class="cap-pill">{spans.strip()}</div></div>'
-        )
-        tweens.append(
-            f'tl.fromTo("#cap-in-{idx}", {{ y: 14, opacity: 0, scale: 0.9 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.12, ease: "back.out(1.8)" }}, {c_start:.2f});'
+            f'<div id="cap-{g_idx}" class="clip cap-wrap" data-start="{g_start:.2f}" data-duration="{g_dur:.2f}" data-track-index="2">'
+            f'<div class="cap-stage">{" ".join(word_spans)}</div></div>'
         )
 
     index_html = f"""<!doctype html>
@@ -348,7 +362,7 @@ def _build_hyperframes_project(
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
   <style>
     :root {{
-      --ground: #f8fafc; --ink: #0f172a; --muted: #475569;
+      --ground: #faf8f3; --ink: #0f172a; --muted: #475569;
       --emerald: #10b981; --emerald-dark: #059669; --teal: #14b8a6; --soft: #ecfdf5;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -356,8 +370,8 @@ def _build_hyperframes_project(
     #root {{ position: relative; width: 100%; height: 100%; }}
     .bg-grid {{
       position: absolute; inset: 0;
-      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
       background-size: 64px 64px;
     }}
     .orb {{ position: absolute; border-radius: 999px; opacity: 0.22; }}
@@ -365,57 +379,65 @@ def _build_hyperframes_project(
     #orb-2 {{ width: 480px; height: 480px; bottom: 220px; right: -120px; background: radial-gradient(circle, var(--teal) 0%, transparent 70%); }}
     .bg-watermark {{ position: absolute; inset: 0; {watermark_css} }}
     .top-brand {{
-      position: absolute; top: 145px; left: 96px; right: 96px;
+      position: absolute; top: 135px; left: 96px; right: 96px;
       display: flex; justify-content: space-between; align-items: center;
     }}
     .brand-logo {{ font-size: 36px; font-weight: 900; color: var(--ink); letter-spacing: -0.03em; }}
     .brand-logo span {{ color: var(--emerald-dark); }}
-    .brand-tag {{ font-size: 24px; font-weight: 700; color: var(--emerald-dark); background: var(--soft); padding: 10px 22px; border-radius: 999px; border: 2px solid #a7f3d0; }}
+    .brand-tag {{ font-size: 23px; font-weight: 700; color: var(--emerald-dark); background: var(--soft); padding: 10px 22px; border-radius: 999px; border: 2px solid #a7f3d0; }}
+    .heading-wrap {{ position: absolute; top: 230px; left: 96px; right: 96px; }}
+    .heading-banner {{
+      background: #ffffff; border: 2px solid #a7f3d0; border-radius: 26px; padding: 24px 32px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
+    }}
+    .heading-kicker {{ display: inline-block; font-size: 20px; font-weight: 800; color: var(--emerald-dark); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }}
+    .heading-text {{ font-size: 46px; line-height: 1.15; font-weight: 900; color: var(--ink); letter-spacing: -0.03em; }}
+    .cap-wrap {{
+      position: absolute; top: 470px; left: 96px; right: 96px; height: 240px;
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .cap-stage {{
+      text-align: center; font-size: 56px; line-height: 1.24; font-weight: 800; letter-spacing: -0.025em;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px;
+    }}
+    .cap-w {{ display: inline-block; color: #94a3b8; opacity: 0.25; }}
+    .cap-emph {{ font-weight: 900; }}
     .scene-wrap {{
-      position: absolute; top: 270px; left: 90px; right: 90px; height: 950px;
+      position: absolute; top: 760px; left: 90px; right: 90px; height: 760px;
       display: flex; align-items: center; justify-content: center;
     }}
     .card {{
-      width: 100%; background: rgba(255, 255, 255, 0.96); border: 2px solid #e2e8f0; border-radius: 36px;
-      padding: 52px 50px; box-shadow: 0 26px 64px rgba(15, 23, 42, 0.09);
+      width: 100%; background: rgba(255, 255, 255, 0.97); border: 2px solid #e2e8f0; border-radius: 34px;
+      padding: 46px 46px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
     }}
     .badge {{
-      display: inline-block; font-size: 24px; font-weight: 800; letter-spacing: 0.06em;
-      color: var(--emerald-dark); background: var(--soft); padding: 12px 24px; border-radius: 999px; margin-bottom: 28px;
+      display: inline-block; font-size: 23px; font-weight: 800; letter-spacing: 0.06em;
+      color: var(--emerald-dark); background: var(--soft); padding: 10px 22px; border-radius: 999px; margin-bottom: 22px;
     }}
-    .hero-title {{ font-size: 62px; line-height: 1.14; font-weight: 900; color: var(--ink); letter-spacing: -0.03em; }}
-    .accent-bar {{ width: 150px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--teal)); margin-top: 34px; }}
-    .beat-meta {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }}
-    .step-pill {{ font-size: 24px; font-weight: 800; color: #fff; background: var(--emerald-dark); padding: 10px 22px; border-radius: 999px; }}
-    .exam-mini {{ font-size: 24px; font-weight: 700; color: var(--muted); }}
-    .metric-tag {{ font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald-dark); margin-bottom: 12px; }}
-    .beat-head {{ font-size: 48px; line-height: 1.16; font-weight: 800; color: var(--ink); margin-bottom: 16px; letter-spacing: -0.02em; }}
-    .beat-sub {{ font-size: 34px; line-height: 1.32; font-weight: 600; color: var(--muted); }}
-    .stat-layout {{ display: flex; align-items: center; gap: 38px; }}
-    .ring-svg {{ width: 210px; height: 210px; flex-shrink: 0; }}
-    .bars-grid {{ display: flex; align-items: flex-end; gap: 28px; height: 220px; margin-top: 34px; padding-top: 16px; }}
+    .beat-meta {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }}
+    .step-pill {{ font-size: 23px; font-weight: 800; color: #fff; background: var(--emerald-dark); padding: 8px 20px; border-radius: 999px; }}
+    .exam-mini {{ font-size: 23px; font-weight: 700; color: var(--muted); }}
+    .metric-tag {{ font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald-dark); margin-bottom: 10px; }}
+    .beat-head {{ font-size: 44px; line-height: 1.15; font-weight: 800; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.02em; }}
+    .beat-sub {{ font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--muted); }}
+    .stat-layout {{ display: flex; align-items: center; gap: 34px; }}
+    .ring-svg {{ width: 200px; height: 200px; flex-shrink: 0; }}
+    .bars-grid {{ display: flex; align-items: flex-end; gap: 26px; height: 210px; margin-top: 28px; padding-top: 12px; }}
     .bar-col {{ flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: var(--muted); }}
     .bar-track {{ width: 100%; flex: 1; background: #f1f5f9; border-radius: 16px; display: flex; align-items: flex-end; overflow: hidden; padding: 6px; }}
     .bar-v {{ width: 100%; border-radius: 12px; }}
     .muted-bar {{ background: #94a3b8; }}
     .teal-bar {{ background: var(--teal); }}
     .em-bar {{ background: linear-gradient(180deg, var(--emerald), var(--emerald-dark)); }}
-    .check-item {{ display: flex; align-items: center; gap: 18px; background: var(--soft); padding: 22px 26px; border-radius: 20px; font-size: 32px; font-weight: 700; color: var(--ink); margin: 18px 0 28px; }}
-    .chk-dot {{ width: 44px; height: 44px; border-radius: 999px; background: var(--emerald-dark); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }}
-    .metric-row {{ display: flex; align-items: center; gap: 20px; }}
+    .check-item {{ display: flex; align-items: center; gap: 18px; background: var(--soft); padding: 20px 24px; border-radius: 20px; font-size: 30px; font-weight: 700; color: var(--ink); margin: 16px 0 24px; }}
+    .chk-dot {{ width: 42px; height: 42px; border-radius: 999px; background: var(--emerald-dark); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }}
+    .metric-row {{ display: flex; align-items: center; gap: 18px; }}
     .metric-track {{ flex: 1; height: 16px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
     .metric-fill {{ height: 100%; background: linear-gradient(90deg, var(--emerald), var(--teal)); border-radius: 999px; }}
-    .metric-pct {{ font-size: 24px; font-weight: 800; color: var(--emerald-dark); }}
+    .metric-pct {{ font-size: 23px; font-weight: 800; color: var(--emerald-dark); }}
     .cta-card {{ background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%); border-color: #6ee7b7; }}
-    .cta-title {{ font-size: 54px; line-height: 1.18; font-weight: 900; color: var(--ink); margin-bottom: 20px; }}
-    .cta-sub {{ font-size: 32px; font-weight: 700; color: var(--emerald-dark); }}
-    .cap-wrap {{ position: absolute; bottom: 320px; left: 96px; right: 96px; display: flex; justify-content: center; }}
-    .cap-pill {{
-      background: #0f172a; color: #ffffff; font-size: 46px; font-weight: 900;
-      line-height: 1.22; text-align: center; padding: 20px 36px; border-radius: 24px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25); letter-spacing: -0.01em;
-    }}
-    .cap-hi {{ color: #34d399; }}
+    .cta-title {{ font-size: 50px; line-height: 1.16; font-weight: 900; color: var(--ink); margin-bottom: 18px; }}
+    .cta-sub {{ font-size: 30px; font-weight: 700; color: var(--emerald-dark); }}
     .progress-track {{ position: absolute; bottom: 180px; left: 96px; right: 96px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
     #global-progress {{ width: 100%; height: 100%; background: linear-gradient(90deg, var(--emerald), var(--teal)); transform-origin: left center; }}
   </style>
@@ -472,16 +494,10 @@ def render_mentool_video(
 
     if status_cb:
         status_cb("tts_voiceover", "done", f"Voiceover ready -> {wav_path}")
-        status_cb("video_render", "running", "Transcribing captions & building HyperFrames 9:16 project...")
+        status_cb("video_render", "running", "Transcribing word timestamps & building HyperFrames 9:16...")
 
     duration = get_wav_duration(wav_path)
-    caption_groups = transcribe_audio_segments(
-        wav_path,
-        ai_editing_dir,
-        export_dir / "_captions",
-        clean_script=content.get("script", ""),
-        duration=duration,
-    )
+    caption_groups = transcribe_word_groups(wav_path, ai_editing_dir, export_dir / "_captions", duration)
 
     build_dir = Path("output_metadata") / "_hf_build" / stem
     _build_hyperframes_project(build_dir, wav_path, duration, content, caption_groups, ai_editing_dir)
