@@ -199,7 +199,7 @@ def generate_content(topic_entry: dict[str, Any] | None, custom_topic: str | Non
     if not api_key or api_key == "your_gemini_api_key_here":
         raise RuntimeError("GEMINI_API_KEY is missing. Copy .env.example to .env and set your key.")
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"timeout": 60000})
     if custom_topic:
         topic_instruction = f"Topic: {custom_topic}."
     elif topic_entry:
@@ -231,8 +231,8 @@ def generate_content(topic_entry: dict[str, Any] | None, custom_topic: str | Non
         "- `youtube_description` must be ~3000-4200 characters (under YouTube's 5000 char limit), SEO-packed with JEE/NEET 2027 keywords, actionable summary, Mentskool (mentskool.com) 1:1 IIT/AIIMS mentorship info, and hashtags."
     )
 
-    preferred = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
-    fallback_models = list(dict.fromkeys([preferred, "gemini-4-carbon", "gemini-3.5-flash-lite"]))
+    preferred = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    fallback_models = list(dict.fromkeys([preferred, "gemini-4-carbon", "gemini-4-hydrogen"]))
     interaction = None
     last_err: Exception | None = None
     for candidate_model in fallback_models:
