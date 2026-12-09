@@ -231,15 +231,27 @@ def generate_content(topic_entry: dict[str, Any] | None, custom_topic: str | Non
         "- `youtube_description` must be ~3000-4200 characters (under YouTube's 5000 char limit), SEO-packed with JEE/NEET 2027 keywords, actionable summary, Mentskool (mentskool.com) 1:1 IIT/AIIMS mentorship info, and hashtags."
     )
 
-    interaction = client.interactions.create(
-        model=model,
-        input=prompt,
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": MenToolContent.model_json_schema(),
-        },
-    )
+    preferred = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
+    fallback_models = list(dict.fromkeys([preferred, "gemini-4-carbon", "gemini-3.5-flash-lite"]))
+    interaction = None
+    last_err: Exception | None = None
+    for candidate_model in fallback_models:
+        try:
+            interaction = client.interactions.create(
+                model=candidate_model,
+                input=prompt,
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": MenToolContent.model_json_schema(),
+                },
+            )
+            break
+        except Exception as exc:
+            last_err = exc
+            print(f"      Model {candidate_model} unavailable ({exc}); trying fallback...")
+    if interaction is None:
+        raise RuntimeError(f"All Gemini models failed: {last_err}")
     if not interaction.output_text:
         raise RuntimeError("Gemini returned an empty response.")
 

@@ -360,9 +360,9 @@ def _build_hyperframes_project(
                         linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
       background-size: 64px 64px;
     }}
-    .orb {{ position: absolute; border-radius: 999px; filter: blur(60px); opacity: 0.25; }}
-    #orb-1 {{ width: 460px; height: 460px; top: 180px; left: -120px; background: var(--emerald); }}
-    #orb-2 {{ width: 420px; height: 420px; bottom: 260px; right: -100px; background: var(--teal); }}
+    .orb {{ position: absolute; border-radius: 999px; opacity: 0.22; }}
+    #orb-1 {{ width: 520px; height: 520px; top: 140px; left: -140px; background: radial-gradient(circle, var(--emerald) 0%, transparent 70%); }}
+    #orb-2 {{ width: 480px; height: 480px; bottom: 220px; right: -120px; background: radial-gradient(circle, var(--teal) 0%, transparent 70%); }}
     .bg-watermark {{ position: absolute; inset: 0; {watermark_css} }}
     .top-brand {{
       position: absolute; top: 145px; left: 96px; right: 96px;
