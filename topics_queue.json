@@ -1,0 +1,803 @@
+[
+  {
+    "id": 1,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Motivation",
+    "topic": "Why 90% of Class 11 JEE 2027 aspirants quit by October—and how to survive the slump",
+    "status": "done",
+    "completed_at": "2026-12-09T12:45:23"
+  },
+  {
+    "id": 2,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Motivation",
+    "topic": "The silent Class 11 trap: why NEET 2027 rankers protect their first 6 months",
+    "status": "pending"
+  },
+  {
+    "id": 3,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Motivation",
+    "topic": "Drop year for JEE 2027: how to turn last year's regret into a 99+ percentile system",
+    "status": "pending"
+  },
+  {
+    "id": 4,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Motivation",
+    "topic": "Second drop for NEET 2027: how to block out relatives and stick to one daily target",
+    "status": "pending"
+  },
+  {
+    "id": 5,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Motivation",
+    "topic": "Balancing Class 12 Boards and 2027 entrance prep without burning out",
+    "status": "pending"
+  },
+  {
+    "id": 6,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Motivation",
+    "topic": "Feeling behind in Class 12? Why the next 120 days still decide your JEE 2027 rank",
+    "status": "pending"
+  },
+  {
+    "id": 7,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Motivation",
+    "topic": "Why consistency beats 14-hour study marathons for NEET 2027",
+    "status": "pending"
+  },
+  {
+    "id": 8,
+    "exam": "Both",
+    "segment": "11th",
+    "pillar": "Motivation",
+    "topic": "From 60% in 10th Boards to top ranker habits in Class 11",
+    "status": "pending"
+  },
+  {
+    "id": 9,
+    "exam": "Both",
+    "segment": "Dropper",
+    "pillar": "Motivation",
+    "topic": "The Sunday reset ritual that keeps droppers sane for 10 months straight",
+    "status": "pending"
+  },
+  {
+    "id": 10,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Motivation",
+    "topic": "Stop comparing your mock scores with coaching toppers in Class 11",
+    "status": "pending"
+  },
+  {
+    "id": 11,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Motivation",
+    "topic": "What AIIMS Delhi toppers actually do on days they don't feel like studying",
+    "status": "pending"
+  },
+  {
+    "id": 12,
+    "exam": "Both",
+    "segment": "Dropper",
+    "pillar": "Motivation",
+    "topic": "Parent pressure during a drop year: a story every 2027 aspirant needs to hear",
+    "status": "pending"
+  },
+  {
+    "id": 13,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Motivation",
+    "topic": "Why one bad mock test is data, not a verdict on your JEE 2027 dream",
+    "status": "pending"
+  },
+  {
+    "id": 14,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Motivation",
+    "topic": "How to stay hungry for NEET 2027 when the exam feels two years away",
+    "status": "pending"
+  },
+  {
+    "id": 15,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Conceptual Insight",
+    "topic": "Why Rotational Motion breaks most JEE aspirants—and the 3-step visual fix",
+    "status": "pending"
+  },
+  {
+    "id": 16,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Conceptual Insight",
+    "topic": "Human Physiology vs Plant Physiology: why NEET tests NCERT lines you skipped",
+    "status": "pending"
+  },
+  {
+    "id": 17,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Conceptual Insight",
+    "topic": "Electrostatics vs Gravitation: master one and get 50% of the other free",
+    "status": "pending"
+  },
+  {
+    "id": 18,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Conceptual Insight",
+    "topic": "Genetics & Molecular Basis: the 4-concept map that locks in 12+ NEET questions",
+    "status": "pending"
+  },
+  {
+    "id": 19,
+    "exam": "JEE",
+    "segment": "Both",
+    "pillar": "Conceptual Insight",
+    "topic": "GOC (General Organic Chemistry) is the backbone of 40% of JEE Organic—here is why",
+    "status": "pending"
+  },
+  {
+    "id": 20,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Conceptual Insight",
+    "topic": "Why Chemical Bonding decides half your Inorganic Chemistry score in NEET",
+    "status": "pending"
+  },
+  {
+    "id": 21,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Conceptual Insight",
+    "topic": "Calculus intuition: why solving 500 blind integrals fails in JEE Main",
+    "status": "pending"
+  },
+  {
+    "id": 22,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Conceptual Insight",
+    "topic": "Ray Optics sign convention trick that eliminates silly mistakes forever",
+    "status": "pending"
+  },
+  {
+    "id": 23,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Conceptual Insight",
+    "topic": "Thermodynamics in Physics vs Chemistry: stop mixing up the work sign convention",
+    "status": "pending"
+  },
+  {
+    "id": 24,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Conceptual Insight",
+    "topic": "Why NCERT Biology diagrams hide 15+ direct NEET questions every year",
+    "status": "pending"
+  },
+  {
+    "id": 25,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Conceptual Insight",
+    "topic": "Modern Physics: the highest ROI 15-hour unit in JEE Main",
+    "status": "pending"
+  },
+  {
+    "id": 26,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Conceptual Insight",
+    "topic": "Biotechnology in NEET: why 2 small NCERT chapters give 6-8 guaranteed questions",
+    "status": "pending"
+  },
+  {
+    "id": 27,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Conceptual Insight",
+    "topic": "Vectors & 3D Geometry: how to visualize planes instead of memorizing formulas",
+    "status": "pending"
+  },
+  {
+    "id": 28,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Conceptual Insight",
+    "topic": "Cell Cycle & Division: the mitosis vs meiosis comparison table you won't forget",
+    "status": "pending"
+  },
+  {
+    "id": 29,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "JEE Main Physics: top 8 chapters that carry 55% of the paper",
+    "status": "pending"
+  },
+  {
+    "id": 30,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "NEET Biology weightage matrix: Class 11 vs Class 12 marks breakdown",
+    "status": "pending"
+  },
+  {
+    "id": 31,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Weightage & Comparison",
+    "topic": "Class 11 vs Class 12 weightage in JEE Main: where to invest your hours",
+    "status": "pending"
+  },
+  {
+    "id": 32,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Weightage & Comparison",
+    "topic": "NEET Physics high-yield chapters: score 140+ without mastering every tough topic",
+    "status": "pending"
+  },
+  {
+    "id": 33,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "Physical vs Organic vs Inorganic Chemistry in JEE: marks-per-hour ROI",
+    "status": "pending"
+  },
+  {
+    "id": 34,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "NEET Chemistry weightage: why NCERT Inorganic is still free marks",
+    "status": "pending"
+  },
+  {
+    "id": 35,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Weightage & Comparison",
+    "topic": "JEE Main vs JEE Advanced: how chapter weightage shifts between the two",
+    "status": "pending"
+  },
+  {
+    "id": 36,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Weightage & Comparison",
+    "topic": "Top 10 NEET Biology chapters that alone give 180+ marks",
+    "status": "pending"
+  },
+  {
+    "id": 37,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "Maths in JEE Main: why Coordinate Geometry + Vectors beat lengthy Calculus for 99%ile",
+    "status": "pending"
+  },
+  {
+    "id": 38,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Weightage & Comparison",
+    "topic": "600+ vs 650+ in NEET: the exact subject-wise score matrix",
+    "status": "pending"
+  },
+  {
+    "id": 39,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "CBSE Boards vs JEE/NEET 2027: overlapping chapters you only need to study once",
+    "status": "pending"
+  },
+  {
+    "id": 40,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Weightage & Comparison",
+    "topic": "Mechanics weightage truth: why 35% of JEE Physics starts with Newton's Laws",
+    "status": "pending"
+  },
+  {
+    "id": 41,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "Ecology & Environment: 4 easy chapters worth 40+ marks in NEET",
+    "status": "pending"
+  },
+  {
+    "id": 42,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Weightage & Comparison",
+    "topic": "99 percentile in JEE Main: subject-wise safe target marks matrix",
+    "status": "pending"
+  },
+  {
+    "id": 43,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Weightage & Comparison",
+    "topic": "Botany vs Zoology in NEET: where aspirants lose silly negative marks",
+    "status": "pending"
+  },
+  {
+    "id": 44,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Weightage & Comparison",
+    "topic": "95 percentile vs 99 percentile in JEE Main: the 40-mark gap explained",
+    "status": "pending"
+  },
+  {
+    "id": 45,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "PYQ Explanation",
+    "topic": "Why 60% of JEE Main PYQs repeat the exact same 12 core concepts",
+    "status": "pending"
+  },
+  {
+    "id": 46,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "PYQ Explanation",
+    "topic": "How NTA twists a single NCERT Biology line into a tricky Assertion-Reason PYQ",
+    "status": "pending"
+  },
+  {
+    "id": 47,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "PYQ Explanation",
+    "topic": "The 5-year JEE Main PYQ pattern in Current Electricity you must see",
+    "status": "pending"
+  },
+  {
+    "id": 48,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "PYQ Explanation",
+    "topic": "How to solve NEET PYQs in 3 rounds instead of reading solutions too early",
+    "status": "pending"
+  },
+  {
+    "id": 49,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "PYQ Explanation",
+    "topic": "Work, Energy & Power PYQ trap: when conservation of mechanical energy fails",
+    "status": "pending"
+  },
+  {
+    "id": 50,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "PYQ Explanation",
+    "topic": "Statement-based NEET Biology PYQs: why 'both true, not correct explanation' traps students",
+    "status": "pending"
+  },
+  {
+    "id": 51,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "PYQ Explanation",
+    "topic": "Coordination Compounds PYQ shortcut: crystal field splitting in 20 seconds",
+    "status": "pending"
+  },
+  {
+    "id": 52,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "PYQ Explanation",
+    "topic": "Human Reproduction PYQ pattern: hormone graphs NTA loves asking",
+    "status": "pending"
+  },
+  {
+    "id": 53,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "PYQ Explanation",
+    "topic": "Why solving 2019-2025 JEE Main PYQs beats random coaching sheets",
+    "status": "pending"
+  },
+  {
+    "id": 54,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "PYQ Explanation",
+    "topic": "NEET Physics PYQs from Semiconductors & Logic Gates: 4 free marks every year",
+    "status": "pending"
+  },
+  {
+    "id": 55,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "PYQ Explanation",
+    "topic": "Projectile Motion on an inclined plane: the classic JEE PYQ shortcut",
+    "status": "pending"
+  },
+  {
+    "id": 56,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "PYQ Explanation",
+    "topic": "Photosynthesis C3 vs C4 cycle PYQ comparison that clears all confusion",
+    "status": "pending"
+  },
+  {
+    "id": 57,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "PYQ Explanation",
+    "topic": "Definite Integration King's Property PYQ pattern in JEE Main",
+    "status": "pending"
+  },
+  {
+    "id": 58,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "PYQ Explanation",
+    "topic": "Electrochemistry Nernst equation PYQ: avoid this log calculation mistake",
+    "status": "pending"
+  },
+  {
+    "id": 59,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Student Doubt",
+    "topic": "Is NCERT enough for JEE Main Chemistry, or do you still need reference books?",
+    "status": "pending"
+  },
+  {
+    "id": 60,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Student Doubt",
+    "topic": "Can a Class 11 student crack NEET 2027 without expensive offline coaching?",
+    "status": "pending"
+  },
+  {
+    "id": 61,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Student Doubt",
+    "topic": "Should I skip school/pre-boards to focus on JEE/NEET 2027? The honest answer",
+    "status": "pending"
+  },
+  {
+    "id": 62,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Student Doubt",
+    "topic": "I have 50% backlog in Class 11—should I finish backlog or stay with current chapters?",
+    "status": "pending"
+  },
+  {
+    "id": 63,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Student Doubt",
+    "topic": "Why my NEET mock test score is stuck at 480—and the 3-column error log fix",
+    "status": "pending"
+  },
+  {
+    "id": 64,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Student Doubt",
+    "topic": "Cengage vs PYQs vs Coaching Modules: what actually gets 99 percentile in JEE?",
+    "status": "pending"
+  },
+  {
+    "id": 65,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Student Doubt",
+    "topic": "How many times should you revise NCERT Biology before NEET 2027?",
+    "status": "pending"
+  },
+  {
+    "id": 66,
+    "exam": "Both",
+    "segment": "11th",
+    "pillar": "Student Doubt",
+    "topic": "One-shot lectures vs full-length lectures: when each one actually works",
+    "status": "pending"
+  },
+  {
+    "id": 67,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Student Doubt",
+    "topic": "Should I target JEE Main April attempt or start JEE Advanced prep right now?",
+    "status": "pending"
+  },
+  {
+    "id": 68,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Student Doubt",
+    "topic": "How to fix negative marking in NEET when you're confused between two options",
+    "status": "pending"
+  },
+  {
+    "id": 69,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Student Doubt",
+    "topic": "Is 6 hours of sleep hurting your retention more than 2 extra hours of study?",
+    "status": "pending"
+  },
+  {
+    "id": 70,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Student Doubt",
+    "topic": "Dummy school vs regular school for JEE 2027/2028: pros, cons, and reality",
+    "status": "pending"
+  },
+  {
+    "id": 71,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Student Doubt",
+    "topic": "Why making 500-page colorful notes wastes time in NEET prep—try this instead",
+    "status": "pending"
+  },
+  {
+    "id": 72,
+    "exam": "Both",
+    "segment": "Dropper",
+    "pillar": "Student Doubt",
+    "topic": "Self-study vs test series: how many mock tests a month is actually optimal?",
+    "status": "pending"
+  },
+  {
+    "id": 73,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Student Doubt",
+    "topic": "How to revise 30 chapters in 15 days without forgetting formulas",
+    "status": "pending"
+  },
+  {
+    "id": 74,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Student Doubt",
+    "topic": "Is solving JEE Main Physics PYQs helpful or overkill for NEET 2027?",
+    "status": "pending"
+  },
+  {
+    "id": 75,
+    "exam": "JEE",
+    "segment": "Both",
+    "pillar": "Exam News & Pattern",
+    "topic": "NTA JEE Main 2027 pattern & syllabus watch: what changed and what stays core",
+    "status": "pending"
+  },
+  {
+    "id": 76,
+    "exam": "NEET",
+    "segment": "Both",
+    "pillar": "Exam News & Pattern",
+    "topic": "NEET 2027 & 2028 exam pattern: how to prepare for tougher conceptual Physics",
+    "status": "pending"
+  },
+  {
+    "id": 77,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Exam News & Pattern",
+    "topic": "75% Board criteria & eligibility rules every JEE 2027 aspirant must check early",
+    "status": "pending"
+  },
+  {
+    "id": 78,
+    "exam": "NEET",
+    "segment": "Both",
+    "pillar": "Exam News & Pattern",
+    "topic": "NMC & NTA syllabus alignment for NEET: deleted vs retained NCERT topics",
+    "status": "pending"
+  },
+  {
+    "id": 79,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Exam News & Pattern",
+    "topic": "JEE 2028 early roadmap: why starting NCERT + PYQs in 11th gives an unfair edge",
+    "status": "pending"
+  },
+  {
+    "id": 80,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Exam News & Pattern",
+    "topic": "NEET 2028 early starter guide: how to build speed + accuracy from day one",
+    "status": "pending"
+  },
+  {
+    "id": 81,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Exam News & Pattern",
+    "topic": "JEE Main Session 1 vs Session 2: why Session 1 is your easiest shot at 99%ile",
+    "status": "pending"
+  },
+  {
+    "id": 82,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Exam News & Pattern",
+    "topic": "Why NEET cutoffs keep rising—and what score is truly safe for a Govt MBBS seat",
+    "status": "pending"
+  },
+  {
+    "id": 83,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Exam News & Pattern",
+    "topic": "CUET + JEE + NEET backup planning: why smart 2027 aspirants keep options open",
+    "status": "pending"
+  },
+  {
+    "id": 84,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Exam News & Pattern",
+    "topic": "Computer-Based Test (CBT) speed hacks for JEE Main 2027",
+    "status": "pending"
+  },
+  {
+    "id": 85,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Exam News & Pattern",
+    "topic": "OMR bubbling strategy in NEET: save 12 minutes and stop shift errors",
+    "status": "pending"
+  },
+  {
+    "id": 86,
+    "exam": "Both",
+    "segment": "Dropper",
+    "pillar": "Exam News & Pattern",
+    "topic": "Gap certificate & dropper documentation checklist for 2027 counselling",
+    "status": "pending"
+  },
+  {
+    "id": 87,
+    "exam": "Both",
+    "segment": "11th",
+    "pillar": "Study System",
+    "topic": "The 2-hour active recall block that replaces passive reading",
+    "status": "pending"
+  },
+  {
+    "id": 88,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Study System",
+    "topic": "How to build a 1-page formula & exception sheet per chapter",
+    "status": "pending"
+  },
+  {
+    "id": 89,
+    "exam": "NEET",
+    "segment": "12th+Boards",
+    "pillar": "Study System",
+    "topic": "The spaced-repetition cycle (1-3-7-21 days) for memorizing NCERT Biology",
+    "status": "pending"
+  },
+  {
+    "id": 90,
+    "exam": "Both",
+    "segment": "Dropper",
+    "pillar": "Study System",
+    "topic": "Mock test post-mortem: the 4 buckets every mistake belongs to",
+    "status": "pending"
+  },
+  {
+    "id": 91,
+    "exam": "JEE",
+    "segment": "11th",
+    "pillar": "Parent & Student Story",
+    "topic": "A father's 11 PM question that changed how one Kota aspirant studied for JEE",
+    "status": "pending"
+  },
+  {
+    "id": 92,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Parent & Student Story",
+    "topic": "How a small-town NEET dropper jumped from 410 to 645 with zero extra books",
+    "status": "pending"
+  },
+  {
+    "id": 93,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Study System",
+    "topic": "Phone addiction fix for 2027 aspirants: the 3-step friction rule",
+    "status": "pending"
+  },
+  {
+    "id": 94,
+    "exam": "JEE",
+    "segment": "Dropper",
+    "pillar": "Study System",
+    "topic": "How to divide 10 hours daily between Physics, Chemistry, and Maths",
+    "status": "pending"
+  },
+  {
+    "id": 95,
+    "exam": "NEET",
+    "segment": "11th",
+    "pillar": "Study System",
+    "topic": "Why solving 45 MCQs in 35 minutes trains your NEET exam temperament",
+    "status": "pending"
+  },
+  {
+    "id": 96,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Study System",
+    "topic": "Morning vs late-night study: how to align your peak focus with 9 AM / 2 PM exam slots",
+    "status": "pending"
+  },
+  {
+    "id": 97,
+    "exam": "JEE",
+    "segment": "12th+Boards",
+    "pillar": "Strategy",
+    "topic": "Top 5 silly mistakes that cost JEE aspirants 20+ marks per paper",
+    "status": "pending"
+  },
+  {
+    "id": 98,
+    "exam": "NEET",
+    "segment": "Dropper",
+    "pillar": "Strategy",
+    "topic": "How to attempt the NEET paper in 3 passes for maximum accuracy",
+    "status": "pending"
+  },
+  {
+    "id": 99,
+    "exam": "Both",
+    "segment": "11th",
+    "pillar": "Strategy",
+    "topic": "Sunday backlog clearing system: clear 2 old chapters every weekend",
+    "status": "pending"
+  },
+  {
+    "id": 100,
+    "exam": "Both",
+    "segment": "12th+Boards",
+    "pillar": "Strategy",
+    "topic": "Why mentorship & weekly accountability cut wasted prep months in half",
+    "status": "pending"
+  }
+]

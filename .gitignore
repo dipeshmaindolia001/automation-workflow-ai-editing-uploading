@@ -15,6 +15,7 @@ venv/
 
 # Generated media & metadata
 output_metadata/
+pipeline_status.json
 *.mp4
 *.mov
 *.wav
