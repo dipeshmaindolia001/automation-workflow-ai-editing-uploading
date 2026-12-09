@@ -49,7 +49,7 @@ def upload_youtube_short(video_path: Path, title: str, description: str) -> str:
     body = {
         "snippet": {
             "title": safe_title[:100],
-            "description": description,
+            "description": description[:4900],
             "categoryId": "22",
         },
         "status": {

@@ -32,28 +32,45 @@ STATUS_FILE = Path("pipeline_status.json")
 HISTORY_FILE = Path("output_metadata/topic_history.json")
 
 
+class VisualBeat(BaseModel):
+    """Single fast-paced visual scene for HyperFrames SVG/GSAP motion graphics."""
+
+    headline: str = Field(..., description="Short 3-6 word punchy visual headline")
+    subtext: str = Field(..., description="Max 8-10 word supporting line in simple English/Hinglish")
+    visual_type: str = Field(..., description="One of: stat, bar_chart, checklist, comparison")
+    metric_label: str = Field(..., description="Short label for chart/stat, e.g., 'High-Yield ROI'")
+    metric_value: int = Field(..., ge=10, le=100, description="Numeric percentage 10-100 for animated chart/ring")
+
+
 class MenToolContent(BaseModel):
-    """Structured content payload generated for a single MenTool short."""
+    """Structured content payload generated for a single Mentskool short."""
 
     topic: str = Field(..., description="Concise video topic")
     exam: str = Field(..., description="Target exam: JEE, NEET, or Both")
     segment: str = Field(..., description="Target student segment: 11th, 12th+Boards, or Dropper")
     hook: str = Field(..., description="Opening 2-second visual/spoken hook")
-    script: str = Field(..., description="Clean display/caption script (uses JEE, NEET, PYQ, IIT, AIIMS)")
+    script: str = Field(..., description="Clean Roman-script English/Hinglish display script (uses JEE, NEET, PYQ, IIT, AIIMS)")
     tts_script: str = Field(
         ...,
         description=(
             "Spoken TTS script with phonetic spelling: write 'jee' (single syllable rhyming with see) "
             "instead of 'JEE', 'neet' (rhyming with neat) instead of 'NEET', 'Aims' instead of 'AIIMS', "
-            "and 'P Y Q' instead of 'PYQ'."
+            "and 'P Y Q' for 'PYQ'."
         ),
     )
-    visual_beats: list[str] = Field(
+    visual_beats: list[VisualBeat] = Field(
         ...,
-        description="4 to 6 short punchy on-screen explainer points/cards synced to the script",
+        description="6 to 8 fast-paced visual scenes (stat, bar_chart, checklist, comparison) synced across the video",
     )
     youtube_title: str = Field(..., description="YouTube Shorts title (<= 100 chars, includes #Shorts)")
-    youtube_description: str = Field(..., description="YouTube Shorts description with hashtags")
+    youtube_description: str = Field(
+        ...,
+        description=(
+            "Rich, SEO-focused YouTube description (~3000-4200 characters) with JEE Main 2027, JEE Advanced 2027, "
+            "NEET-UG 2027, Class 11/12/Dropper keywords, Mentskool (mentskool.com) 1:1 IIT/AIIMS mentorship CTA, "
+            "and 15-20 targeted hashtags."
+        ),
+    )
     instagram_caption: str = Field(..., description="Instagram Reels caption with CTA and hashtags")
 
 
@@ -195,20 +212,23 @@ def generate_content(topic_entry: dict[str, Any] | None, custom_topic: str | Non
     else:
         topic_instruction = "Pick an original, high-retention JEE or NEET 2027/2028 aspirant topic."
 
+    today_str = datetime.now().strftime("%B %d, %Y")
     prompt = (
         "You are an expert short-form video strategist for Mentskool (mentskool.com), a 1:1 mentorship "
         "platform connecting JEE (Main & Advanced) and NEET-UG aspirants with verified IIT & AIIMS mentors.\n"
+        f"CURRENT DATE: {today_str} (IMPORTANT: Keep all timelines, exam countdowns, and advice accurate to {today_str}—do NOT reference past months like October as upcoming).\n"
         f"{topic_instruction}\n\n"
         "Requirements:\n"
-        "- Generate a punchy 35-45 second vertical video (9:16) script mixing simple everyday English and "
-        "natural Hinglish (Roman script). Use easy, conversational words—NO AI buzzwords or tough vocabulary.\n"
+        "- Generate a high-energy, fast-paced 35-45 second vertical video (9:16) script mixing simple everyday English and "
+        "natural Hinglish in Roman script (NEVER Urdu/Arabic/Devanagari). Use easy words—NO AI buzzwords or tough vocabulary.\n"
         "- Value-first: educate, clarify doubts, or share practical strategy for Class 11, Class 12+Boards, or Droppers.\n"
         "- In `script`, write JEE, NEET, PYQ, IIT, AIIMS normally for on-screen captions.\n"
         "- In `tts_script`, write phonetic spelling so TTS pronounces them right: "
         "'jee' (single syllable rhyming with see, NOT J-E-E) for JEE, 'neet' (rhyming with neat) for NEET, "
         "'Aims' for AIIMS, and 'P Y Q' for PYQ.\n"
-        "- Provide 4 to 6 short `visual_beats` (max 10-12 words each) for animated explainer cards.\n"
-        "- YouTube title must be <= 100 chars and include #Shorts. Mention Mentskool naturally in description/caption."
+        "- Provide 6 to 8 fast-paced `visual_beats` mixing `stat`, `bar_chart`, `checklist`, and `comparison` so the screen changes every ~4 seconds.\n"
+        "- `youtube_title` must be <= 100 chars and include #Shorts.\n"
+        "- `youtube_description` must be ~3000-4200 characters (under YouTube's 5000 char limit), SEO-packed with JEE/NEET 2027 keywords, actionable summary, Mentskool (mentskool.com) 1:1 IIT/AIIMS mentorship info, and hashtags."
     )
 
     interaction = client.interactions.create(
