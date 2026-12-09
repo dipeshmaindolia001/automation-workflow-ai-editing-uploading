@@ -9,34 +9,37 @@ Automated pipeline for generating, rendering, and publishing 9:16 vertical short
 | Role | Path | Notes |
 | :--- | :--- | :--- |
 | **Automation Project Root** | `D:\Automation Workflow` | Holds the master orchestrator script, config, and upload scripts. |
-| **AI Editing Workspace** | `D:\Ai-editing` | Primary editing workspace containing starters, raw assets, and brand kit. |
-| **Raw Source Assets** | `D:\Ai-editing\raw-videos\project-7` | Raw footage/assets for Project 7 (project files in `D:\Ai-editing\projects\project-7`). |
-| **Rendering Setup** | `D:\Ai-editing\projects\remotion-starter` & `D:\Ai-editing\projects\hyperframes-starter` | Remotion / HyperFrames templates used with FFmpeg and MoviePy. |
+| **AI Editing Workspace** | `D:\Ai-editing` | Primary editing workspace containing starters, brand kit, references, and skills. |
+| **MenTool Project & References** | `D:\Ai-editing\projects\project-7` & `D:\Ai-editing\references\mentool\` | Dedicated Project 7 MenTool setup + 9 YouTube/Instagram reference links & light-theme style guide. |
+| **MenTool Cached Assets** | `D:\Ai-editing\assets\mentool\` | Internet-downloaded & cached images/watermarks (IITs, AIIMS, aspirants studying, library books) for reuse. |
+| **Rendering Setup** | `D:\Ai-editing\projects\remotion-starter` & `D:\Ai-editing\projects\hyperframes-starter` | Remotion / HyperFrames / Lemo-Opuscar templates used with FFmpeg and MoviePy. |
 | **Rendered MenTool Output** | `D:\export\mentool` | **Target export folder.** Every rendered MenTool 9:16 video must be saved here automatically. |
 
 ---
 
-## End-to-End Workflow Execution Flow
+## End-to-End Workflow Execution Flow (100% Autonomous — No Raw Clips)
 
 ```text
 [1. Local Master Script]
-   │  Triggers AI (Antigravity / LLM) to generate:
-   │   • Video Topic & Hook
-   │   • Spoken / Caption Script
+   │  Checks topic history so no topic repeats, then triggers AI (Gemini / LLM) to generate:
+   │   • Unique Video Topic & Retention Hook
+   │   • Spoken / Caption Script (explainer, story, chart, or matrix beats)
    │   • YouTube Shorts Title & Description
    │   • Instagram Reels Caption & Hashtags
    ▼
-[2. Video Rendering Engine]
-   │  Passes generated metadata + raw assets (D:\Ai-editing\raw-videos\project-7)
-   │  to FFmpeg + MoviePy + Remotion / HyperFrames setup.
-   │  Outputs 1080x1920 (9:16) vertical MP4 automatically to:
-   │   • D:\export\mentool\<video_name>.mp4
+[2. Autonomous Audio, Asset & Video Rendering Engine]
+   │  • Generates AI voiceover (TTS) + word-level captions (transcribe.py / remotion-captions)
+   │  • Downloads & caches light-theme watermark backgrounds (IITs, AIIMS, aspirants, library)
+   │    in D:\Ai-editing\assets\mentool\ when needed
+   │  • Renders animated 1080x1920 (9:16) explainer video via Lemo-Opuscar + HyperFrames / Remotion
+   │    + FFmpeg + MoviePy + Earshot/Real-Sound SFX
+   │  • Auto-saves final MP4 to: D:\export\mentool\<video_name>.mp4
    ▼
 [3. Automated Publishing]
    ├──► YouTube Data API v3 (OAuth 2.0)
    │     Uploads MP4 directly as a YouTube Short with generated title & description.
    └──► Instagram Graph API
-         1. Temporarily hosts the rendered MP4 to obtain a public HTTPS URL.
+         1. Temporarily hosts the rendered MP4 via Cloudflare Quick Tunnel (Option A).
          2. Creates a Reels media container (`media_type=REELS`).
          3. Polls container status until `FINISHED` and publishes to Instagram.
 ```
@@ -49,7 +52,8 @@ The pipeline leverages the skills and utility scripts already installed in `D:\A
 
 | Category | Skill / Script | Location | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Video & Motion** | `hyperframes`, `hyperframes-cli`, `hyperframes-registry` | `D:\Ai-editing\.agents\skills\` | HTML-to-video rendering, transitions, kinetic typography, overlays |
+| **Video & Motion** | `lemo-opuscar`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry` | `D:\Ai-editing\.agents\skills\` | 66 animation styles, HTML-to-video rendering, charts, matrices, kinetic typography |
+| **Script & Research** | `youtube-niche-script` | `D:\Ai-editing\.agents\skills\youtube-niche-script\SKILL.md` | 4-stage niche/topic research, retention hooks, and spoken English/Hinglish script cues |
 | **Remotion** | `remotion-best-practices`, `remotion-captions`, `remotion-render` | `D:\Ai-editing\projects\remotion-starter\.agents\skills\` | React-based 9:16 templates & animated word-level captions |
 | **Captions & Transcription** | `transcribe.py` (`faster-whisper`) | `D:\Ai-editing\skills\transcribe.py` | Local `.srt` / `.vtt` / `.transcript.json` generation |
 | **Audio, SFX & Mixing** | `media-use`, `real-sound`, `earshot`, `media_fetch.py` | `D:\Ai-editing\.agents\skills\` & `D:\Ai-editing\skills\media_fetch.py` | Voiceover/music mixing, SFX design, royalty-free audio fetching |
