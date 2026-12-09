@@ -1,0 +1,23 @@
+# Secrets & Credentials
+.env
+client_secrets.json
+token.json
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Generated media & metadata
+output_metadata/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.srt
+*.vtt
