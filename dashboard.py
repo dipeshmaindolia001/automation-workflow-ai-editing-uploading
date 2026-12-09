@@ -46,7 +46,7 @@ HTML_PAGE = """<!doctype html>
 <body>
   <div class="wrap">
     <div class="card">
-      <h1>MenTool Automation Pipeline</h1>
+      <h1>Mentskool Automation Pipeline</h1>
       <div class="muted">Workspace: D:\\Ai-editing &nbsp;|&nbsp; Export: D:\\export\\mentool</div>
       <div class="actions">
         <button onclick="triggerRun('generate')">1. Generate Script Only</button>

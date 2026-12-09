@@ -196,17 +196,19 @@ def generate_content(topic_entry: dict[str, Any] | None, custom_topic: str | Non
         topic_instruction = "Pick an original, high-retention JEE or NEET 2027/2028 aspirant topic."
 
     prompt = (
-        "You are an expert short-form video strategist for MenTool, helping Indian JEE and NEET "
-        "aspirants (Class 11, Class 12+Boards, and Droppers targeting 2027/2028).\n"
+        "You are an expert short-form video strategist for Mentskool (mentskool.com), a 1:1 mentorship "
+        "platform connecting JEE (Main & Advanced) and NEET-UG aspirants with verified IIT & AIIMS mentors.\n"
         f"{topic_instruction}\n\n"
         "Requirements:\n"
-        "- Generate a punchy 35-45 second vertical video (9:16) script in clear, natural English/Hinglish.\n"
-        "- Value-first: educate, clarify doubts, or share actionable strategy (no hard-selling MenTool).\n"
+        "- Generate a punchy 35-45 second vertical video (9:16) script mixing simple everyday English and "
+        "natural Hinglish (Roman script). Use easy, conversational words—NO AI buzzwords or tough vocabulary.\n"
+        "- Value-first: educate, clarify doubts, or share practical strategy for Class 11, Class 12+Boards, or Droppers.\n"
         "- In `script`, write JEE, NEET, PYQ, IIT, AIIMS normally for on-screen captions.\n"
         "- In `tts_script`, write phonetic spelling so TTS pronounces them right: "
-        "'jee' (single syllable rhyming with see, NOT J-E-E) for JEE, and 'neet' (rhyming with neat) for NEET.\n"
-        "- Provide 4 to 6 short `visual_beats` for animated explainer cards.\n"
-        "- YouTube title must be <= 100 chars and include #Shorts."
+        "'jee' (single syllable rhyming with see, NOT J-E-E) for JEE, 'neet' (rhyming with neat) for NEET, "
+        "'Aims' for AIIMS, and 'P Y Q' for PYQ.\n"
+        "- Provide 4 to 6 short `visual_beats` (max 10-12 words each) for animated explainer cards.\n"
+        "- YouTube title must be <= 100 chars and include #Shorts. Mention Mentskool naturally in description/caption."
     )
 
     interaction = client.interactions.create(
@@ -231,6 +233,7 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Run the MenTool end-to-end automation pipeline.")
     parser.add_argument("--topic", type=str, default=None, help="Optional custom topic override")
+    parser.add_argument("--re-render", type=str, default=None, help="Re-render an existing metadata JSON file")
     parser.add_argument("--generate-only", action="store_true", help="Only generate script/metadata JSON")
     parser.add_argument("--skip-upload", action="store_true", help="Generate and render, but do not upload")
     parser.add_argument("--youtube", action="store_true", help="Upload to YouTube Shorts")
@@ -240,29 +243,39 @@ def main() -> None:
     export_dir = Path(os.getenv("EXPORT_MENTOOL_DIR", r"D:\export\mentool"))
     export_dir.mkdir(parents=True, exist_ok=True)
 
-    topic_entry = None if args.topic else pop_next_queued_topic()
-    display_topic = args.topic or (topic_entry["topic"] if topic_entry else "Custom MenTool Topic")
-    reset_pipeline_status(display_topic)
+    if args.re_render:
+        metadata_path = Path(args.re_render)
+        raw_text = metadata_path.read_text(encoding="utf-8").replace("MenTool", "Mentskool")
+        metadata_path.write_text(raw_text, encoding="utf-8")
+        content = MenToolContent.model_validate_json(raw_text)
+        base_name = metadata_path.stem
+        reset_pipeline_status(content.topic)
+        update_pipeline_status("topic_and_script", "done", topic=content.topic, detail=f"Loaded {metadata_path}")
+    else:
+        topic_entry = None if args.topic else pop_next_queued_topic()
+        display_topic = args.topic or (topic_entry["topic"] if topic_entry else "Custom Mentskool Topic")
+        reset_pipeline_status(display_topic)
 
     try:
-        print(f"[1/3] Generating MenTool script & copy via Gemini...\n      Topic: {display_topic}")
-        content = generate_content(topic_entry, args.topic)
+        if not args.re_render:
+            print(f"[1/3] Generating Mentskool script & copy via Gemini...\n      Topic: {display_topic}")
+            content = generate_content(topic_entry, args.topic)
 
-        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        base_name = f"{stamp}_{slugify(content.topic)}"
+            stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            base_name = f"{stamp}_{slugify(content.topic)}"
 
-        metadata_dir = Path("output_metadata")
-        metadata_dir.mkdir(parents=True, exist_ok=True)
-        metadata_path = metadata_dir / f"{base_name}.json"
-        metadata_path.write_text(content.model_dump_json(indent=2), encoding="utf-8")
-        mark_topic_done(topic_entry["id"] if topic_entry else None, content.topic)
-        update_pipeline_status("topic_and_script", "done", topic=content.topic, detail=f"Saved {metadata_path}")
-        print(f"      Saved metadata -> {metadata_path}")
+            metadata_dir = Path("output_metadata")
+            metadata_dir.mkdir(parents=True, exist_ok=True)
+            metadata_path = metadata_dir / f"{base_name}.json"
+            metadata_path.write_text(content.model_dump_json(indent=2), encoding="utf-8")
+            mark_topic_done(topic_entry["id"] if topic_entry else None, content.topic)
+            update_pipeline_status("topic_and_script", "done", topic=content.topic, detail=f"Saved {metadata_path}")
+            print(f"      Saved metadata -> {metadata_path}")
 
-        if args.generate_only:
-            update_pipeline_status("completed", "done", detail="Completed (--generate-only)")
-            print("Done (--generate-only).")
-            return
+            if args.generate_only:
+                update_pipeline_status("completed", "done", detail="Completed (--generate-only)")
+                print("Done (--generate-only).")
+                return
 
         print("[2/3] Generating Gemini TTS voiceover & rendering 9:16 MenTool video...")
         update_pipeline_status("tts_voiceover", "running", detail="Synthesizing Gemini 3.8 TTS voiceover...")
