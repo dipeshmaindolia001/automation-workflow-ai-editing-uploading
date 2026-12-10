@@ -147,7 +147,7 @@ def _normalize_beat(beat: Any, idx: int) -> dict[str, Any]:
 
 
 def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
-    """Return (inner_html, gsap_tweens) for a dynamic SVG/CSS motion-graphic scene."""
+    """Return (inner_html, gsap_tweens) for rich animated SVG/CSS motion graphics."""
     vtype = beat.get("visual_type", "stat")
     val = int(beat.get("metric_value", 75))
     label = html.escape(_fix_caption_acronyms(str(beat.get("metric_label", "Focus"))))
@@ -160,47 +160,53 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
         graphic = f"""
         <div class="stat-layout">
           <svg class="ring-svg" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="62" fill="none" stroke="#d1fae5" stroke-width="2" stroke-dasharray="6 6"/>
             <circle cx="70" cy="70" r="54" fill="none" stroke="#e2e8f0" stroke-width="14"/>
             <circle id="ring-{idx}" cx="70" cy="70" r="54" fill="none" stroke="#10b981" stroke-width="14"
               stroke-linecap="round" stroke-dasharray="{circumference}" stroke-dashoffset="{circumference}"
               transform="rotate(-90 70 70)"/>
-            <text x="70" y="77" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">{val}%</text>
+            <text id="ring-num-{idx}" x="70" y="77" text-anchor="middle" font-size="28" font-weight="900" fill="#0f172a">{val}%</text>
           </svg>
           <div class="stat-copy">
-            <div class="metric-tag">{label}</div>
+            <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
             <h2 class="beat-head">{headline}</h2>
             <p class="beat-sub">{subtext}</p>
           </div>
         </div>
         """
-        tween = f'tl.to("#ring-{idx}", {{ attr: {{ "stroke-dashoffset": {target_offset} }}, duration: 0.7, ease: "power3.out" }}, __START__ + 0.12);'
+        tween = (
+            f'tl.to("#ring-{idx}", {{ attr: {{ "stroke-dashoffset": {target_offset} }}, duration: 0.75, ease: "power3.out" }}, __START__ + 0.1);'
+            f'tl.fromTo("#ring-num-{idx}", {{ scale: 0.7, opacity: 0, transformOrigin: "center" }}, {{ scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }}, __START__ + 0.2);'
+        )
         return graphic, tween
 
     if vtype in ("bar_chart", "comparison"):
-        b1, b2, b3 = max(25, val - 35), max(40, val - 15), val
+        b1, b2, b3 = max(25, val - 38), max(45, val - 16), val
         graphic = f"""
         <div class="chart-layout">
-          <div class="metric-tag">{label}</div>
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
           <h2 class="beat-head">{headline}</h2>
           <p class="beat-sub">{subtext}</p>
           <div class="bars-grid">
-            <div class="bar-col"><div class="bar-track"><div id="b1-{idx}" class="bar-v muted-bar" style="height:{b1}%"></div></div><span>Avg</span></div>
-            <div class="bar-col"><div class="bar-track"><div id="b2-{idx}" class="bar-v teal-bar" style="height:{b2}%"></div></div><span>Focused</span></div>
-            <div class="bar-col"><div class="bar-track"><div id="b3-{idx}" class="bar-v em-bar" style="height:{b3}%"></div></div><span>Top 1%</span></div>
+            <div class="bar-col"><span id="bv1-{idx}" class="bar-num">{b1}%</span><div class="bar-track"><div id="b1-{idx}" class="bar-v muted-bar" style="height:{b1}%"></div></div><span>Avg</span></div>
+            <div class="bar-col"><span id="bv2-{idx}" class="bar-num">{b2}%</span><div class="bar-track"><div id="b2-{idx}" class="bar-v teal-bar" style="height:{b2}%"></div></div><span>Focused</span></div>
+            <div class="bar-col"><span id="bv3-{idx}" class="bar-num hi-num">{b3}%</span><div class="bar-track"><div id="b3-{idx}" class="bar-v em-bar" style="height:{b3}%"></div></div><span>Top 1%</span></div>
           </div>
         </div>
         """
         tween = (
             f'tl.fromTo(["#b1-{idx}", "#b2-{idx}", "#b3-{idx}"], {{ scaleY: 0, transformOrigin: "bottom center" }}, '
-            f'{{ scaleY: 1, duration: 0.5, stagger: 0.09, ease: "back.out(1.4)" }}, __START__ + 0.12);'
+            f'{{ scaleY: 1, duration: 0.55, stagger: 0.1, ease: "back.out(1.4)" }}, __START__ + 0.1);'
+            f'tl.fromTo(["#bv1-{idx}", "#bv2-{idx}", "#bv3-{idx}"], {{ y: 10, opacity: 0 }}, '
+            f'{{ y: 0, opacity: 1, duration: 0.3, stagger: 0.1, ease: "power2.out" }}, __START__ + 0.35);'
         )
         return graphic, tween
 
     graphic = f"""
     <div class="check-layout">
-      <div class="metric-tag">{label}</div>
+      <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
       <h2 class="beat-head">{headline}</h2>
-      <div id="chk-{idx}" class="check-item"><span class="chk-dot">✓</span><span>{subtext}</span></div>
+      <div id="chk-{idx}" class="check-item"><span id="chk-dot-{idx}" class="chk-dot">✓</span><span>{subtext}</span></div>
       <div class="metric-row">
         <div class="metric-track"><div id="bar-{idx}" class="metric-fill" style="width:{val}%"></div></div>
         <span class="metric-pct">{val}%</span>
@@ -208,8 +214,9 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
     </div>
     """
     tween = (
-        f'tl.fromTo("#chk-{idx}", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }}, __START__ + 0.14);'
-        f'tl.fromTo("#bar-{idx}", {{ scaleX: 0, transformOrigin: "left center" }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, __START__ + 0.22);'
+        f'tl.fromTo("#chk-{idx}", {{ x: -28, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }}, __START__ + 0.12);'
+        f'tl.fromTo("#chk-dot-{idx}", {{ scale: 0, rotation: -45 }}, {{ scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2)" }}, __START__ + 0.22);'
+        f'tl.fromTo("#bar-{idx}", {{ scaleX: 0, transformOrigin: "left center" }}, {{ scaleX: 1, duration: 0.55, ease: "power2.out" }}, __START__ + 0.24);'
     )
     return graphic, tween
 
@@ -305,11 +312,13 @@ def _build_hyperframes_project(
             </div>
             """
         )
+        enter_x = 34 if idx % 2 == 0 else -34
+        enter_rot = 1.2 if idx % 2 == 0 else -1.2
         tweens.append(
             f"""
-            tl.fromTo("#beat-inner-{idx}", {{ y: 36, opacity: 0, scale: 0.97 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.3)" }}, {st:.2f});
+            tl.fromTo("#beat-inner-{idx}", {{ x: {enter_x}, y: 28, rotation: {enter_rot}, opacity: 0, scale: 0.96 }}, {{ x: 0, y: 0, rotation: 0, opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.4)" }}, {st:.2f});
             {extra_tween.replace("__START__", f"{st:.2f}")}
-            tl.to("#beat-inner-{idx}", {{ y: -20, opacity: 0, duration: 0.18, ease: "power2.in" }}, {max(st + dur - 0.2, st + 0.4):.2f});
+            tl.to("#beat-inner-{idx}", {{ y: -22, scale: 0.97, opacity: 0, duration: 0.2, ease: "power2.in" }}, {max(st + dur - 0.22, st + 0.4):.2f});
             """
         )
 
@@ -417,7 +426,10 @@ def _build_hyperframes_project(
     .beat-meta {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }}
     .step-pill {{ font-size: 23px; font-weight: 800; color: #fff; background: var(--emerald-dark); padding: 8px 20px; border-radius: 999px; }}
     .exam-mini {{ font-size: 23px; font-weight: 700; color: var(--muted); }}
-    .metric-tag {{ font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald-dark); margin-bottom: 10px; }}
+    .metric-tag {{ display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald-dark); margin-bottom: 10px; }}
+    .pulse-dot {{ width: 10px; height: 10px; border-radius: 999px; background: var(--emerald); display: inline-block; }}
+    .bar-num {{ font-size: 22px; font-weight: 900; color: var(--muted); }}
+    .hi-num {{ color: var(--emerald-dark); }}
     .beat-head {{ font-size: 44px; line-height: 1.15; font-weight: 800; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.02em; }}
     .beat-sub {{ font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--muted); }}
     .stat-layout {{ display: flex; align-items: center; gap: 34px; }}
