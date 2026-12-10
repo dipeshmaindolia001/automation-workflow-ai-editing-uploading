@@ -43,6 +43,7 @@ class VisualBeat(BaseModel):
     )
     metric_label: str = Field(..., description="Short label for chart/stat, e.g., 'High-Yield ROI'")
     metric_value: int = Field(..., ge=10, le=100, description="Numeric percentage 10-100 for animated chart/ring")
+    image_idx: int | None = Field(default=None, description="Optional index into story_images for image_card")
 
 
 class MenToolContent(BaseModel):
@@ -75,6 +76,7 @@ class MenToolContent(BaseModel):
         ),
     )
     instagram_caption: str = Field(..., description="Instagram Reels caption with CTA and hashtags")
+    story_images: list[str] | None = Field(default=None, description="Optional local image paths for photo story cards")
 
 
 def slugify(text: str) -> str:

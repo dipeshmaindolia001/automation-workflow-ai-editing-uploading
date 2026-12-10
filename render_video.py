@@ -190,6 +190,21 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
     headline = html.escape(_fix_caption_acronyms(str(beat.get("headline", ""))))
     subtext = html.escape(_fix_caption_acronyms(str(beat.get("subtext", ""))))
 
+    if vtype == "image_card" and beat.get("image_asset"):
+        img_src = html.escape(str(beat["image_asset"]))
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <div class="photo-frame">
+            <img id="photo-{idx}" src="{img_src}" class="photo-img" alt="{headline}" />
+          </div>
+          <p class="beat-sub" style="margin-top:16px;">{subtext}</p>
+        </div>
+        """
+        tween = f'tl.fromTo("#photo-{idx}", {{ scale: 1.24 }}, {{ scale: 1.34, duration: 4.5, ease: "sine.inOut" }}, __START__);'
+        return graphic, tween
+
     if vtype == "story_scene":
         # Lemo-Opuscar inspired animated stick-figure mentor + aspirant + lightbulb insight
         graphic = f"""
@@ -435,8 +450,21 @@ def _build_hyperframes_project(
         encoding="utf-8",
     )
 
+    # Copy optional story/reference images into assets/
+    copied_images: list[str] = []
+    for i, img_p in enumerate(content.get("story_images") or []):
+        src_p = Path(img_p)
+        if src_p.exists():
+            dest_name = f"story_{i}{src_p.suffix}"
+            shutil.copy2(src_p, assets_dir / dest_name)
+            copied_images.append(f"assets/{dest_name}")
+
     raw_beats = content.get("visual_beats") or [content.get("hook", "")]
     beats = [_normalize_beat(b, i) for i, b in enumerate(raw_beats)]
+    for b in beats:
+        if b.get("visual_type") == "image_card" and copied_images:
+            img_i = int(b.get("image_idx", 0)) % len(copied_images)
+            b["image_asset"] = copied_images[img_i]
     exam_tag = html.escape(f"{content.get('exam', 'JEE / NEET')} • {content.get('segment', '2027')}")
     short_heading = html.escape(" ".join(str(content.get("topic", "JEE & NEET 2027")).split()[:7]))
 
@@ -616,6 +644,8 @@ def _build_hyperframes_project(
     .beat-head {{ font-size: 44px; line-height: 1.15; font-weight: 800; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.02em; }}
     .beat-sub {{ font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--muted); }}
     .story-svg, .timeline-svg {{ width: 100%; height: auto; margin-top: 24px; display: block; }}
+    .photo-frame {{ width: 100%; height: 320px; border-radius: 22px; overflow: hidden; border: 2px solid #e2e8f0; margin-top: 12px; background: #0f172a; }}
+    .photo-img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }}
     .stat-layout {{ display: flex; align-items: center; gap: 34px; }}
     .ring-svg {{ width: 200px; height: 200px; flex-shrink: 0; }}
     .bars-grid {{ display: flex; align-items: flex-end; gap: 26px; height: 210px; margin-top: 28px; padding-top: 12px; }}
