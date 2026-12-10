@@ -72,9 +72,9 @@ def synthesize_tts_wav(tts_text: str, out_wav: Path) -> Path:
 
 def _fix_caption_acronyms(word: str) -> str:
     """Restore proper spelling for JEE, NEET, Mentskool, IITians, PYQ, IIT, AIIMS in captions & cards."""
-    cleaned = re.sub(r"\b(mentschool|ment\s*school|mentool|mentskool)\b", "Mentskool", word, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\b(itns|iitians|i\s*i\s*tians)\b", "IITians", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\b(itn|iitian|i\s*i\s*tian)\b", "IITian", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(mentschool|ment\s*school|mentool|mentscool|mentskool)\b", "Mentskool", word, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(itns|iitians|i\s*i\s*tians|itians)\b", "IITians", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(itn|iitian|i\s*i\s*tian|itian)\b", "IITian", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\b(jee|gee)\b", "JEE", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\b(neet|neat)\b", "NEET", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\bpyqs?\b", lambda m: "PYQs" if m.group(0).lower().endswith("s") else "PYQ", cleaned, flags=re.IGNORECASE)
@@ -418,12 +418,22 @@ def _build_hyperframes_project(
     tweens.append(f'tl.to("#orb-1", {{ x: 50, y: 70, scale: 1.12, duration: {duration:.2f}, ease: "sine.inOut" }}, 0);')
     tweens.append(f'tl.to("#orb-2", {{ x: -45, y: -55, scale: 1.1, duration: {duration:.2f}, ease: "sine.inOut" }}, 0);')
 
+    is_dossier = content.get("style") == "dossier"
+    ground_hex = "#f5efe2" if is_dossier else "#faf8f3"
+    grid_css = (
+        "background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.6px, transparent 1.6px); background-size: 22px 22px;"
+        if is_dossier
+        else "background-image: linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px); background-size: 64px 64px;"
+    )
+    card_border = "3px solid #0f172a; box-shadow: 8px 8px 0px #0f172a;" if is_dossier else "2px solid #e2e8f0; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);"
+    kicker_prefix = "DOSSIER FILE • " if is_dossier else ""
+
     # Bold, short animated Main Heading banner in opening seconds (0 -> 4.5s)
     scene_html.append(
         f"""
         <div id="main-heading" class="clip heading-wrap" data-start="0" data-duration="{heading_dur:.2f}" data-track-index="1">
           <div id="heading-in" class="heading-banner">
-            <span class="heading-kicker">{exam_tag}</span>
+            <span class="heading-kicker">{kicker_prefix}{exam_tag}</span>
             <h1 class="heading-text">{short_heading}</h1>
           </div>
         </div>
@@ -513,7 +523,7 @@ def _build_hyperframes_project(
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
   <style>
     :root {{
-      --ground: #faf8f3; --ink: #0f172a; --muted: #475569;
+      --ground: {ground_hex}; --ink: #0f172a; --muted: #475569;
       --emerald: #10b981; --emerald-dark: #059669; --teal: #14b8a6; --soft: #ecfdf5;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -521,9 +531,7 @@ def _build_hyperframes_project(
     #root {{ position: relative; width: 100%; height: 100%; }}
     .bg-grid {{
       position: absolute; inset: 0;
-      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-      background-size: 64px 64px;
+      {grid_css}
     }}
     .orb {{ position: absolute; border-radius: 999px; opacity: 0.22; }}
     #orb-1 {{ width: 520px; height: 520px; top: 140px; left: -140px; background: radial-gradient(circle, var(--emerald) 0%, transparent 70%); }}
@@ -558,8 +566,8 @@ def _build_hyperframes_project(
       display: flex; align-items: center; justify-content: center;
     }}
     .card {{
-      width: 100%; background: rgba(255, 255, 255, 0.97); border: 2px solid #e2e8f0; border-radius: 34px;
-      padding: 46px 46px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+      width: 100%; background: rgba(255, 255, 255, 0.98); border-radius: 30px;
+      padding: 46px 46px; {card_border}
     }}
     .badge {{
       display: inline-block; font-size: 23px; font-weight: 800; letter-spacing: 0.06em;

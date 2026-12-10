@@ -271,6 +271,7 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Run the MenTool end-to-end automation pipeline.")
     parser.add_argument("--topic", type=str, default=None, help="Optional custom topic override")
+    parser.add_argument("--style", type=str, default="default", choices=["default", "dossier"], help="Visual style")
     parser.add_argument("--re-render", type=str, default=None, help="Re-render an existing metadata JSON file")
     parser.add_argument("--generate-only", action="store_true", help="Only generate script/metadata JSON")
     parser.add_argument("--skip-upload", action="store_true", help="Generate and render, but do not upload")
@@ -315,11 +316,13 @@ def main() -> None:
                 print("Done (--generate-only).")
                 return
 
-        print("[2/3] Generating Gemini TTS voiceover & rendering 9:16 MenTool video...")
+        print("[2/3] Generating Gemini TTS voiceover & rendering 9:16 Mentskool video...")
         update_pipeline_status("tts_voiceover", "running", detail="Synthesizing Gemini 3.8 TTS voiceover...")
+        render_payload = content.model_dump()
+        render_payload["style"] = args.style
         output_video = render_mentool_video(
             output_filename=f"{base_name}.mp4",
-            content=content.model_dump(),
+            content=render_payload,
             status_cb=lambda stg, st, msg: update_pipeline_status(stg, st, detail=msg),
         )
         update_pipeline_status(
