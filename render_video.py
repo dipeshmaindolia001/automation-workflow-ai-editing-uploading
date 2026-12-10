@@ -11,6 +11,7 @@ Matches reference style (ig-reel-1 / ig-reel-2):
 from __future__ import annotations
 
 import base64
+import difflib
 import html
 import json
 import os
@@ -111,30 +112,49 @@ def transcribe_word_groups(
         data = json.loads(json_path.read_text(encoding="utf-8"))
         segments = data.get("segments", [])
 
-    # Segment-locked clean-script alignment: exact spelling from clean_script + exact timing from Whisper segments
+    # Anchor-locked word alignment: pin clean_script words to exact Whisper word timestamps via SequenceMatcher
     clean_words = [_fix_caption_acronyms(w) for w in clean_script.split() if w.strip()]
-    if clean_words and segments:
-        seg_counts = [max(len(str(s.get("text", "")).split()), 1) for s in segments]
-        total_spoken = max(sum(seg_counts), 1)
-        timed_words: list[dict[str, Any]] = []
-        cursor = 0
-        for idx, seg in enumerate(segments):
-            s_start = float(seg["start"])
-            s_end = max(float(seg["end"]), s_start + 0.2)
-            if idx == len(segments) - 1:
-                seg_clean = clean_words[cursor:]
-            else:
-                take = max(1, round(len(clean_words) * (seg_counts[idx] / total_spoken)))
-                seg_clean = clean_words[cursor : cursor + take]
-                cursor += take
-            if not seg_clean:
-                continue
-            step = (s_end - s_start) / len(seg_clean)
-            for wi, cw in enumerate(seg_clean):
-                timed_words.append(
-                    {"text": cw, "start": round(s_start + wi * step, 2), "end": round(s_start + (wi + 1) * step, 2)}
-                )
-        words = timed_words
+    whisper_words: list[dict[str, Any]] = []
+    for seg in segments:
+        for w in seg.get("words") or []:
+            txt = str(w.get("word", "")).strip()
+            if txt:
+                whisper_words.append({"text": txt, "start": float(w["start"]), "end": float(w["end"])})
+
+    if clean_words and whisper_words:
+        norm_clean = [re.sub(r"[^a-z0-9]", "", _fix_caption_acronyms(w).lower()) for w in clean_words]
+        norm_whisp = [re.sub(r"[^a-z0-9]", "", _fix_caption_acronyms(w["text"]).lower()) for w in whisper_words]
+        sm = difflib.SequenceMatcher(None, norm_clean, norm_whisp, autojunk=False)
+        anchors: dict[int, tuple[float, float]] = {}
+        for i, j, n in sm.get_matching_blocks():
+            for k in range(n):
+                anchors[i + k] = (whisper_words[j + k]["start"], whisper_words[j + k]["end"])
+
+        # Interpolate unanchored spans strictly between adjacent anchor timestamps
+        words = []
+        sorted_idx = sorted(anchors.keys())
+        last_ci = -1
+        last_t = whisper_words[0]["start"]
+        for ci in sorted_idx + [len(clean_words)]:
+            next_t = anchors[ci][0] if ci < len(clean_words) else max(whisper_words[-1]["end"], duration - 0.1)
+            gap_count = ci - last_ci - 1
+            if gap_count > 0:
+                span = max(next_t - last_t, 0.15 * gap_count)
+                step = span / gap_count
+                for g in range(gap_count):
+                    c_pos = last_ci + 1 + g
+                    words.append(
+                        {
+                            "text": clean_words[c_pos],
+                            "start": round(last_t + g * step, 2),
+                            "end": round(last_t + (g + 1) * step, 2),
+                        }
+                    )
+            if ci < len(clean_words):
+                a_s, a_e = anchors[ci]
+                words.append({"text": clean_words[ci], "start": round(a_s, 2), "end": round(max(a_e, a_s + 0.12), 2)})
+                last_t = max(a_e, a_s + 0.12)
+            last_ci = ci
     elif clean_words:
         step = max(duration - 0.3, 1.0) / len(clean_words)
         words = [
@@ -142,12 +162,10 @@ def transcribe_word_groups(
             for i, cw in enumerate(clean_words)
         ]
     else:
-        words = []
-        for seg in segments:
-            for w in seg.get("words") or []:
-                txt = _fix_caption_acronyms(str(w.get("word", "")).strip())
-                if txt:
-                    words.append({"text": txt, "start": float(w["start"]), "end": float(w["end"])})
+        words = [
+            {"text": _fix_caption_acronyms(w["text"]), "start": w["start"], "end": w["end"]}
+            for w in whisper_words
+        ]
 
     if not words:
         return []
