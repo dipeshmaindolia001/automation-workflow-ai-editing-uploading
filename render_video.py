@@ -71,8 +71,11 @@ def synthesize_tts_wav(tts_text: str, out_wav: Path) -> Path:
 
 
 def _fix_caption_acronyms(word: str) -> str:
-    """Restore proper uppercase for JEE, NEET, PYQ, IIT, AIIMS in Whisper & card output."""
-    cleaned = re.sub(r"\b(jee|gee)\b", "JEE", word, flags=re.IGNORECASE)
+    """Restore proper spelling for JEE, NEET, Mentskool, IITians, PYQ, IIT, AIIMS in captions & cards."""
+    cleaned = re.sub(r"\b(mentschool|ment\s*school|mentool|mentskool)\b", "Mentskool", word, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(itns|iitians|i\s*i\s*tians)\b", "IITians", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(itn|iitian|i\s*i\s*tian)\b", "IITian", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(jee|gee)\b", "JEE", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\b(neet|neat)\b", "NEET", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\bpyqs?\b", lambda m: "PYQs" if m.group(0).lower().endswith("s") else "PYQ", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\biits?\b", lambda m: "IITs" if m.group(0).lower().endswith("s") else "IIT", cleaned, flags=re.IGNORECASE)
@@ -153,6 +156,67 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
     label = html.escape(_fix_caption_acronyms(str(beat.get("metric_label", "Focus"))))
     headline = html.escape(_fix_caption_acronyms(str(beat.get("headline", ""))))
     subtext = html.escape(_fix_caption_acronyms(str(beat.get("subtext", ""))))
+
+    if vtype == "story_scene":
+        # Lemo-Opuscar inspired code-drawn stick-figure mentor + aspirant scene
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <p class="beat-sub">{subtext}</p>
+          <svg class="story-svg" viewBox="0 0 520 180">
+            <line x1="20" y1="158" x2="500" y2="158" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            <g id="stu-{idx}">
+              <circle cx="120" cy="56" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+              <line x1="120" y1="74" x2="120" y2="122" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="120" y1="92" x2="154" y2="104" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="120" y1="92" x2="92" y2="108" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="120" y1="122" x2="100" y2="156" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="120" y1="122" x2="140" y2="156" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <rect x="148" y="102" width="38" height="24" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+            </g>
+            <path id="arc-{idx}" d="M 190 74 Q 260 24 330 74" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="220" stroke-dashoffset="220" stroke-linecap="round"/>
+            <g id="men-{idx}">
+              <circle cx="390" cy="48" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="5"/>
+              <line x1="390" y1="68" x2="390" y2="120" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line x1="390" y1="88" x2="352" y2="96" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line x1="390" y1="88" x2="424" y2="106" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line x1="390" y1="120" x2="370" y2="156" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line x1="390" y1="120" x2="410" y2="156" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <rect x="342" y="14" width="96" height="22" rx="11" fill="#059669"/>
+              <text x="390" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">MENTOR</text>
+            </g>
+          </svg>
+        </div>
+        """
+        tween = (
+            f'tl.fromTo("#stu-{idx}", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }}, __START__ + 0.1);'
+            f'tl.fromTo("#men-{idx}", {{ x: 24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }}, __START__ + 0.18);'
+            f'tl.to("#arc-{idx}", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.65, ease: "power2.out" }}, __START__ + 0.3);'
+        )
+        return graphic, tween
+
+    if vtype == "timeline":
+        graphic = f"""
+        <div class="timeline-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <p class="beat-sub">{subtext}</p>
+          <svg class="timeline-svg" viewBox="0 0 520 130">
+            <line x1="70" y1="54" x2="450" y2="54" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+            <line id="tl-line-{idx}" x1="70" y1="54" x2="450" y2="54" stroke="#10b981" stroke-width="8" stroke-dasharray="380" stroke-dashoffset="380" stroke-linecap="round"/>
+            <g id="n1-{idx}"><circle cx="70" cy="54" r="22" fill="#059669"/><text x="70" y="61" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">1</text><text x="70" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">Start</text></g>
+            <g id="n2-{idx}"><circle cx="260" cy="54" r="22" fill="#14b8a6"/><text x="260" y="61" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">2</text><text x="260" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">Weekly</text></g>
+            <g id="n3-{idx}"><circle cx="450" cy="54" r="22" fill="#0f172a"/><text x="450" y="61" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">3</text><text x="450" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#059669">Rank</text></g>
+          </svg>
+        </div>
+        """
+        tween = (
+            f'tl.to("#tl-line-{idx}", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.75, ease: "power2.out" }}, __START__ + 0.12);'
+            f'tl.fromTo(["#n1-{idx}", "#n2-{idx}", "#n3-{idx}"], {{ scale: 0.5, opacity: 0, transformOrigin: "center" }}, '
+            f'{{ scale: 1, opacity: 1, duration: 0.35, stagger: 0.16, ease: "back.out(1.8)" }}, __START__ + 0.15);'
+        )
+        return graphic, tween
 
     if vtype == "stat":
         circumference = 339.29
@@ -341,7 +405,7 @@ def _build_hyperframes_project(
 
     # Progressive word-by-word reveal captions (exact Whisper word timestamps, ig-reel-1 / ig-reel-2 look)
     cap_html: list[str] = []
-    emphasis_re = re.compile(r"^(JEE|NEET|IIT|AIIMS|PYQ|100%|99%|NCERT|\d+[+%a-zA-Z]*)$", re.IGNORECASE)
+    emphasis_re = re.compile(r"^(JEE|NEET|IIT|IITians|IITian|AIIMS|PYQ|Mentskool|100%|99%|NCERT|\d+[+%a-zA-Z]*)$", re.IGNORECASE)
     for g_idx, grp in enumerate(caption_groups):
         g_start = max(0.0, float(grp["start"]))
         g_dur = round(max(float(grp["end"]) - g_start, 0.3), 2)
@@ -432,6 +496,7 @@ def _build_hyperframes_project(
     .hi-num {{ color: var(--emerald-dark); }}
     .beat-head {{ font-size: 44px; line-height: 1.15; font-weight: 800; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.02em; }}
     .beat-sub {{ font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--muted); }}
+    .story-svg, .timeline-svg {{ width: 100%; height: auto; margin-top: 24px; display: block; }}
     .stat-layout {{ display: flex; align-items: center; gap: 34px; }}
     .ring-svg {{ width: 200px; height: 200px; flex-shrink: 0; }}
     .bars-grid {{ display: flex; align-items: flex-end; gap: 26px; height: 210px; margin-top: 28px; padding-top: 12px; }}

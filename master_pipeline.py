@@ -37,7 +37,7 @@ class VisualBeat(BaseModel):
 
     headline: str = Field(..., description="Short 3-6 word punchy visual headline")
     subtext: str = Field(..., description="Max 8-10 word supporting line in simple English/Hinglish")
-    visual_type: str = Field(..., description="One of: stat, bar_chart, checklist, comparison")
+    visual_type: str = Field(..., description="One of: story_scene, timeline, stat, bar_chart, checklist, comparison")
     metric_label: str = Field(..., description="Short label for chart/stat, e.g., 'High-Yield ROI'")
     metric_value: int = Field(..., ge=10, le=100, description="Numeric percentage 10-100 for animated chart/ring")
 
@@ -81,8 +81,11 @@ def slugify(text: str) -> str:
 
 
 def normalize_for_tts(text: str) -> str:
-    """Enforce exact spoken pronunciation for JEE, NEET, and Indian exam acronyms."""
+    """Enforce exact spoken pronunciation for JEE, NEET, Mentskool, IITians, and exam acronyms."""
     replacements = [
+        (r"\bMentskool\b", "Mentschool"),
+        (r"\bIITians\b", "I I Tians"),
+        (r"\bIITian\b", "I I Tian"),
         (r"\bJEE\b", "jee"),
         (r"\bNEET\b", "neet"),
         (r"\bAIIMS\b", "Aims"),
@@ -225,8 +228,8 @@ def generate_content(topic_entry: dict[str, Any] | None, custom_topic: str | Non
         "- In `script`, write JEE, NEET, PYQ, IIT, AIIMS normally for on-screen captions.\n"
         "- In `tts_script`, write phonetic spelling so TTS pronounces them right: "
         "'jee' (single syllable rhyming with see, NOT J-E-E) for JEE, 'neet' (rhyming with neat) for NEET, "
-        "'Aims' for AIIMS, and 'P Y Q' for PYQ.\n"
-        "- Provide 6 to 8 fast-paced `visual_beats` mixing `stat`, `bar_chart`, `checklist`, and `comparison` so the screen changes every ~4 seconds.\n"
+        "'Mentschool' for Mentskool, 'I I Tians' for IITians, 'Aims' for AIIMS, and 'P Y Q' for PYQ.\n"
+        "- Provide 6 to 8 fast-paced `visual_beats` mixing `story_scene`, `timeline`, `stat`, `bar_chart`, `checklist`, and `comparison` so the screen changes every ~4 seconds.\n"
         "- `youtube_title` must be <= 100 chars and include #Shorts.\n"
         "- `youtube_description` must be ~3000-4200 characters (under YouTube's 5000 char limit), SEO-packed with JEE/NEET 2027 keywords, actionable summary, Mentskool (mentskool.com) 1:1 IIT/AIIMS mentorship info, and hashtags."
     )
