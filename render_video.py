@@ -473,6 +473,28 @@ def _build_hyperframes_project(
         )
         bgm_html = f'<audio id="bgm" src="assets/bgm.wav" class="clip" data-start="0" data-duration="{duration:.2f}" data-track-index="4"></audio>'
 
+    # Optional transition whoosh SFX pre-trimmed to 0.55s at 22% volume
+    has_sfx = False
+    sfx_raw = content.get("sfx_path")
+    if sfx_raw and Path(sfx_raw).exists():
+        sfx_dest = assets_dir / "whoosh.wav"
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(sfx_raw),
+                "-t",
+                "0.55",
+                "-af",
+                "volume=0.22,afade=t=out:st=0.30:d=0.25",
+                str(sfx_dest),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        has_sfx = True
+
     # Copy optional story/reference images into assets/
     copied_images: list[str] = []
     for i, img_p in enumerate(content.get("story_images") or []):
@@ -548,6 +570,10 @@ def _build_hyperframes_project(
             </div>
             """
         )
+        if has_sfx and idx > 0 and st + 0.55 < duration:
+            scene_html.append(
+                f'<audio id="sfx-{idx}" src="assets/whoosh.wav" class="clip" data-start="{st:.2f}" data-duration="0.55" data-track-index="5"></audio>'
+            )
         enter_x = 34 if idx % 2 == 0 else -34
         enter_rot = 1.2 if idx % 2 == 0 else -1.2
         tweens.append(
