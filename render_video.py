@@ -83,8 +83,10 @@ def _fix_caption_acronyms(word: str) -> str:
     return cleaned
 
 
-def transcribe_word_groups(wav_path: Path, ai_editing_dir: Path, out_dir: Path, duration: float) -> list[dict[str, Any]]:
-    """Run transcribe.py with --language en to get exact per-word Roman-script timestamps."""
+def transcribe_word_groups(
+    wav_path: Path, ai_editing_dir: Path, out_dir: Path, duration: float, clean_script: str = ""
+) -> list[dict[str, Any]]:
+    """Run transcribe.py for exact speech segment timestamps, then lock clean script words onto them."""
     transcribe_script = ai_editing_dir / "skills" / "transcribe.py"
     out_dir.mkdir(parents=True, exist_ok=True)
     if transcribe_script.exists():
@@ -104,21 +106,52 @@ def transcribe_word_groups(wav_path: Path, ai_editing_dir: Path, out_dir: Path, 
         )
 
     json_path = out_dir / f"{wav_path.stem}.transcript.json"
-    if not json_path.exists():
-        return []
+    segments: list[dict[str, Any]] = []
+    if json_path.exists():
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+        segments = data.get("segments", [])
 
-    data = json.loads(json_path.read_text(encoding="utf-8"))
-    words: list[dict[str, Any]] = []
-    for seg in data.get("segments", []):
-        for w in seg.get("words") or []:
-            txt = _fix_caption_acronyms(str(w.get("word", "")).strip())
-            if txt:
-                words.append({"text": txt, "start": float(w["start"]), "end": float(w["end"])})
+    # Segment-locked clean-script alignment: exact spelling from clean_script + exact timing from Whisper segments
+    clean_words = [_fix_caption_acronyms(w) for w in clean_script.split() if w.strip()]
+    if clean_words and segments:
+        seg_counts = [max(len(str(s.get("text", "")).split()), 1) for s in segments]
+        total_spoken = max(sum(seg_counts), 1)
+        timed_words: list[dict[str, Any]] = []
+        cursor = 0
+        for idx, seg in enumerate(segments):
+            s_start = float(seg["start"])
+            s_end = max(float(seg["end"]), s_start + 0.2)
+            if idx == len(segments) - 1:
+                seg_clean = clean_words[cursor:]
+            else:
+                take = max(1, round(len(clean_words) * (seg_counts[idx] / total_spoken)))
+                seg_clean = clean_words[cursor : cursor + take]
+                cursor += take
+            if not seg_clean:
+                continue
+            step = (s_end - s_start) / len(seg_clean)
+            for wi, cw in enumerate(seg_clean):
+                timed_words.append(
+                    {"text": cw, "start": round(s_start + wi * step, 2), "end": round(s_start + (wi + 1) * step, 2)}
+                )
+        words = timed_words
+    elif clean_words:
+        step = max(duration - 0.3, 1.0) / len(clean_words)
+        words = [
+            {"text": cw, "start": round(0.15 + i * step, 2), "end": round(0.15 + (i + 1) * step, 2)}
+            for i, cw in enumerate(clean_words)
+        ]
+    else:
+        words = []
+        for seg in segments:
+            for w in seg.get("words") or []:
+                txt = _fix_caption_acronyms(str(w.get("word", "")).strip())
+                if txt:
+                    words.append({"text": txt, "start": float(w["start"]), "end": float(w["end"])})
 
     if not words:
         return []
 
-    # Group into crisp 4-5 word phrases (like ig-reel-1 / ig-reel-2) while keeping exact per-word start times
     groups: list[dict[str, Any]] = []
     buf: list[dict[str, Any]] = []
     for i, w in enumerate(words):
@@ -660,7 +693,9 @@ def render_mentool_video(
         status_cb("video_render", "running", "Transcribing word timestamps & building HyperFrames 9:16...")
 
     duration = get_wav_duration(wav_path)
-    caption_groups = transcribe_word_groups(wav_path, ai_editing_dir, export_dir / "_captions", duration)
+    caption_groups = transcribe_word_groups(
+        wav_path, ai_editing_dir, export_dir / "_captions", duration, clean_script=content.get("script", "")
+    )
 
     build_dir = Path("output_metadata") / "_hf_build" / stem
     _build_hyperframes_project(build_dir, wav_path, duration, content, caption_groups, ai_editing_dir)
