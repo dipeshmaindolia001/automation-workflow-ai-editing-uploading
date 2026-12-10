@@ -77,6 +77,7 @@ class MenToolContent(BaseModel):
     )
     instagram_caption: str = Field(..., description="Instagram Reels caption with CTA and hashtags")
     story_images: list[str] | None = Field(default=None, description="Optional local image paths for photo story cards")
+    bgm_path: str | None = Field(default=None, description="Optional background music audio file path")
 
 
 def slugify(text: str) -> str:

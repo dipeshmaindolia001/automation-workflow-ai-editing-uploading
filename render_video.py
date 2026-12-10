@@ -202,7 +202,7 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
           <p class="beat-sub" style="margin-top:16px;">{subtext}</p>
         </div>
         """
-        tween = f'tl.fromTo("#photo-{idx}", {{ scale: 1.24 }}, {{ scale: 1.34, duration: 4.5, ease: "sine.inOut" }}, __START__);'
+        tween = f'tl.fromTo("#photo-{idx}", {{ scale: 1.0, transformOrigin: "center top" }}, {{ scale: 1.06, duration: 4.5, ease: "sine.inOut" }}, __START__);'
         return graphic, tween
 
     if vtype == "story_scene":
@@ -450,6 +450,29 @@ def _build_hyperframes_project(
         encoding="utf-8",
     )
 
+    # Optional background music pre-ducked to 14% volume with 2s fade-out via FFmpeg
+    bgm_html = ""
+    bgm_raw = content.get("bgm_path")
+    if bgm_raw and Path(bgm_raw).exists():
+        bgm_dest = assets_dir / "bgm.wav"
+        fade_start = max(duration - 2.0, 0.5)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(bgm_raw),
+                "-t",
+                f"{duration:.2f}",
+                "-af",
+                f"volume=0.14,afade=t=in:st=0:d=0.6,afade=t=out:st={fade_start:.2f}:d=2.0",
+                str(bgm_dest),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        bgm_html = f'<audio id="bgm" src="assets/bgm.wav" class="clip" data-start="0" data-duration="{duration:.2f}" data-track-index="4"></audio>'
+
     # Copy optional story/reference images into assets/
     copied_images: list[str] = []
     for i, img_p in enumerate(content.get("story_images") or []):
@@ -644,8 +667,8 @@ def _build_hyperframes_project(
     .beat-head {{ font-size: 44px; line-height: 1.15; font-weight: 800; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.02em; }}
     .beat-sub {{ font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--muted); }}
     .story-svg, .timeline-svg {{ width: 100%; height: auto; margin-top: 24px; display: block; }}
-    .photo-frame {{ width: 100%; height: 320px; border-radius: 22px; overflow: hidden; border: 2px solid #e2e8f0; margin-top: 12px; background: #0f172a; }}
-    .photo-img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }}
+    .photo-frame {{ width: 100%; height: 400px; border-radius: 22px; overflow: hidden; border: 2px solid #e2e8f0; margin-top: 12px; background: #f1f5f9; }}
+    .photo-img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }}
     .stat-layout {{ display: flex; align-items: center; gap: 34px; }}
     .ring-svg {{ width: 200px; height: 200px; flex-shrink: 0; }}
     .bars-grid {{ display: flex; align-items: flex-end; gap: 26px; height: 210px; margin-top: 28px; padding-top: 12px; }}
@@ -684,6 +707,7 @@ def _build_hyperframes_project(
       <div id="global-progress"></div>
     </div>
     <audio id="vo" src="assets/vo.wav" class="clip" data-start="0" data-duration="{duration:.2f}" data-track-index="4"></audio>
+    {bgm_html}
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
