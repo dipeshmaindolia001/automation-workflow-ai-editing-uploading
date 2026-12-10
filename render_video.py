@@ -158,41 +158,119 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
     subtext = html.escape(_fix_caption_acronyms(str(beat.get("subtext", ""))))
 
     if vtype == "story_scene":
-        # Lemo-Opuscar inspired code-drawn stick-figure mentor + aspirant scene
+        # Lemo-Opuscar inspired animated stick-figure mentor + aspirant + lightbulb insight
         graphic = f"""
         <div class="story-layout">
           <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
           <h2 class="beat-head">{headline}</h2>
           <p class="beat-sub">{subtext}</p>
-          <svg class="story-svg" viewBox="0 0 520 180">
-            <line x1="20" y1="158" x2="500" y2="158" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <svg class="story-svg" viewBox="0 0 520 190">
+            <line x1="20" y1="168" x2="500" y2="168" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
             <g id="stu-{idx}">
-              <circle cx="120" cy="56" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
-              <line x1="120" y1="74" x2="120" y2="122" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-              <line x1="120" y1="92" x2="154" y2="104" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-              <line x1="120" y1="92" x2="92" y2="108" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-              <line x1="120" y1="122" x2="100" y2="156" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-              <line x1="120" y1="122" x2="140" y2="156" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-              <rect x="148" y="102" width="38" height="24" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+              <circle cx="120" cy="66" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+              <line x1="120" y1="84" x2="120" y2="132" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line id="stu-arm-{idx}" x1="120" y1="102" x2="156" y2="92" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="120" y1="102" x2="92" y2="118" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="120" y1="132" x2="100" y2="166" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="120" y1="132" x2="140" y2="166" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <rect x="148" y="114" width="38" height="24" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
             </g>
-            <path id="arc-{idx}" d="M 190 74 Q 260 24 330 74" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="220" stroke-dashoffset="220" stroke-linecap="round"/>
+            <g id="bulb-{idx}">
+              <circle cx="260" cy="40" r="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+              <text x="260" y="47" text-anchor="middle" font-size="20">💡</text>
+            </g>
+            <path id="arc-{idx}" d="M 185 84 Q 260 36 335 84" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="220" stroke-dashoffset="220" stroke-linecap="round"/>
             <g id="men-{idx}">
-              <circle cx="390" cy="48" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="5"/>
-              <line x1="390" y1="68" x2="390" y2="120" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
-              <line x1="390" y1="88" x2="352" y2="96" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
-              <line x1="390" y1="88" x2="424" y2="106" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
-              <line x1="390" y1="120" x2="370" y2="156" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
-              <line x1="390" y1="120" x2="410" y2="156" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
-              <rect x="342" y="14" width="96" height="22" rx="11" fill="#059669"/>
-              <text x="390" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">MENTOR</text>
+              <circle cx="390" cy="58" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="5"/>
+              <line x1="390" y1="78" x2="390" y2="130" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line id="men-arm-{idx}" x1="390" y1="98" x2="350" y2="86" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line x1="390" y1="98" x2="424" y2="116" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line x1="390" y1="130" x2="370" y2="166" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <line x1="390" y1="130" x2="410" y2="166" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+              <rect x="342" y="16" width="96" height="22" rx="11" fill="#059669"/>
+              <text x="390" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">MENTOR</text>
             </g>
           </svg>
         </div>
         """
         tween = (
-            f'tl.fromTo("#stu-{idx}", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }}, __START__ + 0.1);'
-            f'tl.fromTo("#men-{idx}", {{ x: 24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }}, __START__ + 0.18);'
-            f'tl.to("#arc-{idx}", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.65, ease: "power2.out" }}, __START__ + 0.3);'
+            f'tl.fromTo("#stu-{idx}", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }}, __START__ + 0.08);'
+            f'tl.fromTo("#men-{idx}", {{ x: 24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }}, __START__ + 0.14);'
+            f'tl.to("#arc-{idx}", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.6, ease: "power2.out" }}, __START__ + 0.22);'
+            f'tl.fromTo("#bulb-{idx}", {{ scale: 0, y: 14, opacity: 0, transformOrigin: "center" }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }}, __START__ + 0.45);'
+            f'tl.to("#stu-arm-{idx}", {{ rotation: -14, transformOrigin: "120px 102px", duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut" }}, __START__ + 0.3);'
+            f'tl.to("#men-arm-{idx}", {{ rotation: 12, transformOrigin: "390px 98px", duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut" }}, __START__ + 0.35);'
+        )
+        return graphic, tween
+
+    if vtype == "concept_web":
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <p class="beat-sub">{subtext}</p>
+          <svg class="story-svg" viewBox="0 0 520 185">
+            <line id="cw-l1-{idx}" x1="260" y1="92" x2="105" y2="42" stroke="#10b981" stroke-width="4" stroke-dasharray="180" stroke-dashoffset="180"/>
+            <line id="cw-l2-{idx}" x1="260" y1="92" x2="415" y2="42" stroke="#14b8a6" stroke-width="4" stroke-dasharray="180" stroke-dashoffset="180"/>
+            <line id="cw-l3-{idx}" x1="260" y1="92" x2="105" y2="146" stroke="#14b8a6" stroke-width="4" stroke-dasharray="180" stroke-dashoffset="180"/>
+            <line id="cw-l4-{idx}" x1="260" y1="92" x2="415" y2="146" stroke="#10b981" stroke-width="4" stroke-dasharray="180" stroke-dashoffset="180"/>
+            <g id="cw-core-{idx}"><rect x="195" y="66" width="130" height="52" rx="26" fill="#0f172a"/><text x="260" y="98" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">CORE SYSTEM</text></g>
+            <g id="cw-n1-{idx}"><rect x="45" y="22" width="120" height="38" rx="19" fill="#ecfdf5" stroke="#10b981" stroke-width="3"/><text x="105" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">NCERT</text></g>
+            <g id="cw-n2-{idx}"><rect x="355" y="22" width="120" height="38" rx="19" fill="#ecfdf5" stroke="#14b8a6" stroke-width="3"/><text x="415" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#0d9488">PYQs</text></g>
+            <g id="cw-n3-{idx}"><rect x="45" y="126" width="120" height="38" rx="19" fill="#ecfdf5" stroke="#14b8a6" stroke-width="3"/><text x="105" y="151" text-anchor="middle" font-size="14" font-weight="800" fill="#0d9488">MOCKS</text></g>
+            <g id="cw-n4-{idx}"><rect x="355" y="126" width="120" height="38" rx="19" fill="#ecfdf5" stroke="#10b981" stroke-width="3"/><text x="415" y="151" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">REVIEW</text></g>
+          </svg>
+        </div>
+        """
+        tween = (
+            f'tl.fromTo("#cw-core-{idx}", {{ scale: 0.6, opacity: 0, transformOrigin: "center" }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.7)" }}, __START__ + 0.08);'
+            f'tl.to(["#cw-l1-{idx}", "#cw-l2-{idx}", "#cw-l3-{idx}", "#cw-l4-{idx}"], {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.45, stagger: 0.06, ease: "power2.out" }}, __START__ + 0.2);'
+            f'tl.fromTo(["#cw-n1-{idx}", "#cw-n2-{idx}", "#cw-n3-{idx}", "#cw-n4-{idx}"], {{ scale: 0.5, opacity: 0, transformOrigin: "center" }}, {{ scale: 1, opacity: 1, duration: 0.35, stagger: 0.08, ease: "back.out(1.8)" }}, __START__ + 0.32);'
+        )
+        return graphic, tween
+
+    if vtype == "split_compare":
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <p class="beat-sub">{subtext}</p>
+          <svg class="story-svg" viewBox="0 0 520 160">
+            <g id="sc-bad-{idx}">
+              <rect x="20" y="20" width="220" height="120" rx="22" fill="#fef2f2" stroke="#fca5a5" stroke-width="3"/>
+              <text x="130" y="64" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">✕ Random</text>
+              <text x="130" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">Low retention</text>
+            </g>
+            <g id="sc-good-{idx}">
+              <rect x="280" y="20" width="220" height="120" rx="22" fill="#ecfdf5" stroke="#10b981" stroke-width="3"/>
+              <text x="390" y="64" text-anchor="middle" font-size="22" font-weight="900" fill="#059669">✓ Structured</text>
+              <text x="390" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#064e3b">Top 1% system</text>
+            </g>
+          </svg>
+        </div>
+        """
+        tween = (
+            f'tl.fromTo("#sc-bad-{idx}", {{ x: -24, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, __START__ + 0.1);'
+            f'tl.fromTo("#sc-good-{idx}", {{ x: 24, opacity: 0, scale: 0.92 }}, {{ x: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }}, __START__ + 0.25);'
+        )
+        return graphic, tween
+
+    if vtype == "funnel":
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <p class="beat-sub">{subtext}</p>
+          <svg class="story-svg" viewBox="0 0 520 165">
+            <g id="fn-1-{idx}"><rect x="60" y="14" width="400" height="40" rx="14" fill="#e2e8f0"/><text x="260" y="40" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">Full Syllabus</text></g>
+            <g id="fn-2-{idx}"><rect x="120" y="64" width="280" height="40" rx="14" fill="#99f6e4"/><text x="260" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">High-Yield Topics</text></g>
+            <g id="fn-3-{idx}"><rect x="175" y="114" width="170" height="40" rx="14" fill="#059669"/><text x="260" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">{val}% Rank ROI</text></g>
+          </svg>
+        </div>
+        """
+        tween = (
+            f'tl.fromTo(["#fn-1-{idx}", "#fn-2-{idx}", "#fn-3-{idx}"], {{ y: -14, opacity: 0, scaleX: 0.85, transformOrigin: "center" }}, '
+            f'{{ y: 0, opacity: 1, scaleX: 1, duration: 0.36, stagger: 0.14, ease: "back.out(1.5)" }}, __START__ + 0.12);'
         )
         return graphic, tween
 
