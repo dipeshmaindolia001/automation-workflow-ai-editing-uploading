@@ -71,11 +71,11 @@ def synthesize_tts_wav(tts_text: str, out_wav: Path) -> Path:
 
 
 def _fix_caption_acronyms(word: str) -> str:
-    """Restore proper uppercase for JEE, NEET, PYQ, IIT, AIIMS in Whisper output."""
-    cleaned = re.sub(r"\bjee\b", "JEE", word, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\bneet\b", "NEET", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\bpyq\b", "PYQ", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\biit\b", "IIT", cleaned, flags=re.IGNORECASE)
+    """Restore proper uppercase for JEE, NEET, PYQ, IIT, AIIMS in Whisper & card output."""
+    cleaned = re.sub(r"\b(jee|gee)\b", "JEE", word, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(neet|neat)\b", "NEET", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bpyqs?\b", lambda m: "PYQs" if m.group(0).lower().endswith("s") else "PYQ", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\biits?\b", lambda m: "IITs" if m.group(0).lower().endswith("s") else "IIT", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\baiims\b", "AIIMS", cleaned, flags=re.IGNORECASE)
     return cleaned
 
@@ -150,9 +150,9 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
     """Return (inner_html, gsap_tweens) for a dynamic SVG/CSS motion-graphic scene."""
     vtype = beat.get("visual_type", "stat")
     val = int(beat.get("metric_value", 75))
-    label = html.escape(str(beat.get("metric_label", "Focus")))
-    headline = html.escape(str(beat.get("headline", "")))
-    subtext = html.escape(str(beat.get("subtext", "")))
+    label = html.escape(_fix_caption_acronyms(str(beat.get("metric_label", "Focus"))))
+    headline = html.escape(_fix_caption_acronyms(str(beat.get("headline", ""))))
+    subtext = html.escape(_fix_caption_acronyms(str(beat.get("subtext", ""))))
 
     if vtype == "stat":
         circumference = 339.29

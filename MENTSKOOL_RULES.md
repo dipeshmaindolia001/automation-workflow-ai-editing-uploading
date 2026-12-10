@@ -10,6 +10,7 @@ These rules apply to **every** Mentskool (`mentskool.com`) video generated in `D
    - Phonetic `tts_script` normalization: `JEE` → `jee`, `NEET` → `neet`, `AIIMS` → `Aims`, `PYQ` → `P Y Q`.
 4. **Captions (Reference Style: `ig-reel-1` / `ig-reel-2`):**
    - Run `transcribe.py` with `--language en` to get **exact per-word Whisper timestamps** in Roman script.
+   - Always normalize Whisper homophones in captions & cards (`neat` → `NEET`, `jee`/`gee` → `JEE`, `pyq` → `PYQ`, `iit` → `IIT`, `aiims` → `AIIMS`).
    - Render **progressive word-by-word reveal** (upcoming words dimmed, active/spoken words snap to `#0f172a` or bold `#059669` Mentskool Emerald at each word's exact `start` timestamp)—no clunky black pill box, zero audio-caption drift.
 5. **Bold Animated Main Heading:**
    - Show a short, bold, animated heading banner (e.g., `JEE 2027 • ...` or `NEET 2027 • ...`) during the opening seconds so viewers immediately know what the video is about.
