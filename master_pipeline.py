@@ -44,6 +44,11 @@ class VisualBeat(BaseModel):
     metric_label: str = Field(..., description="Short label for chart/stat, e.g., 'High-Yield ROI'")
     metric_value: int = Field(..., ge=10, le=100, description="Numeric percentage 10-100 for animated chart/ring")
     image_idx: int | None = Field(default=None, description="Optional index into story_images for image_card")
+    left_title: str | None = Field(default=None, description="Optional left column title for vs_matrix")
+    right_title: str | None = Field(default=None, description="Optional right column title for vs_matrix")
+    left_points: list[str] | None = Field(default=None, description="Optional left points for vs_matrix")
+    right_points: list[str] | None = Field(default=None, description="Optional right points for vs_matrix")
+    bars: list[dict[str, Any]] | None = Field(default=None, description="Optional bar items for score_bars")
 
 
 class MenToolContent(BaseModel):
