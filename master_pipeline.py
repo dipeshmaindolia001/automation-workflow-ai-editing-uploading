@@ -39,7 +39,7 @@ class VisualBeat(BaseModel):
     subtext: str = Field(..., description="Max 8-10 word supporting line in simple English/Hinglish")
     visual_type: str = Field(
         ...,
-        description="One of: story_scene, timeline, concept_web, split_compare, funnel, stat, bar_chart, checklist",
+        description="One of: vs_matrix, story_scene, timeline, concept_web, split_compare, funnel, stat, bar_chart, checklist",
     )
     metric_label: str = Field(..., description="Short label for chart/stat, e.g., 'High-Yield ROI'")
     metric_value: int = Field(..., ge=10, le=100, description="Numeric percentage 10-100 for animated chart/ring")

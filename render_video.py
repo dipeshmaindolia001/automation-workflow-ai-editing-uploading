@@ -208,6 +208,35 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
     headline = html.escape(_fix_caption_acronyms(str(beat.get("headline", ""))))
     subtext = html.escape(_fix_caption_acronyms(str(beat.get("subtext", ""))))
 
+    if vtype == "vs_matrix":
+        left_title = html.escape(str(beat.get("left_title", "Offline Coaching")))
+        right_title = html.escape(str(beat.get("right_title", "Online + Mentor")))
+        left_pts = beat.get("left_points") or ["Rs 1.5L+ / year", "2 hrs daily travel", "100+ batch size"]
+        right_pts = beat.get("right_points") or ["Flexible monthly", "Zero travel time", "1:1 weekly focus"]
+        l_items = "".join(f'<div class="vs-row bad-row"><span>✕</span>{html.escape(str(p))}</div>' for p in left_pts[:3])
+        r_items = "".join(f'<div class="vs-row good-row"><span>✓</span>{html.escape(str(p))}</div>' for p in right_pts[:3])
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <div class="vs-grid">
+            <div id="vs-l-{idx}" class="vs-col vs-left">
+              <div class="vs-head bad-head">{left_title}</div>
+              {l_items}
+            </div>
+            <div id="vs-r-{idx}" class="vs-col vs-right">
+              <div class="vs-head good-head">{right_title}</div>
+              {r_items}
+            </div>
+          </div>
+        </div>
+        """
+        tween = (
+            f'tl.fromTo("#vs-l-{idx}", {{ x: -28, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }}, __START__ + 0.1);'
+            f'tl.fromTo("#vs-r-{idx}", {{ x: 28, opacity: 0, scale: 0.95 }}, {{ x: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }}, __START__ + 0.22);'
+        )
+        return graphic, tween
+
     if vtype == "image_card" and beat.get("image_asset"):
         img_src = html.escape(str(beat["image_asset"]))
         graphic = f"""
@@ -711,6 +740,16 @@ def _build_hyperframes_project(
     .beat-head {{ font-size: 44px; line-height: 1.15; font-weight: 800; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.02em; }}
     .beat-sub {{ font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--muted); }}
     .story-svg, .timeline-svg {{ width: 100%; height: auto; margin-top: 24px; display: block; }}
+    .vs-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }}
+    .vs-col {{ border-radius: 22px; padding: 20px 18px; }}
+    .vs-left {{ background: #fef2f2; border: 2px solid #fecaca; }}
+    .vs-right {{ background: #ecfdf5; border: 2px solid #6ee7b7; }}
+    .vs-head {{ font-size: 24px; font-weight: 900; margin-bottom: 14px; text-align: center; }}
+    .bad-head {{ color: #b91c1c; }}
+    .good-head {{ color: #047857; }}
+    .vs-row {{ display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; margin-bottom: 12px; line-height: 1.25; }}
+    .bad-row {{ color: #7f1d1d; }}
+    .good-row {{ color: #064e3b; }}
     .photo-frame {{ width: 100%; height: 400px; border-radius: 22px; overflow: hidden; border: 2px solid #e2e8f0; margin-top: 12px; background: #f1f5f9; }}
     .photo-img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }}
     .stat-layout {{ display: flex; align-items: center; gap: 34px; }}
