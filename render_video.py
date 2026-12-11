@@ -213,12 +213,22 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
         right_title = html.escape(str(beat.get("right_title", "Online + Mentor")))
         left_pts = beat.get("left_points") or ["Rs 1.5L+ / year", "2 hrs daily travel", "100+ batch size"]
         right_pts = beat.get("right_points") or ["Flexible monthly", "Zero travel time", "1:1 weekly focus"]
+        l_logo = f'<img src="{html.escape(str(beat["left_logo_asset"]))}" class="vs-logo" alt="{left_title}" />' if beat.get("left_logo_asset") else ""
+        r_logo = f'<img src="{html.escape(str(beat["right_logo_asset"]))}" class="vs-logo" alt="{right_title}" />' if beat.get("right_logo_asset") else ""
+        is_neutral = bool(beat.get("neutral_vs"))
+        l_col_cls = "vs-col vs-neutral-l" if is_neutral else "vs-col vs-left"
+        r_col_cls = "vs-col vs-neutral-r" if is_neutral else "vs-col vs-right"
+        l_head_cls = "vs-head neutral-head" if is_neutral else "vs-head bad-head"
+        r_head_cls = "vs-head good-head"
+        l_sym = "•" if is_neutral else "✕"
+        r_sym = "✓"
+        l_row_cls = "vs-row neutral-row" if is_neutral else "vs-row bad-row"
         l_items = "".join(
-            f'<div id="vsl-{idx}-{ri}" class="vs-row bad-row"><span>✕</span>{html.escape(str(p))}</div>'
+            f'<div id="vsl-{idx}-{ri}" class="{l_row_cls}"><span>{l_sym}</span>{html.escape(str(p))}</div>'
             for ri, p in enumerate(left_pts[:3])
         )
         r_items = "".join(
-            f'<div id="vsr-{idx}-{ri}" class="vs-row good-row"><span>✓</span>{html.escape(str(p))}</div>'
+            f'<div id="vsr-{idx}-{ri}" class="vs-row good-row"><span>{r_sym}</span>{html.escape(str(p))}</div>'
             for ri, p in enumerate(right_pts[:3])
         )
         graphic = f"""
@@ -226,13 +236,15 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
           <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
           <h2 class="beat-head">{headline}</h2>
           <div class="vs-grid">
-            <div id="vs-l-{idx}" class="vs-col vs-left">
-              <div class="vs-head bad-head">{left_title}</div>
+            <div id="vs-l-{idx}" class="{l_col_cls}">
+              {l_logo}
+              <div class="{l_head_cls}">{left_title}</div>
               {l_items}
             </div>
             <div id="vs-badge-{idx}" class="vs-badge">VS</div>
-            <div id="vs-r-{idx}" class="vs-col vs-right">
-              <div class="vs-head good-head">{right_title}</div>
+            <div id="vs-r-{idx}" class="{r_col_cls}">
+              {r_logo}
+              <div class="{r_head_cls}">{right_title}</div>
               {r_items}
             </div>
           </div>
@@ -598,6 +610,11 @@ def _build_hyperframes_project(
         if b.get("visual_type") == "image_card" and copied_images:
             img_i = int(b.get("image_idx", 0)) % len(copied_images)
             b["image_asset"] = copied_images[img_i]
+        if b.get("visual_type") == "vs_matrix" and copied_images:
+            if b.get("left_logo_idx") is not None:
+                b["left_logo_asset"] = copied_images[int(b["left_logo_idx"]) % len(copied_images)]
+            if b.get("right_logo_idx") is not None:
+                b["right_logo_asset"] = copied_images[int(b["right_logo_idx"]) % len(copied_images)]
     exam_tag = html.escape(f"{content.get('exam', 'JEE / NEET')} • {content.get('segment', '2027')}")
     short_heading = html.escape(" ".join(str(content.get("topic", "JEE & NEET 2027")).split()[:7]))
 
@@ -791,12 +808,17 @@ def _build_hyperframes_project(
     .vs-col {{ border-radius: 22px; padding: 20px 18px; }}
     .vs-left {{ background: #fef2f2; border: 2px solid #fecaca; }}
     .vs-right {{ background: #ecfdf5; border: 2px solid #6ee7b7; }}
+    .vs-neutral-l {{ background: #f1f5f9; border: 2px solid #cbd5e1; }}
+    .vs-neutral-r {{ background: #ecfdf5; border: 2px solid #6ee7b7; }}
+    .vs-logo {{ width: 64px; height: 64px; object-fit: contain; border-radius: 999px; background: #ffffff; padding: 4px; display: block; margin: 0 auto 10px; border: 2px solid #e2e8f0; }}
     .vs-head {{ font-size: 24px; font-weight: 900; margin-bottom: 14px; text-align: center; }}
     .bad-head {{ color: #b91c1c; }}
     .good-head {{ color: #047857; }}
+    .neutral-head {{ color: #0f172a; }}
     .vs-row {{ display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; margin-bottom: 12px; line-height: 1.25; }}
     .bad-row {{ color: #7f1d1d; }}
     .good-row {{ color: #064e3b; }}
+    .neutral-row {{ color: #1e293b; }}
     .photo-frame {{ width: 100%; height: 400px; border-radius: 22px; overflow: hidden; border: 2px solid #e2e8f0; margin-top: 12px; background: #f1f5f9; }}
     .photo-img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }}
     .stat-layout {{ display: flex; align-items: center; gap: 34px; }}

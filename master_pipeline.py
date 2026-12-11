@@ -49,6 +49,9 @@ class VisualBeat(BaseModel):
     left_points: list[str] | None = Field(default=None, description="Optional left points for vs_matrix")
     right_points: list[str] | None = Field(default=None, description="Optional right points for vs_matrix")
     bars: list[dict[str, Any]] | None = Field(default=None, description="Optional bar items for score_bars")
+    left_logo_idx: int | None = Field(default=None, description="Optional left logo index in story_images")
+    right_logo_idx: int | None = Field(default=None, description="Optional right logo index in story_images")
+    neutral_vs: bool = Field(default=False, description="Use balanced neutral styling for fair brand comparisons")
 
 
 class MenToolContent(BaseModel):
