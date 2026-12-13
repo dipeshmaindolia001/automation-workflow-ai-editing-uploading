@@ -22,3 +22,9 @@ pipeline_status.json
 *.mp3
 *.srt
 *.vtt
+
+# Cloud pipeline build/output
+cloud/out/
+cloud/node_modules/
+!cloud/assets/
+!cloud/assets/**/*.mp3

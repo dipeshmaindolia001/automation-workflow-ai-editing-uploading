@@ -1,0 +1,9 @@
+{
+  "name": "mentskool-cloud-video-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud 9:16 HyperFrames video automation pipeline",
+  "dependencies": {
+    "hyperframes": "^0.9.80"
+  }
+}

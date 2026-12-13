@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "daily_target": 5,
+  "youtube_daily_hard_cap": 6,
+  "upload_youtube": true,
+  "upload_instagram": true,
+  "tts_mode": "gemini_with_edge_fallback",
+  "gemini_model": "gemini-2.5-flash",
+  "gemini_tts_model": "gemini-3.8-flash-tts",
+  "gemini_tts_voice": "Kore",
+  "edge_tts_voice": "en-IN-NeerjaNeural",
+  "whisper_model": "tiny",
+  "youtube_privacy_status": "public",
+  "content_mix": [
+    "Queue",
+    "Motivation",
+    "Viral",
+    "Story",
+    "Queue",
+    "Motivation"
+  ],
+  "default_exams": ["JEE", "NEET", "Both"],
+  "default_segments": ["11th", "12th+Boards", "Dropper"],
+  "custom_prompt_extra": ""
+}
