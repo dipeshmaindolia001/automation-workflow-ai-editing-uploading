@@ -71,6 +71,10 @@ export default function DashboardPage() {
     try {
       const res = await fetch("/api/status", { cache: "no-store" });
       const json = await res.json();
+      if (!res.ok) {
+        setFeedback("Status API error: " + (json.error || res.status));
+        return;
+      }
       setData(json);
     } catch (e) {
       setFeedback("Failed to load Neon status: " + e.message);
