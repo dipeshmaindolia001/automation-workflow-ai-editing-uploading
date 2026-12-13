@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-13 07:37 UTC`
+**Last Updated:** `2026-12-13 07:50 UTC`
 
-### Today's Progress: `4 / 5` (`80%`) `████████░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `90` pending · `11` done · `2` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `92` pending · `12` done · `2` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 7 | 2026-12-13 | Viral | Both | The dummy school illusion: why staying home for board p | 34.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/x2Jo8ACktmE) | — | `partial_ok` |
 | 6 | 2026-12-13 | Story | JEE | Balancing Class 12 Boards and JEE Main 2027 preparation | 36.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/JLcDPWoec1E) | — | `partial_ok` |
 | 5 | 2026-12-13 | Motivation | Both | The 11th grade backlog avalanche: how missing just two  | 38.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/CgQlisunWCs) | — | `failed` |
 | 4 | 2026-12-13 | Story | JEE | How an 11th grader switched from rote memorization to v | 41.6s | gemini-3.8-flash-tts (Kore) | — | — | `dry_run_ok` |
