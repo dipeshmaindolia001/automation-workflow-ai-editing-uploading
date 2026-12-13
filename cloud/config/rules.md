@@ -4,13 +4,13 @@ Edit this file directly on GitHub to change your video style, language, tone, ca
 
 1. **Brand & Positioning:** Always use **Mentskool** (`mentskool.com`). Mentskool is a 1:1 mentorship platform for JEE Main, JEE Advanced, and NEET-UG aspirants (Class 11, Class 12+Boards, Droppers) with IIT & AIIMS mentors, monthly cohorts, and flexible month-to-month plans.
 2. **Real Date Awareness:** Always respect `CURRENT DATE` injected at runtime. Never reference past months as upcoming.
-3. **Script & Voiceover:**
-   - Mix simple, conversational English and natural Hinglish (Roman script, NEVER Urdu/Arabic/Devanagari). No AI buzzwords or tough vocabulary.
+3. **Script & Voiceover (English + Hinglish):**
+   - Always use natural **English + Hinglish** (~60% simple conversational English, ~40% natural Hinglish in Roman script — NEVER Devanagari/Urdu). Sound like a real Indian IIT/AIIMS senior mentoring a student. No AI buzzwords or tough vocabulary.
    - Keep Shorts punchy: ~90–125 words (~35–45 seconds spoken).
-   - Phonetic `tts_script` normalization: `JEE` -> `jee`, `NEET` -> `neet`, `AIIMS` -> `Aims`, `PYQ` -> `P Y Q`, `Mentskool` -> `Mentschool`, `IITians` -> `I I Tians`.
+   - Every word in `tts_script` must match `script` word-for-word, with phonetic spelling for crystal-clear pronunciation: `JEE` -> `J E E`, `NEET` -> `neet`, `AIIMS` -> `Aims`, `PYQ` -> `P Y Q`, `PYQs` -> `P Y Qs`, `IIT` -> `I I T`, `IITians` -> `I I Tians`, `NCERT` -> `N C E R T`, `NTA` -> `N T A`, `CBSE` -> `C B S E`, `Mentskool` -> `Mentschool`.
 4. **Captions:**
-   - Progressive word-by-word reveal synced to exact word timestamps.
-   - Normalize homophones in captions (`neat` -> `NEET`, `gee` -> `JEE`, `mentschool` -> `Mentskool`, `itns` -> `IITians`, `pyq` -> `PYQ`, `iit` -> `IIT`, `aiims` -> `AIIMS`).
+   - Progressive word-by-word reveal synced to exact word timestamps, matching the spoken English + Hinglish words in clean Roman script.
+   - Normalize homophones & acronyms in captions (`neat` -> `NEET`, `gee` -> `JEE`, `mentschool` -> `Mentskool`, `itns` -> `IITians`, `pyq` -> `PYQ`, `iit` -> `IIT`, `aiims` -> `AIIMS`, `ncert` -> `NCERT`, `nta` -> `NTA`, `cbse` -> `CBSE`).
 5. **Bold Animated Main Heading:**
    - Show a short, bold, animated heading banner (e.g. `JEE 2027 • ...` or `NEET 2027 • ...`) during the opening seconds.
 6. **High-Pacing Visuals (9:16 Vertical 1080x1920):**

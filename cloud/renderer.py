@@ -23,7 +23,7 @@ ASSETS_ROOT = CLOUD_DIR / "assets"
 
 
 def fix_caption_acronyms(word: str) -> str:
-    """Restore proper spelling for JEE, NEET, Mentskool, IITians, PYQ, IIT, AIIMS."""
+    """Restore proper spelling for JEE, NEET, Mentskool, IITians, PYQ, IIT, AIIMS, NCERT, NTA, CBSE."""
     cleaned = re.sub(r"\b(mentschool|ment\s*school|mentool|mentscool|mentskool)\b", "Mentskool", word, flags=re.IGNORECASE)
     cleaned = re.sub(r"\b(itns|iitians|i\s*i\s*tians|itians)\b", "IITians", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\b(itn|iitian|i\s*i\s*tian|itian)\b", "IITian", cleaned, flags=re.IGNORECASE)
@@ -32,7 +32,30 @@ def fix_caption_acronyms(word: str) -> str:
     cleaned = re.sub(r"\bpyqs?\b", lambda m: "PYQs" if m.group(0).lower().endswith("s") else "PYQ", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\biits?\b", lambda m: "IITs" if m.group(0).lower().endswith("s") else "IIT", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\baiims\b", "AIIMS", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bncert\b", "NCERT", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bnta\b", "NTA", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bcbse\b", "CBSE", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bair\b", "AIR", cleaned, flags=re.IGNORECASE)
     return cleaned
+
+
+def normalize_tts_pronunciation(text: str) -> str:
+    """Ensure every exam acronym & symbol is spoken clearly in English + Hinglish TTS."""
+    t = re.sub(r"\bMentskool\b", "Mentschool", text, flags=re.IGNORECASE)
+    t = re.sub(r"\bJEE\b", "J E E", t)
+    t = re.sub(r"\bNEET\b", "neet", t)
+    t = re.sub(r"\bAIIMS\b", "Aims", t)
+    t = re.sub(r"\bIITians\b", "I I Tians", t)
+    t = re.sub(r"\bIITian\b", "I I Tian", t)
+    t = re.sub(r"\bIITs\b", "I I Ts", t)
+    t = re.sub(r"\bIIT\b", "I I T", t)
+    t = re.sub(r"\bPYQs\b", "P Y Qs", t)
+    t = re.sub(r"\bPYQ\b", "P Y Q", t)
+    t = re.sub(r"\bNCERT\b", "N C E R T", t)
+    t = re.sub(r"\bNTA\b", "N T A", t)
+    t = re.sub(r"\bCBSE\b", "C B S E", t)
+    t = t.replace("%", " percent").replace("&", " and ")
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def get_wav_duration(wav_path: Path) -> float:
@@ -58,7 +81,7 @@ def _synthesize_gemini_tts(tts_text: str, out_wav: Path, model: str, voice: str)
                         "annotations": [
                             {
                                 "type": "speech_metadata",
-                                "style": "energetic, clear, warm Indian English and Hinglish mentor",
+                                "style": "energetic, warm Indian English and Hinglish mentor with crystal-clear pronunciation of every English and Hinglish word, crisp articulation, and natural pauses at commas",
                             }
                         ],
                     }
@@ -95,6 +118,7 @@ def _synthesize_edge_tts(tts_text: str, out_wav: Path, voice: str) -> Path:
 
 def synthesize_tts_wav(tts_text: str, out_wav: Path, schedule_cfg: dict[str, Any]) -> tuple[Path, str]:
     """Generate WAV voiceover using Gemini TTS with automatic free edge-tts fallback."""
+    tts_text = normalize_tts_pronunciation(tts_text)
     mode = schedule_cfg.get("tts_mode", "gemini_with_edge_fallback")
     gemini_model = schedule_cfg.get("gemini_tts_model", "gemini-3.8-flash-tts")
     gemini_voice = os.getenv("GEMINI_TTS_VOICE", schedule_cfg.get("gemini_tts_voice", "Kore"))

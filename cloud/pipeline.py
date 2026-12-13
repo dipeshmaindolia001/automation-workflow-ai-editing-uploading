@@ -62,10 +62,10 @@ class CloudVideoContent(BaseModel):
     exam: str = Field(..., description="Target exam: JEE, NEET, or Both")
     segment: str = Field(..., description="Target student segment: 11th, 12th+Boards, or Dropper")
     hook: str = Field(..., description="Opening 2-second visual/spoken hook")
-    script: str = Field(..., description="Clean Roman-script English/Hinglish display script (90-125 words)")
+    script: str = Field(..., description="Natural English + Hinglish (Roman script only, 90-125 words) display script matching exact spoken words")
     tts_script: str = Field(
         ...,
-        description="Spoken TTS script with phonetic spelling: 'jee', 'neet', 'Aims', 'P Y Q', 'Mentschool', 'I I Tians'",
+        description="Same English + Hinglish script with phonetic spelling for clear pronunciation: 'J E E', 'neet', 'Aims', 'P Y Q', 'N C E R T', 'N T A', 'Mentschool', 'I I Tians'",
     )
     mood: str = Field(
         default="inspiring",
