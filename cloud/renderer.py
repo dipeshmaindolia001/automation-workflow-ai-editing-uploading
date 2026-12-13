@@ -248,6 +248,20 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
         )
         return graphic, tween
 
+    if vtype == "image_card" and beat.get("image_asset"):
+        img_src = html.escape(str(beat["image_asset"]))
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="beat-head">{headline}</h2>
+          <div class="photo-frame">
+            <img id="photo-{idx}" src="{img_src}" class="photo-img" alt="{headline}" />
+          </div>
+          <p class="beat-sub" style="margin-top:16px;">{subtext}</p>
+        </div>"""
+        tween = f'tl.fromTo("#photo-{idx}", {{ scale: 1.0, transformOrigin: "center top" }}, {{ scale: 1.06, duration: 4.5, ease: "sine.inOut" }}, __START__);'
+        return graphic, tween
+
     if vtype == "score_bars":
         items = beat.get("bars") or [{"name": "NCERT Core", "pct": 85}, {"name": "PYQ Patterns", "pct": 78}, {"name": "Extra Books", "pct": 30}]
         rows_html, bar_ids = [], []
@@ -476,28 +490,49 @@ def _build_hyperframes_project(
     bgm_html = ""
     music_files = sorted((ASSETS_ROOT / "music").glob("*.mp3")) if (ASSETS_ROOT / "music").exists() else []
     if music_files:
+        import random
+
+        bgm_src = random.choice(music_files)
         bgm_dest = assets_dir / "bgm.wav"
         fade_start = max(duration - 2.0, 0.5)
         subprocess.run(
-            ["ffmpeg", "-y", "-i", str(music_files[0]), "-t", f"{duration:.2f}", "-af", f"volume=0.14,afade=t=in:st=0:d=0.6,afade=t=out:st={fade_start:.2f}:d=2.0", str(bgm_dest)],
+            ["ffmpeg", "-y", "-i", str(bgm_src), "-t", f"{duration:.2f}", "-af", f"volume=0.14,afade=t=in:st=0:d=0.6,afade=t=out:st={fade_start:.2f}:d=2.0", str(bgm_dest)],
             check=True,
             capture_output=True,
         )
         bgm_html = f'<audio id="bgm" src="assets/bgm.wav" class="clip" data-start="0" data-duration="{duration:.2f}" data-track-index="4"></audio>'
 
     has_sfx = False
-    sfx_files = sorted((ASSETS_ROOT / "sfx").glob("*.mp3")) if (ASSETS_ROOT / "sfx").exists() else []
+    sfx_files = sorted(p for p in (ASSETS_ROOT / "sfx").iterdir() if p.is_file() and p.suffix.lower() in {".mp3", ".ogg", ".wav"}) if (ASSETS_ROOT / "sfx").exists() else []
     if sfx_files:
+        import random
+
+        sfx_src = random.choice(sfx_files)
         sfx_dest = assets_dir / "whoosh.wav"
         subprocess.run(
-            ["ffmpeg", "-y", "-i", str(sfx_files[0]), "-t", "0.55", "-af", "volume=0.22,afade=t=out:st=0.30:d=0.25", str(sfx_dest)],
+            ["ffmpeg", "-y", "-i", str(sfx_src), "-t", "0.55", "-af", "volume=0.22,afade=t=out:st=0.30:d=0.25", str(sfx_dest)],
             check=True,
             capture_output=True,
         )
         has_sfx = True
 
+    copied_images: list[str] = []
+    for i, img_p in enumerate(content.get("story_images") or []):
+        src_p = Path(img_p)
+        if src_p.exists():
+            dest_name = f"story_{i}{src_p.suffix}"
+            shutil.copy2(src_p, assets_dir / dest_name)
+            copied_images.append(f"assets/{dest_name}")
+
     raw_beats = content.get("visual_beats") or [content.get("hook", "")]
     beats = [_normalize_beat(b, i) for i, b in enumerate(raw_beats)]
+    img_ptr = 0
+    for b in beats:
+        if b.get("visual_type") == "image_card" and copied_images:
+            b["image_asset"] = copied_images[img_ptr % len(copied_images)]
+            img_ptr += 1
+        elif b.get("visual_type") == "image_card" and not copied_images:
+            b["visual_type"] = "story_scene"
     exam_tag = html.escape(f"{content.get('exam', 'JEE / NEET')} • {content.get('segment', '2027')}")
     short_heading = html.escape(" ".join(str(content.get("topic", "JEE & NEET 2027")).split()[:7]))
 
@@ -514,9 +549,23 @@ def _build_hyperframes_project(
     if wm_html:
         tweens.append(f'tl.fromTo("#bg-wm-img", {{ scale: 1.06, x: -24, y: -14 }}, {{ scale: 1.18, x: 24, y: 14, duration: {duration:.2f}, ease: "sine.inOut" }}, 0);')
 
+    is_dossier = content.get("style") == "dossier"
+    ground_hex = "#f5efe2" if is_dossier else "#faf8f3"
+    grid_css = (
+        "background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.6px, transparent 1.6px); background-size: 22px 22px;"
+        if is_dossier
+        else "background-image: linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px); background-size: 64px 64px;"
+    )
+    card_border = (
+        "border: 3px solid #0f172a; box-shadow: 8px 8px 0px #0f172a;"
+        if is_dossier
+        else "border: 2px solid #e2e8f0; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);"
+    )
+    kicker_prefix = "DOSSIER • " if is_dossier else ""
+
     scene_html.append(
         f'<div id="main-heading" class="clip heading-wrap" data-start="0" data-duration="{heading_dur:.2f}" data-track-index="1">'
-        f'<div id="heading-in" class="heading-banner"><span class="heading-kicker">{exam_tag}</span><h1 class="heading-text">{short_heading}</h1></div></div>'
+        f'<div id="heading-in" class="heading-banner"><span class="heading-kicker">{kicker_prefix}{exam_tag}</span><h1 class="heading-text">{short_heading}</h1></div></div>'
     )
     tweens.append(
         f'tl.fromTo("#heading-in", {{ y: -24, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }}, 0.04);'
@@ -582,11 +631,11 @@ def _build_hyperframes_project(
   <meta name="viewport" content="width=1080, height=1920" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
   <style>
-    :root {{ --ground: #faf8f3; --ink: #0f172a; --muted: #475569; --emerald: #10b981; --emerald-dark: #059669; --teal: #14b8a6; --soft: #ecfdf5; }}
+    :root {{ --ground: {ground_hex}; --ink: #0f172a; --muted: #475569; --emerald: #10b981; --emerald-dark: #059669; --teal: #14b8a6; --soft: #ecfdf5; }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }}
     #root {{ position: relative; width: 100%; height: 100%; }}
-    .bg-grid {{ position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px); background-size: 64px 64px; }}
+    .bg-grid {{ position: absolute; inset: 0; {grid_css} }}
     .orb {{ position: absolute; border-radius: 999px; opacity: 0.22; }}
     #orb-1 {{ width: 520px; height: 520px; top: 140px; left: -140px; background: radial-gradient(circle, var(--emerald) 0%, transparent 70%); }}
     #orb-2 {{ width: 480px; height: 480px; bottom: 220px; right: -120px; background: radial-gradient(circle, var(--teal) 0%, transparent 70%); }}
@@ -605,7 +654,9 @@ def _build_hyperframes_project(
     .cap-w {{ display: inline-block; color: #94a3b8; opacity: 0.25; }}
     .cap-emph {{ font-weight: 900; }}
     .scene-wrap {{ position: absolute; top: 760px; left: 90px; right: 90px; height: 760px; display: flex; align-items: center; justify-content: center; }}
-    .card {{ width: 100%; background: rgba(255, 255, 255, 0.98); border-radius: 30px; padding: 46px 46px; border: 2px solid #e2e8f0; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08); }}
+    .card {{ width: 100%; background: rgba(255, 255, 255, 0.98); border-radius: 30px; padding: 46px 46px; {card_border} }}
+    .photo-frame {{ width: 100%; height: 390px; border-radius: 22px; overflow: hidden; border: 2px solid #e2e8f0; margin-top: 12px; background: #f1f5f9; }}
+    .photo-img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }}
     .badge {{ display: inline-block; font-size: 23px; font-weight: 800; letter-spacing: 0.06em; color: var(--emerald-dark); background: var(--soft); padding: 10px 22px; border-radius: 999px; margin-bottom: 22px; }}
     .beat-meta {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }}
     .step-pill {{ font-size: 23px; font-weight: 800; color: #fff; background: var(--emerald-dark); padding: 8px 20px; border-radius: 999px; }}

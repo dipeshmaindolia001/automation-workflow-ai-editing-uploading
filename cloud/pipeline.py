@@ -27,6 +27,7 @@ CLOUD_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(CLOUD_DIR))
 
 import db  # noqa: E402
+import researcher  # noqa: E402
 from renderer import render_cloud_video  # noqa: E402
 from uploaders.instagram_uploader import upload_instagram_reel  # noqa: E402
 from uploaders.youtube_uploader import upload_youtube_short  # noqa: E402
@@ -44,7 +45,7 @@ class VisualBeat(BaseModel):
     subtext: str = Field(..., description="Max 8-10 word supporting line in simple English/Hinglish")
     visual_type: str = Field(
         ...,
-        description="One of: vs_matrix, score_bars, story_scene, timeline, concept_web, split_compare, funnel, stat, bar_chart, checklist",
+        description="One of: image_card, vs_matrix, score_bars, story_scene, timeline, concept_web, split_compare, funnel, stat, bar_chart, checklist",
     )
     metric_label: str = Field(..., description="Short label for chart/stat")
     metric_value: int = Field(..., ge=10, le=100, description="Numeric percentage 10-100")
@@ -66,7 +67,11 @@ class CloudVideoContent(BaseModel):
         ...,
         description="Spoken TTS script with phonetic spelling: 'jee', 'neet', 'Aims', 'P Y Q', 'Mentschool', 'I I Tians'",
     )
-    visual_beats: list[VisualBeat] = Field(..., description="6 to 8 fast-paced visual scenes")
+    image_queries: list[str] = Field(
+        default_factory=list,
+        description="2 to 3 clean English photo search queries (e.g., 'Indian engineering student studying desk', 'IIT campus library') for image_card beats",
+    )
+    visual_beats: list[VisualBeat] = Field(..., description="6 to 8 fast-paced visual scenes (include 1-2 image_card scenes for Story/Viral)")
     youtube_title: str = Field(..., description="YouTube Shorts title (<= 100 chars, includes #Shorts)")
     youtube_description: str = Field(..., description="Rich SEO YouTube description (~3000-4200 chars) + hashtags")
     instagram_caption: str = Field(..., description="Instagram Reels caption with CTA and hashtags")
@@ -108,6 +113,9 @@ def generate_content(
         else f"Invent a fresh, high-retention '{pillar}' topic for {exam} ({segment}) aspirants that is COMPLETELY DIFFERENT from the already-used topics below."
     )
 
+    live_research = researcher.gather_research_context(pillar, exam)
+    research_block = f"\nLIVE INTERNET RESEARCH (use real student pain points / news when relevant):\n{live_research}\n" if live_research else ""
+
     prompt = f"""You are the head content creator for Mentskool (mentskool.com).
 CURRENT DATE: {now_str}
 
@@ -116,7 +124,7 @@ STANDING RULES (from repo rules.md):
 
 STYLE & REFERENCES (from repo references.md):
 {refs_md}
-
+{research_block}
 TASK:
 - Pillar: {pillar}
 - Target Exam: {exam}
@@ -147,6 +155,58 @@ Return valid JSON matching the CloudVideoContent schema.
             print(f"[CloudPipeline] Model {m_name} failed ({exc}); trying next fallback...")
     assert last_err is not None
     raise last_err
+
+
+def write_github_status(daily_target: int) -> None:
+    """Write live cloud/STATUS.md and GitHub Actions Step Summary from Neon DB."""
+    try:
+        snap = db.get_dashboard_snapshot(limit=15)
+    except Exception as exc:
+        print(f"[Status] Could not query Neon snapshot: {exc}")
+        return
+
+    today_ok = snap["today_ok"]
+    today_pub = snap["today_pub"]
+    q_counts = snap["queue_counts"]
+    pending = q_counts.get("pending", 0)
+    done = q_counts.get("done", 0)
+    failed = q_counts.get("failed", 0)
+    pct = min(100, int(round((today_ok / max(daily_target, 1)) * 100)))
+    bar = "█" * (pct // 10) + "░" * (10 - pct // 10)
+    updated_at = datetime.now().strftime("%Y-%m-%d %H:%M UTC")
+
+    lines = [
+        "# Mentskool Cloud Automation — Live Status",
+        "",
+        f"**Last Updated:** `{updated_at}`",
+        "",
+        f"### Today's Progress: `{today_ok} / {daily_target}` (`{pct}%`) `{bar}`",
+        f"- **Published Live Today:** {today_pub}",
+        f"- **Neon Queue:** `{pending}` pending · `{done}` done · `{failed}` failed",
+        "",
+        "### Recent Cloud Runs",
+        "| # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in snap["recent_runs"]:
+        yt = f"[Watch](https://youtube.com/shorts/{r['youtube_id']})" if r.get("youtube_id") else "—"
+        ig = f"`{r['instagram_id']}`" if r.get("instagram_id") else "—"
+        dur = f"{r['duration_sec']:.1f}s" if r.get("duration_sec") else "—"
+        topic_short = str(r.get("topic") or "")[:55].replace("|", "/")
+        lines.append(
+            f"| {r['id']} | {r['run_date']} | {r['pillar']} | {r['exam']} | {topic_short} | {dur} | {r.get('tts_engine') or '—'} | {yt} | {ig} | `{r['status']}` |"
+        )
+
+    md_text = "\n".join(lines) + "\n"
+    (CLOUD_DIR / "STATUS.md").write_text(md_text, encoding="utf-8")
+
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        try:
+            with open(summary_path, "a", encoding="utf-8") as sf:
+                sf.write(md_text)
+        except Exception:
+            pass
 
 
 def slugify(text: str) -> str:
@@ -214,13 +274,24 @@ def main() -> int:
     duration = 0.0
 
     try:
-        print(f"[CloudPipeline] Rendering 9:16 video -> {mp4_path.name}")
-        _, tts_engine, duration = render_cloud_video(mp4_path, content.model_dump(), work_dir, schedule_cfg)
+        story_imgs: list[str] = []
+        if content.image_queries:
+            fetched = researcher.fetch_story_images(content.image_queries, work_dir / "images", max_images=3)
+            story_imgs = [str(p) for p in fetched]
+            print(f"[CloudPipeline] Downloaded {len(story_imgs)} story images from internet")
+
+        render_payload = content.model_dump()
+        render_payload["story_images"] = story_imgs
+        render_payload["style"] = "dossier" if pillar.lower() in ("story", "viral") and (today_count % 2 == 1) else "cream"
+
+        print(f"[CloudPipeline] Rendering 9:16 video ({render_payload['style']}) -> {mp4_path.name}")
+        _, tts_engine, duration = render_cloud_video(mp4_path, render_payload, work_dir, schedule_cfg)
         print(f"[CloudPipeline] Rendered {duration:.2f}s via {tts_engine} ({mp4_path.stat().st_size // 1024} KB)")
 
         if args.dry_run:
             db.mark_topic_done(topic_id, status="pending" if topic_row else "dry_run")
             db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, None, None, "dry_run_ok")
+            write_github_status(daily_target)
             print(f"[CloudPipeline] Dry-run complete: {mp4_path}")
             return 0
 
@@ -239,10 +310,12 @@ def main() -> int:
 
         db.mark_topic_done(topic_id, youtube_id=yt_id, instagram_id=ig_id, status="done")
         db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, yt_id, ig_id, "published")
+        write_github_status(daily_target)
         return 0
     except Exception as exc:
         db.mark_topic_done(topic_id, status="failed", error=str(exc)[:500])
         db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, yt_id, ig_id, "failed", error=str(exc)[:500])
+        write_github_status(daily_target)
         raise
 
 

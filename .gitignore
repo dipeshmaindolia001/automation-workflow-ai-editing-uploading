@@ -28,3 +28,4 @@ cloud/out/
 cloud/node_modules/
 !cloud/assets/
 !cloud/assets/**/*.mp3
+!cloud/assets/**/*.ogg

@@ -259,3 +259,36 @@ def next_bg_index(total: int) -> int:
     idx = (int(raw) + 1) % total
     set_setting("bg_rotation_index", str(idx))
     return idx
+
+
+def get_dashboard_snapshot(limit: int = 15) -> dict[str, Any]:
+    """Return today's progress, queue counts, and recent runs for GitHub STATUS.md."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status IN ('published', 'dry_run_ok')"
+            )
+            today_ok = int(cur.fetchone()["cnt"])
+            cur.execute(
+                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status = 'published'"
+            )
+            today_pub = int(cur.fetchone()["cnt"])
+            cur.execute("SELECT status, COUNT(*) AS cnt FROM topics_queue GROUP BY status")
+            q_counts = {r["status"]: int(r["cnt"]) for r in cur.fetchall()}
+            cur.execute(
+                """
+                SELECT id, run_date, pillar, exam, segment, topic, tts_engine,
+                       duration_sec, youtube_id, instagram_id, status, error, created_at
+                FROM video_runs
+                ORDER BY id DESC
+                LIMIT %s
+                """,
+                (limit,),
+            )
+            recent = [dict(r) for r in cur.fetchall()]
+    return {
+        "today_ok": today_ok,
+        "today_pub": today_pub,
+        "queue_counts": q_counts,
+        "recent_runs": recent,
+    }

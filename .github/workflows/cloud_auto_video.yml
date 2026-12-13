@@ -1,5 +1,8 @@
 name: Mentskool Cloud Auto Video
 
+permissions:
+  contents: write
+
 on:
   schedule:
     # 5 daily slots (IST = UTC+5:30): 9:00 AM, 12:00 PM, 3:00 PM, 6:00 PM, 8:30 PM
@@ -61,10 +64,11 @@ jobs:
           cache: "npm"
           cache-dependency-path: "cloud/package.json"
 
-      - name: Install FFmpeg & Cloudflared
+      - name: Ensure FFmpeg & Cloudflared
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
           curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o /tmp/cloudflared
           chmod +x /tmp/cloudflared
           sudo mv /tmp/cloudflared /usr/local/bin/cloudflared
@@ -102,3 +106,17 @@ jobs:
           path: cloud/out/*.mp4
           if-no-files-found: ignore
           retention-days: 3
+
+      - name: Update Live Status Dashboard on GitHub
+        if: always()
+        run: |
+          if [ -f cloud/STATUS.md ]; then
+            git config user.name "mentskool-bot"
+            git config user.email "bot@mentskool.com"
+            git add cloud/STATUS.md
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update cloud/STATUS.md [skip ci]"
+              git pull --rebase origin main || true
+              git push origin HEAD:main || true
+            fi
+          fi
