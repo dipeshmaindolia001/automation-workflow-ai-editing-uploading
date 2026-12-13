@@ -94,7 +94,10 @@ def generate_content(
         raise RuntimeError("GEMINI_API_KEY is required.")
 
     client = genai.Client(api_key=api_key)
-    model_name = os.getenv("GEMINI_MODEL", schedule_cfg.get("gemini_model", "gemini-2.5-flash"))
+    primary_model = os.getenv("GEMINI_MODEL", schedule_cfg.get("gemini_model", "gemini-3.5-flash-lite"))
+    fallback_models = [primary_model, "gemini-4-hydrogen", "gemini-3.1-flash-lite"]
+    # Deduplicate while preserving order
+    models_to_try = list(dict.fromkeys(fallback_models))
     now_str = datetime.now().strftime("%Y-%m-%d (%B %Y)")
     avoid_list = "\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none)"
     extra = schedule_cfg.get("custom_prompt_extra", "")
@@ -126,16 +129,24 @@ ALREADY USED TOPICS (DO NOT REPEAT OR PARAPHRASE):
 
 Return valid JSON matching the CloudVideoContent schema.
 """
-    resp = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config={
-            "response_mime_type": "application/json",
-            "response_schema": CloudVideoContent,
-            "temperature": 0.7,
-        },
-    )
-    return CloudVideoContent.model_validate_json(resp.text)
+    last_err: Exception | None = None
+    for m_name in models_to_try:
+        try:
+            resp = client.models.generate_content(
+                model=m_name,
+                contents=prompt,
+                config={
+                    "response_mime_type": "application/json",
+                    "response_schema": CloudVideoContent,
+                    "temperature": 0.7,
+                },
+            )
+            return CloudVideoContent.model_validate_json(resp.text)
+        except Exception as exc:
+            last_err = exc
+            print(f"[CloudPipeline] Model {m_name} failed ({exc}); trying next fallback...")
+    assert last_err is not None
+    raise last_err
 
 
 def slugify(text: str) -> str:
