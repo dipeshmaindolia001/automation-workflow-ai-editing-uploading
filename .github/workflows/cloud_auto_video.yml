@@ -26,7 +26,7 @@ on:
         type: choice
         options: ["false", "true"]
       pillar:
-        description: "Override pillar (Motivation, Story, Viral, Queue, Custom)"
+        description: "Override pillar (Motivation, Concept, Story, Viral, Queue, Custom)"
         required: false
         default: ""
       topic:

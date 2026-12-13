@@ -111,11 +111,18 @@ def generate_content(
     avoid_list = "\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none)"
     extra = schedule_cfg.get("custom_prompt_extra", "")
 
-    topic_instruction = (
-        f"Use this exact topic: {fixed_topic}"
-        if fixed_topic
-        else f"Invent a fresh, high-retention '{pillar}' topic for {exam} ({segment}) aspirants that is COMPLETELY DIFFERENT from the already-used topics below."
-    )
+    if fixed_topic:
+        topic_instruction = f"Use this exact topic: {fixed_topic}"
+    elif pillar.lower() in ("concept", "concept & tricks", "tricks"):
+        topic_instruction = (
+            f"Invent a crisp, high-yield Physics/Chemistry/Maths/Biology concept explainer OR exam-hall shortcut trick "
+            f"for {exam} ({segment}) aspirants (teach the core rule + 1 concrete trick/example in simple English + Hinglish, "
+            f"using concept_web, split_compare, funnel, or checklist beats). Must be COMPLETELY DIFFERENT from already-used topics."
+        )
+    else:
+        topic_instruction = (
+            f"Invent a fresh, high-retention '{pillar}' topic for {exam} ({segment}) aspirants that is COMPLETELY DIFFERENT from the already-used topics below."
+        )
 
     live_research = researcher.gather_research_context(pillar, exam)
     research_block = f"\nLIVE INTERNET RESEARCH (use real student pain points / news when relevant):\n{live_research}\n" if live_research else ""

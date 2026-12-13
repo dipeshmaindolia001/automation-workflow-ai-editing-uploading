@@ -13,11 +13,11 @@
   "youtube_privacy_status": "public",
   "content_mix": [
     "Queue",
+    "Concept",
     "Motivation",
     "Viral",
     "Story",
-    "Queue",
-    "Motivation"
+    "Concept"
   ],
   "default_exams": ["JEE", "NEET", "Both"],
   "default_segments": ["11th", "12th+Boards", "Dropper"],

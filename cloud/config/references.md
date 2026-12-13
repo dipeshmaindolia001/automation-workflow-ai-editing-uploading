@@ -10,6 +10,7 @@ The AI generator reads this file on every run and adapts the script + visual pac
   - **Motivation:** Raw, empathetic mentor talk + reality check + actionable 3-step system.
   - **Story:** Mini case-study of a real/archetype JEE or NEET aspirant turning a low mock score into a top rank.
   - **Viral:** Contrarian myth-buster, rank-vs-marks truth bomb, or "things toppers never do" list.
+  - **Concept:** High-yield Physics, Chemistry, Maths, or Biology concept explainer + exam-hall shortcut/trick (e.g., 10-second MCQ elimination, dimension check, organic reagent shortcut, NCERT exception trick) using `concept_web`, `split_compare`, `funnel`, and `checklist` beats.
   - **Queue:** Curated high-intent topics from the Neon PostgreSQL `topics_queue` table.
 
 ## Optional Reference Links / Notes

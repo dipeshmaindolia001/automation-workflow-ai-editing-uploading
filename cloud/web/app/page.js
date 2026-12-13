@@ -242,6 +242,7 @@ export default function DashboardPage() {
               <label>Pillar</label>
               <select value={pillar} onChange={(e) => setPillar(e.target.value)}>
                 <option value="Motivation">Motivation</option>
+                <option value="Concept">Concept &amp; Tricks (Explainer + Shortcut)</option>
                 <option value="Story">Story (Live Web + Images)</option>
                 <option value="Viral">Viral (Reddit + News)</option>
                 <option value="Queue">Queue (Next Pending)</option>
