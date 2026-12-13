@@ -51,10 +51,15 @@ def ensure_schema() -> None:
         duration_sec REAL,
         youtube_id TEXT,
         instagram_id TEXT,
+        stage TEXT DEFAULT 'queued',
+        stage_detail TEXT,
         status TEXT NOT NULL,
         error TEXT,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    ALTER TABLE video_runs ADD COLUMN IF NOT EXISTS stage TEXT DEFAULT 'queued';
+    ALTER TABLE video_runs ADD COLUMN IF NOT EXISTS stage_detail TEXT;
 
     CREATE TABLE IF NOT EXISTS app_settings (
         key TEXT PRIMARY KEY,
@@ -99,14 +104,14 @@ def seed_from_json(json_path: Path) -> int:
 
 
 def count_today_runs() -> int:
-    """Return how many videos have been published/completed today (UTC)."""
+    """Return how many real videos have been uploaded today (excludes dry-runs)."""
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 """
                 SELECT COUNT(*) AS cnt
                 FROM video_runs
-                WHERE run_date = CURRENT_DATE AND status IN ('published', 'partial_ok', 'dry_run_ok')
+                WHERE run_date = CURRENT_DATE AND status IN ('published', 'partial_ok')
                 """
             )
             row = cur.fetchone()
@@ -182,6 +187,60 @@ def mark_topic_done(
                 WHERE id = %s
                 """,
                 (status, youtube_id, instagram_id, error, datetime.now(timezone.utc), topic_id),
+            )
+        conn.commit()
+
+
+def create_video_run(pillar: str, exam: str, segment: str, topic: str = "Initializing...") -> int:
+    """Create a running video_runs row immediately so the web UI can track live stages."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO video_runs (pillar, exam, segment, topic, stage, stage_detail, status)
+                VALUES (%s, %s, %s, %s, 'researching', 'Starting cloud pipeline...', 'running')
+                RETURNING id
+                """,
+                (pillar, exam, segment, topic),
+            )
+            row = cur.fetchone()
+        conn.commit()
+        return int(row["id"])
+
+
+def update_video_run(
+    run_id: int,
+    *,
+    topic_id: int | None = None,
+    topic: str | None = None,
+    stage: str | None = None,
+    stage_detail: str | None = None,
+    tts_engine: str | None = None,
+    duration_sec: float | None = None,
+    youtube_id: str | None = None,
+    instagram_id: str | None = None,
+    status: str | None = None,
+    error: str | None = None,
+) -> None:
+    """Update live stage/progress on an existing video_runs row."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE video_runs
+                SET topic_id = COALESCE(%s, topic_id),
+                    topic = COALESCE(%s, topic),
+                    stage = COALESCE(%s, stage),
+                    stage_detail = COALESCE(%s, stage_detail),
+                    tts_engine = COALESCE(%s, tts_engine),
+                    duration_sec = COALESCE(%s, duration_sec),
+                    youtube_id = COALESCE(%s, youtube_id),
+                    instagram_id = COALESCE(%s, instagram_id),
+                    status = COALESCE(%s, status),
+                    error = COALESCE(%s, error)
+                WHERE id = %s
+                """,
+                (topic_id, topic, stage, stage_detail, tts_engine, duration_sec, youtube_id, instagram_id, status, error, run_id),
             )
         conn.commit()
 
@@ -266,7 +325,7 @@ def get_dashboard_snapshot(limit: int = 15) -> dict[str, Any]:
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status IN ('published', 'partial_ok', 'dry_run_ok')"
+                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status IN ('published', 'partial_ok')"
             )
             today_ok = int(cur.fetchone()["cnt"])
             cur.execute(
@@ -278,7 +337,7 @@ def get_dashboard_snapshot(limit: int = 15) -> dict[str, Any]:
             cur.execute(
                 """
                 SELECT id, run_date, pillar, exam, segment, topic, tts_engine,
-                       duration_sec, youtube_id, instagram_id, status, error, created_at
+                       duration_sec, youtube_id, instagram_id, stage, stage_detail, status, error, created_at
                 FROM video_runs
                 ORDER BY id DESC
                 LIMIT %s

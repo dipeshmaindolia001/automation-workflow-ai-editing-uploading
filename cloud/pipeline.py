@@ -260,13 +260,21 @@ def main() -> int:
             pillar = "Motivation"
 
     recent_topics = db.get_recent_topics(120)
-    print(f"[CloudPipeline] Generating content | pillar={pillar} exam={exam} segment={segment}")
-    content = generate_content(pillar, exam, segment, fixed_topic, recent_topics, schedule_cfg, rules_md, refs_md)
+    run_id = db.create_video_run(pillar, exam, segment, topic=fixed_topic or f"Researching {pillar} topic...")
+    print(f"[CloudPipeline] Run #{run_id} | Generating content | pillar={pillar} exam={exam} segment={segment}")
+    try:
+        db.update_video_run(run_id, stage="generating_script", stage_detail=f"Researching {pillar} ({exam}) & writing script...")
+        content = generate_content(pillar, exam, segment, fixed_topic, recent_topics, schedule_cfg, rules_md, refs_md)
+    except Exception as gen_exc:
+        db.update_video_run(run_id, stage="failed_script", stage_detail="Script generation failed", status="failed", error=str(gen_exc)[:500])
+        write_github_status(daily_target)
+        raise
 
     if topic_row:
         topic_id = int(topic_row["id"])
     else:
         topic_id = db.insert_generated_topic(content.exam, content.segment, pillar, content.topic, source="ai_dynamic")
+    db.update_video_run(run_id, topic_id=topic_id, topic=content.topic, stage="downloading_images", stage_detail="Fetching story images & preparing assets...")
 
     out_dir = CLOUD_DIR / "out"
     work_dir = out_dir / "_work" / slugify(content.topic)
@@ -276,6 +284,7 @@ def main() -> int:
     ig_id: str | None = None
     tts_engine = "unknown"
     duration = 0.0
+    cur_stage = "rendering_video"
 
     try:
         story_imgs: list[str] = []
@@ -288,19 +297,22 @@ def main() -> int:
         render_payload["story_images"] = story_imgs
         render_payload["style"] = "dossier" if pillar.lower() in ("story", "viral") and (today_count % 2 == 1) else "cream"
 
+        db.update_video_run(run_id, stage="rendering_video", stage_detail=f"TTS + Whisper captions + HyperFrames 9:16 ({render_payload['style']})")
         print(f"[CloudPipeline] Rendering 9:16 video ({render_payload['style']}) -> {mp4_path.name}")
         _, tts_engine, duration = render_cloud_video(mp4_path, render_payload, work_dir, schedule_cfg)
         print(f"[CloudPipeline] Rendered {duration:.2f}s via {tts_engine} ({mp4_path.stat().st_size // 1024} KB)")
 
         if args.dry_run:
             db.mark_topic_done(topic_id, status="pending" if topic_row else "dry_run")
-            db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, None, None, "dry_run_ok")
+            db.update_video_run(run_id, tts_engine=tts_engine, duration_sec=duration, stage="completed", stage_detail="Dry-run render complete", status="dry_run_ok")
             write_github_status(daily_target)
             print(f"[CloudPipeline] Dry-run complete: {mp4_path}")
             return 0
 
         upload_errors: list[str] = []
         if schedule_cfg.get("upload_youtube", True):
+            cur_stage = "uploading_youtube"
+            db.update_video_run(run_id, tts_engine=tts_engine, duration_sec=duration, stage="uploading_youtube", stage_detail="Uploading 9:16 Short to YouTube...")
             try:
                 yt_id = upload_youtube_short(
                     mp4_path,
@@ -314,6 +326,8 @@ def main() -> int:
                 print(f"[CloudPipeline] YouTube upload failed: {yt_exc}")
 
         if schedule_cfg.get("upload_instagram", True):
+            cur_stage = "uploading_instagram"
+            db.update_video_run(run_id, youtube_id=yt_id, stage="uploading_instagram", stage_detail="Publishing Reel to Instagram...")
             try:
                 ig_id = upload_instagram_reel(mp4_path, content.instagram_caption)
                 print(f"[CloudPipeline] Instagram Reel published: media_id={ig_id}")
@@ -327,12 +341,32 @@ def main() -> int:
         err_note = " | ".join(upload_errors)[:500] if upload_errors else None
         final_status = "published" if not upload_errors else "partial_ok"
         db.mark_topic_done(topic_id, youtube_id=yt_id, instagram_id=ig_id, status="done", error=err_note)
-        db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, yt_id, ig_id, final_status, error=err_note)
+        db.update_video_run(
+            run_id,
+            tts_engine=tts_engine,
+            duration_sec=duration,
+            youtube_id=yt_id,
+            instagram_id=ig_id,
+            stage="completed",
+            stage_detail="Published!" if not upload_errors else f"Partial: {err_note}",
+            status=final_status,
+            error=err_note,
+        )
         write_github_status(daily_target)
         return 0
     except Exception as exc:
         db.mark_topic_done(topic_id, status="failed", error=str(exc)[:500])
-        db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, yt_id, ig_id, "failed", error=str(exc)[:500])
+        db.update_video_run(
+            run_id,
+            tts_engine=tts_engine,
+            duration_sec=duration,
+            youtube_id=yt_id,
+            instagram_id=ig_id,
+            stage=f"failed_{cur_stage}",
+            stage_detail=f"Failed at {cur_stage}",
+            status="failed",
+            error=str(exc)[:500],
+        )
         write_github_status(daily_target)
         raise
 

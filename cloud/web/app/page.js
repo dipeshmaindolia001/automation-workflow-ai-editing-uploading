@@ -2,9 +2,60 @@
 
 import { useEffect, useState } from "react";
 
+const STAGES = [
+  { key: "runner", label: "1. GitHub Runner" },
+  { key: "generating_script", label: "2. Research & Script" },
+  { key: "downloading_images", label: "3. Story Images" },
+  { key: "rendering_video", label: "4. TTS & Render 9:16" },
+  { key: "uploading_youtube", label: "5. YouTube Shorts" },
+  { key: "uploading_instagram", label: "6. Instagram Reels" },
+];
+
+const STAGE_ORDER = {
+  queued: 0,
+  researching: 1,
+  generating_script: 1,
+  downloading_images: 2,
+  rendering_video: 3,
+  uploading_youtube: 4,
+  uploading_instagram: 5,
+  completed: 6,
+};
+
+function computeStepStates(latestRun, ghRun) {
+  const ghActive = ghRun && (ghRun.status === "queued" || ghRun.status === "in_progress");
+  if (!latestRun && !ghActive) return null;
+
+  if (ghActive && (!latestRun || latestRun.status !== "running")) {
+    return STAGES.map((s, idx) => ({
+      ...s,
+      state: idx === 0 ? "active" : "pending",
+      note: idx === 0 ? `Runner ${ghRun.status}...` : "Waiting",
+    }));
+  }
+
+  const st = latestRun?.stage || "queued";
+  const isFailed = latestRun?.status === "failed" || st.startsWith("failed");
+  const failTarget = st.replace("failed_", "");
+  const curIdx = isFailed ? (STAGE_ORDER[failTarget] ?? 1) : (STAGE_ORDER[st] ?? 0);
+
+  return STAGES.map((s, idx) => {
+    if (st === "completed" && !isFailed) {
+      return { ...s, state: "done", note: "Done" };
+    }
+    if (isFailed) {
+      if (idx < curIdx) return { ...s, state: "done", note: "Done" };
+      if (idx === curIdx) return { ...s, state: "failed", note: "Failed here" };
+      return { ...s, state: "pending", note: "Skipped" };
+    }
+    if (idx < curIdx) return { ...s, state: "done", note: "Done" };
+    if (idx === curIdx) return { ...s, state: "active", note: latestRun?.stage_detail || "Running..." };
+    return { ...s, state: "pending", note: "Pending" };
+  });
+}
+
 export default function DashboardPage() {
   const [data, setData] = useState(null);
-  const [pin, setPin] = useState("");
   const [pillar, setPillar] = useState("Motivation");
   const [exam, setExam] = useState("Both");
   const [segment, setSegment] = useState("12th+Boards");
@@ -13,6 +64,8 @@ export default function DashboardPage() {
   const [queueTopic, setQueueTopic] = useState("");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [pinModal, setPinModal] = useState({ open: false, action: null });
+  const [pinInput, setPinInput] = useState("");
 
   async function loadStatus() {
     try {
@@ -28,20 +81,58 @@ export default function DashboardPage() {
     loadStatus();
   }, []);
 
-  async function triggerRun(e) {
-    e.preventDefault();
+  const latestRun = data?.recentRuns?.[0] || null;
+  const ghRun = data?.latestGithubRun || null;
+  const isLive =
+    latestRun?.status === "running" ||
+    ghRun?.status === "queued" ||
+    ghRun?.status === "in_progress";
+
+  useEffect(() => {
+    if (!isLive) return;
+    const timer = setInterval(loadStatus, 4000);
+    return () => clearInterval(timer);
+  }, [isLive]);
+
+  async function executeWithPin(action, pinValue) {
     setBusy(true);
     setFeedback("");
     try {
-      const res = await fetch("/api/trigger", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-pin": pin },
-        body: JSON.stringify({ pillar, exam, segment, topic: customTopic, dryRun, force: true }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Trigger failed");
-      setFeedback("GitHub Actions workflow started! Check Actions or refresh in ~3 mins.");
-      setCustomTopic("");
+      if (action === "trigger") {
+        const res = await fetch("/api/trigger", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-pin": pinValue },
+          body: JSON.stringify({ pillar, exam, segment, topic: customTopic, dryRun, force: true }),
+        });
+        const json = await res.json();
+        if (res.status === 401) {
+          sessionStorage.removeItem("mentskool_pin");
+          setPinModal({ open: true, action });
+          throw new Error("Invalid Admin PIN. Please re-enter.");
+        }
+        if (!res.ok) throw new Error(json.error || "Trigger failed");
+        sessionStorage.setItem("mentskool_pin", pinValue);
+        setFeedback("Workflow dispatched! Live progress below updates automatically every 4s.");
+        setCustomTopic("");
+        setTimeout(loadStatus, 2000);
+      } else if (action === "addTopic") {
+        const res = await fetch("/api/topics", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-pin": pinValue },
+          body: JSON.stringify({ topic: queueTopic, exam, segment, pillar: "Queue" }),
+        });
+        const json = await res.json();
+        if (res.status === 401) {
+          sessionStorage.removeItem("mentskool_pin");
+          setPinModal({ open: true, action });
+          throw new Error("Invalid Admin PIN. Please re-enter.");
+        }
+        if (!res.ok) throw new Error(json.error || "Failed to add topic");
+        sessionStorage.setItem("mentskool_pin", pinValue);
+        setQueueTopic("");
+        setFeedback("Added topic #" + (json.id || "") + " to Neon queue!");
+        await loadStatus();
+      }
     } catch (err) {
       setFeedback("Error: " + err.message);
     } finally {
@@ -49,52 +140,47 @@ export default function DashboardPage() {
     }
   }
 
-  async function addTopic(e) {
+  function requestAction(action, e) {
     e.preventDefault();
-    if (!queueTopic.trim()) return;
-    setBusy(true);
-    setFeedback("");
-    try {
-      const res = await fetch("/api/topics", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-pin": pin },
-        body: JSON.stringify({ topic: queueTopic, exam, segment, pillar: "Queue" }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to add topic");
-      setQueueTopic("");
-      setFeedback("Added topic #" + (json.id || "") + " to Neon queue!");
-      await loadStatus();
-    } catch (err) {
-      setFeedback("Error: " + err.message);
-    } finally {
-      setBusy(false);
+    if (action === "addTopic" && !queueTopic.trim()) return;
+    const saved = typeof window !== "undefined" ? sessionStorage.getItem("mentskool_pin") : "";
+    if (saved) {
+      executeWithPin(action, saved);
+    } else {
+      setPinInput("");
+      setPinModal({ open: true, action });
     }
+  }
+
+  function submitPinModal(e) {
+    e.preventDefault();
+    const act = pinModal.action;
+    setPinModal({ open: false, action: null });
+    executeWithPin(act, pinInput);
   }
 
   const todayCount = data?.todayCount ?? 0;
   const dailyTarget = data?.dailyTarget ?? 5;
   const pct = Math.min(100, Math.round((todayCount / Math.max(dailyTarget, 1)) * 100));
+  const flowSteps = computeStepStates(latestRun, ghRun);
 
   return (
     <main className="wrap">
       <div className="header">
         <div className="brand">Ment<span>skool</span> Cloud Studio</div>
         <div className="row">
-          <input
-            type="password"
-            placeholder="Admin PIN (if set)"
-            value={pin}
-            onChange={(e) => setPin(e.target.value)}
-            style={{ width: 160 }}
-          />
+          {ghRun?.htmlUrl && (
+            <a href={ghRun.htmlUrl} target="_blank" rel="noreferrer" className="btn" style={{ background: "#fff", color: "#0f172a", border: "1.5px solid #e2e8f0" }}>
+              GitHub Actions ↗
+            </a>
+          )}
           <button className="btn btn-sec" onClick={loadStatus}>Refresh</button>
         </div>
       </div>
 
       <div className="grid">
         <div className="card">
-          <div className="kpi-label">Today&apos;s Progress</div>
+          <div className="kpi-label">Today&apos;s Uploaded Videos</div>
           <div className="kpi-val">{todayCount} / {dailyTarget}</div>
           <div className="bar-track"><div className="bar-fill" style={{ width: `${pct}%` }} /></div>
         </div>
@@ -108,10 +194,44 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {flowSteps && (
+        <div className="card flow-box">
+          <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
+            <div>
+              <div className="kpi-label">Latest Pipeline Execution Flow {isLive ? "• LIVE" : ""}</div>
+              <div style={{ fontWeight: 800, fontSize: 15, marginTop: 4 }}>
+                {latestRun ? `#${latestRun.id} (${latestRun.pillar} • ${latestRun.exam}): ${latestRun.topic}` : "Waiting for GitHub Runner..."}
+              </div>
+            </div>
+            {latestRun && (
+              <span className={`pill ${latestRun.status === "failed" ? "pill-err" : latestRun.status === "running" ? "pill-run" : latestRun.status === "partial_ok" ? "pill-warn" : ""}`}>
+                {latestRun.status}
+              </span>
+            )}
+          </div>
+          <div className="flow-steps">
+            {flowSteps.map((s) => (
+              <div key={s.key} className={`flow-step ${s.state}`}>
+                <div className="flow-title">
+                  <span>{s.state === "done" ? "✓" : s.state === "active" ? "●" : s.state === "failed" ? "✕" : "○"}</span>
+                  <span>{s.label}</span>
+                </div>
+                <div className="flow-sub">{s.note}</div>
+              </div>
+            ))}
+          </div>
+          {latestRun?.error && (
+            <div style={{ marginTop: 12, fontSize: 12, color: "#b91c1c", fontWeight: 700 }}>
+              Error: {latestRun.error}
+            </div>
+          )}
+        </div>
+      )}
+
       {feedback && <div className="card msg" style={{ marginBottom: 18 }}>{feedback}</div>}
 
       <div className="two-col">
-        <form className="card" onSubmit={triggerRun}>
+        <form className="card" onSubmit={(e) => requestAction("trigger", e)}>
           <h3 style={{ marginTop: 0 }}>Trigger Video Now (GitHub Actions)</h3>
           <div className="row">
             <div className="field" style={{ flex: 1 }}>
@@ -157,7 +277,7 @@ export default function DashboardPage() {
           </div>
         </form>
 
-        <form className="card" onSubmit={addTopic}>
+        <form className="card" onSubmit={(e) => requestAction("addTopic", e)}>
           <h3 style={{ marginTop: 0 }}>Add Topic to Neon Queue</h3>
           <div className="field">
             <label>New Video Topic</label>
@@ -190,6 +310,7 @@ export default function DashboardPage() {
                 <th>Pillar</th>
                 <th>Exam</th>
                 <th>Topic</th>
+                <th>Stage</th>
                 <th>Duration</th>
                 <th>YouTube</th>
                 <th>IG</th>
@@ -202,7 +323,8 @@ export default function DashboardPage() {
                   <td>{r.id}</td>
                   <td>{r.pillar}</td>
                   <td>{r.exam}</td>
-                  <td style={{ maxWidth: 340 }}>{r.topic}</td>
+                  <td style={{ maxWidth: 300 }}>{r.topic}</td>
+                  <td style={{ fontSize: 12, color: "#475569" }}>{r.stage || "—"}</td>
                   <td>{r.duration_sec ? `${r.duration_sec.toFixed(1)}s` : "—"}</td>
                   <td>
                     {r.youtube_id ? (
@@ -211,7 +333,7 @@ export default function DashboardPage() {
                   </td>
                   <td>{r.instagram_id || "—"}</td>
                   <td>
-                    <span className={`pill ${r.status === "failed" ? "pill-err" : r.status === "partial_ok" ? "pill-warn" : ""}`}>
+                    <span className={`pill ${r.status === "failed" ? "pill-err" : r.status === "running" ? "pill-run" : r.status === "partial_ok" ? "pill-warn" : ""}`}>
                       {r.status}
                     </span>
                   </td>
@@ -221,6 +343,30 @@ export default function DashboardPage() {
           </table>
         </div>
       </div>
+
+      {pinModal.open && (
+        <div className="modal-backdrop">
+          <form className="modal" onSubmit={submitPinModal}>
+            <h3 style={{ marginTop: 0, marginBottom: 8 }}>Enter Admin PIN</h3>
+            <p style={{ fontSize: 13, color: "#475569", marginTop: 0 }}>
+              Required to trigger cloud renders or modify the topic queue.
+            </p>
+            <div className="field">
+              <input
+                type="password"
+                autoFocus
+                placeholder="Admin PIN"
+                value={pinInput}
+                onChange={(e) => setPinInput(e.target.value)}
+              />
+            </div>
+            <div className="row" style={{ justifyContent: "flex-end" }}>
+              <button type="button" className="btn btn-sec" onClick={() => setPinModal({ open: false, action: null })}>Cancel</button>
+              <button type="submit" className="btn">Confirm</button>
+            </div>
+          </form>
+        </div>
+      )}
     </main>
   );
 }
