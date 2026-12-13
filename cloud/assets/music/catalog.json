@@ -1,0 +1,27 @@
+{
+  "emotional": [
+    "Inspiring-Cinematic-Piano-Version-1.mp3",
+    "Calm-Acoustic-Inspirational-Version-2.mp3"
+  ],
+  "inspiring": [
+    "Calm-Acoustic-Inspirational-Version-2.mp3",
+    "Inspiring-Cinematic-Piano-Version-1.mp3",
+    "bgm-motion.mp3"
+  ],
+  "focus": [
+    "Summer-Breeze-Whispers-Chill-Lofi-Hip-Hop.mp3",
+    "Ambient-Minimal-Electronic-Tech.mp3",
+    "bgm-biasafe.mp3"
+  ],
+  "energetic": [
+    "happy-beats.mp3",
+    "happy-beats-business-moves-vol-11-by-ende-dot-app.mp3",
+    "Collecting-rare-cases-Electronic-Loop.mp3",
+    "bgm-motion.mp3"
+  ],
+  "suspense": [
+    "Ambient-Minimal-Electronic-Tech.mp3",
+    "Collecting-rare-cases-Electronic-Loop.mp3",
+    "bgm-biasafe.mp3"
+  ]
+}

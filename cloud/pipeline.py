@@ -67,6 +67,10 @@ class CloudVideoContent(BaseModel):
         ...,
         description="Spoken TTS script with phonetic spelling: 'jee', 'neet', 'Aims', 'P Y Q', 'Mentschool', 'I I Tians'",
     )
+    mood: str = Field(
+        default="inspiring",
+        description="BGM mood matching script tone: one of emotional, inspiring, focus, energetic, suspense",
+    )
     image_queries: list[str] = Field(
         default_factory=list,
         description="2 to 3 clean English photo search queries (e.g., 'Indian engineering student studying desk', 'IIT campus library') for image_card beats",

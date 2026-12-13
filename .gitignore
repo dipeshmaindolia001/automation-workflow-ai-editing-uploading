@@ -26,6 +26,8 @@ pipeline_status.json
 # Cloud pipeline build/output
 cloud/out/
 cloud/node_modules/
+cloud/web/node_modules/
+cloud/web/.next/
 !cloud/assets/
 !cloud/assets/**/*.mp3
 !cloud/assets/**/*.ogg

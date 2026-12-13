@@ -488,11 +488,22 @@ def _build_hyperframes_project(
     )
 
     bgm_html = ""
-    music_files = sorted((ASSETS_ROOT / "music").glob("*.mp3")) if (ASSETS_ROOT / "music").exists() else []
+    music_dir = ASSETS_ROOT / "music"
+    music_files = sorted(music_dir.glob("*.mp3")) if music_dir.exists() else []
     if music_files:
         import random
 
-        bgm_src = random.choice(music_files)
+        mood = str(content.get("mood", "inspiring")).strip().lower()
+        catalog_path = music_dir / "catalog.json"
+        mood_candidates: list[Path] = []
+        if catalog_path.exists():
+            try:
+                catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+                mood_candidates = [music_dir / name for name in catalog.get(mood, []) if (music_dir / name).exists()]
+            except Exception:
+                mood_candidates = []
+        bgm_src = random.choice(mood_candidates or music_files)
+        print(f"[Audio] Selected BGM ({mood}): {bgm_src.name}")
         bgm_dest = assets_dir / "bgm.wav"
         fade_start = max(duration - 2.0, 0.5)
         subprocess.run(
