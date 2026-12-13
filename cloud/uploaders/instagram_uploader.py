@@ -135,7 +135,8 @@ def upload_instagram_reel(video_path: Path, caption: str) -> str:
             },
             timeout=30,
         )
-        create_resp.raise_for_status()
+        if not create_resp.ok:
+            raise RuntimeError(f"Instagram /media error {create_resp.status_code}: {create_resp.text}")
         creation_id = create_resp.json()["id"]
 
         for _ in range(36):

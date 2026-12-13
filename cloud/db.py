@@ -106,7 +106,7 @@ def count_today_runs() -> int:
                 """
                 SELECT COUNT(*) AS cnt
                 FROM video_runs
-                WHERE run_date = CURRENT_DATE AND status IN ('published', 'dry_run_ok')
+                WHERE run_date = CURRENT_DATE AND status IN ('published', 'partial_ok', 'dry_run_ok')
                 """
             )
             row = cur.fetchone()
@@ -266,11 +266,11 @@ def get_dashboard_snapshot(limit: int = 15) -> dict[str, Any]:
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status IN ('published', 'dry_run_ok')"
+                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status IN ('published', 'partial_ok', 'dry_run_ok')"
             )
             today_ok = int(cur.fetchone()["cnt"])
             cur.execute(
-                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status = 'published'"
+                "SELECT COUNT(*) AS cnt FROM video_runs WHERE run_date = CURRENT_DATE AND status IN ('published', 'partial_ok')"
             )
             today_pub = int(cur.fetchone()["cnt"])
             cur.execute("SELECT status, COUNT(*) AS cnt FROM topics_queue GROUP BY status")

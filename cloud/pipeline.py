@@ -295,21 +295,35 @@ def main() -> int:
             print(f"[CloudPipeline] Dry-run complete: {mp4_path}")
             return 0
 
+        upload_errors: list[str] = []
         if schedule_cfg.get("upload_youtube", True):
-            yt_id = upload_youtube_short(
-                mp4_path,
-                content.youtube_title,
-                content.youtube_description,
-                privacy=schedule_cfg.get("youtube_privacy_status", "public"),
-            )
-            print(f"[CloudPipeline] YouTube uploaded: https://youtube.com/shorts/{yt_id}")
+            try:
+                yt_id = upload_youtube_short(
+                    mp4_path,
+                    content.youtube_title,
+                    content.youtube_description,
+                    privacy=schedule_cfg.get("youtube_privacy_status", "public"),
+                )
+                print(f"[CloudPipeline] YouTube uploaded: https://youtube.com/shorts/{yt_id}")
+            except Exception as yt_exc:
+                upload_errors.append(f"YouTube: {yt_exc}")
+                print(f"[CloudPipeline] YouTube upload failed: {yt_exc}")
 
         if schedule_cfg.get("upload_instagram", True):
-            ig_id = upload_instagram_reel(mp4_path, content.instagram_caption)
-            print(f"[CloudPipeline] Instagram Reel published: media_id={ig_id}")
+            try:
+                ig_id = upload_instagram_reel(mp4_path, content.instagram_caption)
+                print(f"[CloudPipeline] Instagram Reel published: media_id={ig_id}")
+            except Exception as ig_exc:
+                upload_errors.append(f"Instagram: {ig_exc}")
+                print(f"[CloudPipeline] Instagram upload failed: {ig_exc}")
 
-        db.mark_topic_done(topic_id, youtube_id=yt_id, instagram_id=ig_id, status="done")
-        db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, yt_id, ig_id, "published")
+        if not yt_id and not ig_id and upload_errors:
+            raise RuntimeError(" | ".join(upload_errors))
+
+        err_note = " | ".join(upload_errors)[:500] if upload_errors else None
+        final_status = "published" if not upload_errors else "partial_ok"
+        db.mark_topic_done(topic_id, youtube_id=yt_id, instagram_id=ig_id, status="done", error=err_note)
+        db.log_video_run(topic_id, pillar, content.exam, content.segment, content.topic, tts_engine, duration, yt_id, ig_id, final_status, error=err_note)
         write_github_status(daily_target)
         return 0
     except Exception as exc:
