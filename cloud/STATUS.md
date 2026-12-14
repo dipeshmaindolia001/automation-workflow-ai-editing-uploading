@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-14 04:00 UTC`
+**Last Updated:** `2026-12-14 05:26 UTC`
 
-### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
-- **Published Live Today:** 2
-- **Neon Queue:** `91` pending · `14` done · `3` failed
+### Today's Progress: `3 / 5` (`60%`) `██████░░░░`
+- **Published Live Today:** 3
+- **Neon Queue:** `91` pending · `15` done · `3` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 11 | 2026-12-14 | Motivation | NEET | The biology test panic attack: why freezing in the last | 34.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/l_9WAt3HlwQ) | — | `partial_ok` |
 | 10 | 2026-12-14 | Concept | JEE | Mastering relative motion in 1D for Class 11 JEE Physic | 40.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/4CHT2w655tg) | — | `partial_ok` |
 | 9 | 2026-12-14 | Motivation | NEET | What AIIMS Delhi toppers actually do on days they don't | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/xtPG9rkzf14) | — | `partial_ok` |
 | 8 | 2026-12-13 | Motivation | Both | Concept explainer and trick | 36.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
