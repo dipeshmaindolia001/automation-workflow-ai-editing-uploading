@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-13 08:18 UTC`
+**Last Updated:** `2026-12-14 01:14 UTC`
 
-### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
-- **Published Live Today:** 2
-- **Neon Queue:** `92` pending · `12` done · `3` failed
+### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
+- **Published Live Today:** 1
+- **Neon Queue:** `91` pending · `13` done · `3` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 9 | 2026-12-14 | Motivation | NEET | What AIIMS Delhi toppers actually do on days they don't | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/xtPG9rkzf14) | — | `partial_ok` |
 | 8 | 2026-12-13 | Motivation | Both | Concept explainer and trick | 36.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 7 | 2026-12-13 | Viral | Both | The dummy school illusion: why staying home for board p | 34.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/x2Jo8ACktmE) | — | `partial_ok` |
 | 6 | 2026-12-13 | Story | JEE | Balancing Class 12 Boards and JEE Main 2027 preparation | 36.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/JLcDPWoec1E) | — | `partial_ok` |
