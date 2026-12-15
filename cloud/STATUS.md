@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-15 10:19 UTC`
+**Last Updated:** `2026-12-15 11:50 UTC`
 
-### Today's Progress: `3 / 5` (`60%`) `██████░░░░`
-- **Published Live Today:** 3
-- **Neon Queue:** `90` pending · `19` done · `3` failed
+### Today's Progress: `4 / 5` (`80%`) `████████░░`
+- **Published Live Today:** 4
+- **Neon Queue:** `90` pending · `20` done · `3` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 16 | 2026-12-15 | Viral | NEET | The 11th grade NEET illusion: why studying 6 hours dail | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/0hu6vg3JPMw) | — | `partial_ok` |
 | 15 | 2026-12-15 | Motivation | Both | The Dropper's Identity Crisis: Why Being a 'Repeat Stud | 40.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/kigT0zVFeGs) | — | `partial_ok` |
 | 14 | 2026-12-15 | Concept | NEET | The NEET Biology shortcut: eliminating incorrect option | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/YwG6_M1kun0) | — | `partial_ok` |
 | 13 | 2026-12-15 | Motivation | Both | Parent pressure during a drop year: a story every 2027  | 39.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/VpNhKv-bT_4) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 4 | 2026-12-13 | Story | JEE | How an 11th grader switched from rote memorization to v | 41.6s | gemini-3.8-flash-tts (Kore) | — | — | `dry_run_ok` |
 | 3 | 2026-12-13 | Viral | Both | The single-digit rank revision audit: why reviewing you | 34.8s | gemini-3.8-flash-tts (Kore) | — | — | `dry_run_ok` |
 | 2 | 2026-12-13 | Viral | NEET | The biology question trap: why reading NCERT line-by-li | — | unknown | — | — | `failed` |
-| 1 | 2026-12-13 | Motivation | Both | The dropper rebirth mindset: why treating your second y | 42.7s | gemini-3.8-flash-tts (Kore) | — | — | `dry_run_ok` |
