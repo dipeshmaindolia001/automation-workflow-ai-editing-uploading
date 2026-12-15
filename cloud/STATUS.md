@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-14 19:58 UTC`
+**Last Updated:** `2026-12-15 02:31 UTC`
 
-### Today's Progress: `4 / 5` (`80%`) `████████░░`
-- **Published Live Today:** 4
-- **Neon Queue:** `91` pending · `16` done · `3` failed
+### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
+- **Published Live Today:** 1
+- **Neon Queue:** `90` pending · `17` done · `3` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 13 | 2026-12-15 | Motivation | Both | Parent pressure during a drop year: a story every 2027  | 39.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/VpNhKv-bT_4) | — | `partial_ok` |
 | 12 | 2026-12-14 | Viral | JEE | The Dropper Study Hour Illusion: Why 12 Hours on Desk B | 38.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Sl6WSqFhftI) | — | `partial_ok` |
 | 11 | 2026-12-14 | Motivation | NEET | The biology test panic attack: why freezing in the last | 34.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/l_9WAt3HlwQ) | — | `partial_ok` |
 | 10 | 2026-12-14 | Concept | JEE | Mastering relative motion in 1D for Class 11 JEE Physic | 40.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/4CHT2w655tg) | — | `partial_ok` |
