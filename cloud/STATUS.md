@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-15 23:42 UTC`
+**Last Updated:** `2026-12-16 02:35 UTC`
 
-### Today's Progress: `5 / 5` (`100%`) `██████████`
-- **Published Live Today:** 5
-- **Neon Queue:** `90` pending · `21` done · `3` failed
+### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
+- **Published Live Today:** 1
+- **Neon Queue:** `89` pending · `22` done · `3` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 18 | 2026-12-16 | Motivation | JEE | Why one bad mock test is data, not a verdict on your JE | 32.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/hUY3nO88rKE) | — | `partial_ok` |
 | 17 | 2026-12-15 | Story | JEE | From 72 Percentile to AIR 4120: How a Dropper Stopped C | 42.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Enrk6JeU91I) | — | `partial_ok` |
 | 16 | 2026-12-15 | Viral | NEET | The 11th grade NEET illusion: why studying 6 hours dail | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/0hu6vg3JPMw) | — | `partial_ok` |
 | 15 | 2026-12-15 | Motivation | Both | The Dropper's Identity Crisis: Why Being a 'Repeat Stud | 40.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/kigT0zVFeGs) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 6 | 2026-12-13 | Story | JEE | Balancing Class 12 Boards and JEE Main 2027 preparation | 36.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/JLcDPWoec1E) | — | `partial_ok` |
 | 5 | 2026-12-13 | Motivation | Both | The 11th grade backlog avalanche: how missing just two  | 38.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/CgQlisunWCs) | — | `failed` |
 | 4 | 2026-12-13 | Story | JEE | How an 11th grader switched from rote memorization to v | 41.6s | gemini-3.8-flash-tts (Kore) | — | — | `dry_run_ok` |
-| 3 | 2026-12-13 | Viral | Both | The single-digit rank revision audit: why reviewing you | 34.8s | gemini-3.8-flash-tts (Kore) | — | — | `dry_run_ok` |
