@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-16 17:37 UTC`
+**Last Updated:** `2026-12-16 19:36 UTC`
 
 ### Today's Progress: `4 / 5` (`80%`) `████████░░`
 - **Published Live Today:** 4
-- **Neon Queue:** `89` pending · `25` done · `5` failed
+- **Neon Queue:** `89` pending · `25` done · `6` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 24 | 2026-12-16 | Story | JEE | The 3 AM Notebook Burn: How a Dropper Stopped Memorizin | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 23 | 2026-12-16 | Story | Both | The Dropper's 'Mock Test Fear' Breakthrough | 44.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 22 | 2026-12-16 | Story | NEET | The 11th Grade Biology Note-Taking Trap | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 21 | 2026-12-16 | Viral | Both | The '12th Fresh Start' Lie: Why 45% of JEE & NEET 2028  | 44.8s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5UdOkpFxnD8) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 12 | 2026-12-14 | Viral | JEE | The Dropper Study Hour Illusion: Why 12 Hours on Desk B | 38.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Sl6WSqFhftI) | — | `partial_ok` |
 | 11 | 2026-12-14 | Motivation | NEET | The biology test panic attack: why freezing in the last | 34.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/l_9WAt3HlwQ) | — | `partial_ok` |
 | 10 | 2026-12-14 | Concept | JEE | Mastering relative motion in 1D for Class 11 JEE Physic | 40.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/4CHT2w655tg) | — | `partial_ok` |
-| 9 | 2026-12-14 | Motivation | NEET | What AIIMS Delhi toppers actually do on days they don't | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/xtPG9rkzf14) | — | `partial_ok` |
