@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-16 21:23 UTC`
+**Last Updated:** `2026-12-16 22:30 UTC`
 
 ### Today's Progress: `4 / 5` (`80%`) `████████░░`
 - **Published Live Today:** 4
-- **Neon Queue:** `89` pending · `25` done · `7` failed
+- **Neon Queue:** `89` pending · `25` done · `8` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 26 | 2026-12-16 | Story | JEE | The 11th grade organic chemistry transition: how an ave | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 25 | 2026-12-16 | Story | NEET | The Class 11 Physics Fear: How an Average Student Stopp | 40.6s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 24 | 2026-12-16 | Story | JEE | The 3 AM Notebook Burn: How a Dropper Stopped Memorizin | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 23 | 2026-12-16 | Story | Both | The Dropper's 'Mock Test Fear' Breakthrough | 44.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 14 | 2026-12-15 | Concept | NEET | The NEET Biology shortcut: eliminating incorrect option | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/YwG6_M1kun0) | — | `partial_ok` |
 | 13 | 2026-12-15 | Motivation | Both | Parent pressure during a drop year: a story every 2027  | 39.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/VpNhKv-bT_4) | — | `partial_ok` |
 | 12 | 2026-12-14 | Viral | JEE | The Dropper Study Hour Illusion: Why 12 Hours on Desk B | 38.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Sl6WSqFhftI) | — | `partial_ok` |
-| 11 | 2026-12-14 | Motivation | NEET | The biology test panic attack: why freezing in the last | 34.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/l_9WAt3HlwQ) | — | `partial_ok` |
