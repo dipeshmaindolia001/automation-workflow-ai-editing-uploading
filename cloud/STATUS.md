@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-16 07:19 UTC`
+**Last Updated:** `2026-12-16 14:48 UTC`
 
 ### Today's Progress: `4 / 5` (`80%`) `████████░░`
 - **Published Live Today:** 4
-- **Neon Queue:** `89` pending · `25` done · `3` failed
+- **Neon Queue:** `89` pending · `25` done · `4` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 22 | 2026-12-16 | Story | NEET | The 11th Grade Biology Note-Taking Trap | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 21 | 2026-12-16 | Viral | Both | The '12th Fresh Start' Lie: Why 45% of JEE & NEET 2028  | 44.8s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5UdOkpFxnD8) | — | `partial_ok` |
 | 20 | 2026-12-16 | Motivation | Both | The December Pre-Board Panic: Why Quitting JEE & NEET 2 | 49.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/G4hD0cZNo-8) | — | `partial_ok` |
 | 19 | 2026-12-16 | Concept | JEE | Rolling Motion on an Inclined Plane: 5-Second JEE Shape | 53.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/NtD5xb4hqYU) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 10 | 2026-12-14 | Concept | JEE | Mastering relative motion in 1D for Class 11 JEE Physic | 40.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/4CHT2w655tg) | — | `partial_ok` |
 | 9 | 2026-12-14 | Motivation | NEET | What AIIMS Delhi toppers actually do on days they don't | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/xtPG9rkzf14) | — | `partial_ok` |
 | 8 | 2026-12-13 | Motivation | Both | Concept explainer and trick | 36.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 7 | 2026-12-13 | Viral | Both | The dummy school illusion: why staying home for board p | 34.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/x2Jo8ACktmE) | — | `partial_ok` |
