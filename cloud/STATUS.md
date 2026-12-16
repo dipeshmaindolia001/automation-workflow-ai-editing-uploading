@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-16 02:35 UTC`
+**Last Updated:** `2026-12-16 04:31 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `89` pending · `22` done · `3` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `89` pending · `23` done · `3` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 19 | 2026-12-16 | Concept | JEE | Rolling Motion on an Inclined Plane: 5-Second JEE Shape | 53.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/NtD5xb4hqYU) | — | `partial_ok` |
 | 18 | 2026-12-16 | Motivation | JEE | Why one bad mock test is data, not a verdict on your JE | 32.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/hUY3nO88rKE) | — | `partial_ok` |
 | 17 | 2026-12-15 | Story | JEE | From 72 Percentile to AIR 4120: How a Dropper Stopped C | 42.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Enrk6JeU91I) | — | `partial_ok` |
 | 16 | 2026-12-15 | Viral | NEET | The 11th grade NEET illusion: why studying 6 hours dail | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/0hu6vg3JPMw) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 7 | 2026-12-13 | Viral | Both | The dummy school illusion: why staying home for board p | 34.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/x2Jo8ACktmE) | — | `partial_ok` |
 | 6 | 2026-12-13 | Story | JEE | Balancing Class 12 Boards and JEE Main 2027 preparation | 36.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/JLcDPWoec1E) | — | `partial_ok` |
 | 5 | 2026-12-13 | Motivation | Both | The 11th grade backlog avalanche: how missing just two  | 38.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/CgQlisunWCs) | — | `failed` |
-| 4 | 2026-12-13 | Story | JEE | How an 11th grader switched from rote memorization to v | 41.6s | gemini-3.8-flash-tts (Kore) | — | — | `dry_run_ok` |
