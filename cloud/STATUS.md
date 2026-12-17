@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-17 13:44 UTC`
+**Last Updated:** `2026-12-17 15:59 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `87` pending · `25` done · `9` failed
+- **Neon Queue:** `86` pending · `25` done · `10` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 29 | 2026-12-17 | Conceptual Insight | NEET | Human Physiology vs Plant Physiology: why NEET tests NC | 44.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 28 | 2026-12-17 | Conceptual Insight | JEE | Why Rotational Motion breaks most JEE aspirants—and the | 51.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 27 | 2026-12-17 | Motivation | NEET | How to stay hungry for NEET 2027 when the exam feels tw | — | — | — | — | `running` |
 | 26 | 2026-12-16 | Story | JEE | The 11th grade organic chemistry transition: how an ave | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 17 | 2026-12-15 | Story | JEE | From 72 Percentile to AIR 4120: How a Dropper Stopped C | 42.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Enrk6JeU91I) | — | `partial_ok` |
 | 16 | 2026-12-15 | Viral | NEET | The 11th grade NEET illusion: why studying 6 hours dail | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/0hu6vg3JPMw) | — | `partial_ok` |
 | 15 | 2026-12-15 | Motivation | Both | The Dropper's Identity Crisis: Why Being a 'Repeat Stud | 40.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/kigT0zVFeGs) | — | `partial_ok` |
-| 14 | 2026-12-15 | Concept | NEET | The NEET Biology shortcut: eliminating incorrect option | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/YwG6_M1kun0) | — | `partial_ok` |
