@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-17 18:05 UTC`
+**Last Updated:** `2026-12-17 19:41 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `85` pending · `25` done · `11` failed
+- **Neon Queue:** `84` pending · `25` done · `12` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 31 | 2026-12-17 | Conceptual Insight | NEET | Genetics & Molecular Basis: the 4-concept map that lock | 48.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 30 | 2026-12-17 | Conceptual Insight | JEE | Electrostatics vs Gravitation: master one and get 50% o | 43.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 29 | 2026-12-17 | Conceptual Insight | NEET | Human Physiology vs Plant Physiology: why NEET tests NC | 44.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 28 | 2026-12-17 | Conceptual Insight | JEE | Why Rotational Motion breaks most JEE aspirants—and the | 51.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 19 | 2026-12-16 | Concept | JEE | Rolling Motion on an Inclined Plane: 5-Second JEE Shape | 53.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/NtD5xb4hqYU) | — | `partial_ok` |
 | 18 | 2026-12-16 | Motivation | JEE | Why one bad mock test is data, not a verdict on your JE | 32.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/hUY3nO88rKE) | — | `partial_ok` |
 | 17 | 2026-12-15 | Story | JEE | From 72 Percentile to AIR 4120: How a Dropper Stopped C | 42.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Enrk6JeU91I) | — | `partial_ok` |
-| 16 | 2026-12-15 | Viral | NEET | The 11th grade NEET illusion: why studying 6 hours dail | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/0hu6vg3JPMw) | — | `partial_ok` |
