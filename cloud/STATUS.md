@@ -1,14 +1,16 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-16 22:30 UTC`
+**Last Updated:** `2026-12-17 13:44 UTC`
 
-### Today's Progress: `4 / 5` (`80%`) `████████░░`
-- **Published Live Today:** 4
-- **Neon Queue:** `89` pending · `25` done · `8` failed
+### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
+- **Published Live Today:** 0
+- **Neon Queue:** `87` pending · `25` done · `9` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 28 | 2026-12-17 | Conceptual Insight | JEE | Why Rotational Motion breaks most JEE aspirants—and the | 51.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
+| 27 | 2026-12-17 | Motivation | NEET | How to stay hungry for NEET 2027 when the exam feels tw | — | — | — | — | `running` |
 | 26 | 2026-12-16 | Story | JEE | The 11th grade organic chemistry transition: how an ave | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 25 | 2026-12-16 | Story | NEET | The Class 11 Physics Fear: How an Average Student Stopp | 40.6s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 24 | 2026-12-16 | Story | JEE | The 3 AM Notebook Burn: How a Dropper Stopped Memorizin | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -22,5 +24,3 @@
 | 16 | 2026-12-15 | Viral | NEET | The 11th grade NEET illusion: why studying 6 hours dail | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/0hu6vg3JPMw) | — | `partial_ok` |
 | 15 | 2026-12-15 | Motivation | Both | The Dropper's Identity Crisis: Why Being a 'Repeat Stud | 40.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/kigT0zVFeGs) | — | `partial_ok` |
 | 14 | 2026-12-15 | Concept | NEET | The NEET Biology shortcut: eliminating incorrect option | 46.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/YwG6_M1kun0) | — | `partial_ok` |
-| 13 | 2026-12-15 | Motivation | Both | Parent pressure during a drop year: a story every 2027  | 39.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/VpNhKv-bT_4) | — | `partial_ok` |
-| 12 | 2026-12-14 | Viral | JEE | The Dropper Study Hour Illusion: Why 12 Hours on Desk B | 38.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Sl6WSqFhftI) | — | `partial_ok` |
