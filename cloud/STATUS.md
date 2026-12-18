@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-18 17:52 UTC`
+**Last Updated:** `2026-12-18 19:26 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `80` pending · `25` done · `16` failed
+- **Neon Queue:** `79` pending · `25` done · `17` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 36 | 2026-12-18 | Conceptual Insight | JEE | Thermodynamics in Physics vs Chemistry: stop mixing up  | 33.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 35 | 2026-12-18 | Conceptual Insight | NEET | Ray Optics sign convention trick that eliminates silly  | 41.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 34 | 2026-12-18 | Conceptual Insight | JEE | Calculus intuition: why solving 500 blind integrals fai | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 33 | 2026-12-18 | Conceptual Insight | NEET | Why Chemical Bonding decides half your Inorganic Chemis | 36.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 24 | 2026-12-16 | Story | JEE | The 3 AM Notebook Burn: How a Dropper Stopped Memorizin | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 23 | 2026-12-16 | Story | Both | The Dropper's 'Mock Test Fear' Breakthrough | 44.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 22 | 2026-12-16 | Story | NEET | The 11th Grade Biology Note-Taking Trap | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 21 | 2026-12-16 | Viral | Both | The '12th Fresh Start' Lie: Why 45% of JEE & NEET 2028  | 44.8s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5UdOkpFxnD8) | — | `partial_ok` |
