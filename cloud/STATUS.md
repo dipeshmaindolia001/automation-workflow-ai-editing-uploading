@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-18 13:15 UTC`
+**Last Updated:** `2026-12-18 15:55 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `82` pending · `25` done · `14` failed
+- **Neon Queue:** `81` pending · `25` done · `15` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 34 | 2026-12-18 | Conceptual Insight | JEE | Calculus intuition: why solving 500 blind integrals fai | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 33 | 2026-12-18 | Conceptual Insight | NEET | Why Chemical Bonding decides half your Inorganic Chemis | 36.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 32 | 2026-12-18 | Conceptual Insight | JEE | GOC (General Organic Chemistry) is the backbone of 40%  | 43.7s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 31 | 2026-12-17 | Conceptual Insight | NEET | Genetics & Molecular Basis: the 4-concept map that lock | 48.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 22 | 2026-12-16 | Story | NEET | The 11th Grade Biology Note-Taking Trap | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 21 | 2026-12-16 | Viral | Both | The '12th Fresh Start' Lie: Why 45% of JEE & NEET 2028  | 44.8s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5UdOkpFxnD8) | — | `partial_ok` |
 | 20 | 2026-12-16 | Motivation | Both | The December Pre-Board Panic: Why Quitting JEE & NEET 2 | 49.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/G4hD0cZNo-8) | — | `partial_ok` |
-| 19 | 2026-12-16 | Concept | JEE | Rolling Motion on an Inclined Plane: 5-Second JEE Shape | 53.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/NtD5xb4hqYU) | — | `partial_ok` |
