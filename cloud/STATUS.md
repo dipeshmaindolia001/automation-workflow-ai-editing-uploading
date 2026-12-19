@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-19 12:42 UTC`
+**Last Updated:** `2026-12-19 15:08 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `77` pending · `25` done · `19` failed
+- **Neon Queue:** `76` pending · `25` done · `20` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 39 | 2026-12-19 | Conceptual Insight | NEET | Biotechnology in NEET: why 2 small NCERT chapters give  | 34.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 38 | 2026-12-19 | Conceptual Insight | JEE | Modern Physics: the highest ROI 15-hour unit in JEE Mai | 39.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 37 | 2026-12-19 | Conceptual Insight | NEET | Why NCERT Biology diagrams hide 15+ direct NEET questio | 42.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 36 | 2026-12-18 | Conceptual Insight | JEE | Thermodynamics in Physics vs Chemistry: stop mixing up  | 33.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 27 | 2026-12-17 | Motivation | NEET | How to stay hungry for NEET 2027 when the exam feels tw | — | — | — | — | `running` |
 | 26 | 2026-12-16 | Story | JEE | The 11th grade organic chemistry transition: how an ave | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 25 | 2026-12-16 | Story | NEET | The Class 11 Physics Fear: How an Average Student Stopp | 40.6s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 24 | 2026-12-16 | Story | JEE | The 3 AM Notebook Burn: How a Dropper Stopped Memorizin | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
