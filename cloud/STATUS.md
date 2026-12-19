@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-19 09:35 UTC`
+**Last Updated:** `2026-12-19 12:42 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `78` pending · `25` done · `18` failed
+- **Neon Queue:** `77` pending · `25` done · `19` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 38 | 2026-12-19 | Conceptual Insight | JEE | Modern Physics: the highest ROI 15-hour unit in JEE Mai | 39.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 37 | 2026-12-19 | Conceptual Insight | NEET | Why NCERT Biology diagrams hide 15+ direct NEET questio | 42.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 36 | 2026-12-18 | Conceptual Insight | JEE | Thermodynamics in Physics vs Chemistry: stop mixing up  | 33.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 35 | 2026-12-18 | Conceptual Insight | NEET | Ray Optics sign convention trick that eliminates silly  | 41.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 26 | 2026-12-16 | Story | JEE | The 11th grade organic chemistry transition: how an ave | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 25 | 2026-12-16 | Story | NEET | The Class 11 Physics Fear: How an Average Student Stopp | 40.6s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 24 | 2026-12-16 | Story | JEE | The 3 AM Notebook Burn: How a Dropper Stopped Memorizin | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 23 | 2026-12-16 | Story | Both | The Dropper's 'Mock Test Fear' Breakthrough | 44.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
