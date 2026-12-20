@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-20 15:24 UTC`
+**Last Updated:** `2026-12-20 17:31 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `71` pending · `26` done · `24` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `71` pending · `27` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 45 | 2026-12-20 | Concept | JEE | The WPE Work-Energy Theorem Shortcut: How Droppers Solv | 34.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/yqwT5IDTDs8) | — | `partial_ok` |
 | 44 | 2026-12-20 | Weightage & Comparison | JEE | Class 11 vs Class 12 weightage in JEE Main: where to in | 35.8s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/W9UgHHVTVVA) | — | `partial_ok` |
 | 43 | 2026-12-20 | Weightage & Comparison | NEET | NEET Biology weightage matrix: Class 11 vs Class 12 mar | 41.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 42 | 2026-12-20 | Weightage & Comparison | JEE | JEE Main Physics: top 8 chapters that carry 55% of the  | 33.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 33 | 2026-12-18 | Conceptual Insight | NEET | Why Chemical Bonding decides half your Inorganic Chemis | 36.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 32 | 2026-12-18 | Conceptual Insight | JEE | GOC (General Organic Chemistry) is the backbone of 40%  | 43.7s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 31 | 2026-12-17 | Conceptual Insight | NEET | Genetics & Molecular Basis: the 4-concept map that lock | 48.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 30 | 2026-12-17 | Conceptual Insight | JEE | Electrostatics vs Gravitation: master one and get 50% o | 43.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
