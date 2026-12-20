@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-19 19:01 UTC`
+**Last Updated:** `2026-12-20 09:42 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `74` pending · `25` done · `22` failed
+- **Neon Queue:** `73` pending · `25` done · `23` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 42 | 2026-12-20 | Weightage & Comparison | JEE | JEE Main Physics: top 8 chapters that carry 55% of the  | 33.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 41 | 2026-12-19 | Conceptual Insight | NEET | Cell Cycle & Division: the mitosis vs meiosis compariso | 41.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 40 | 2026-12-19 | Conceptual Insight | JEE | Vectors & 3D Geometry: how to visualize planes instead  | 35.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 39 | 2026-12-19 | Conceptual Insight | NEET | Biotechnology in NEET: why 2 small NCERT chapters give  | 34.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 30 | 2026-12-17 | Conceptual Insight | JEE | Electrostatics vs Gravitation: master one and get 50% o | 43.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 29 | 2026-12-17 | Conceptual Insight | NEET | Human Physiology vs Plant Physiology: why NEET tests NC | 44.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 28 | 2026-12-17 | Conceptual Insight | JEE | Why Rotational Motion breaks most JEE aspirants—and the | 51.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 27 | 2026-12-17 | Motivation | NEET | How to stay hungry for NEET 2027 when the exam feels tw | — | — | — | — | `running` |
