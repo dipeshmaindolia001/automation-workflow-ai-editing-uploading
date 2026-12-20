@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-20 09:42 UTC`
+**Last Updated:** `2026-12-20 12:48 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `73` pending · `25` done · `23` failed
+- **Neon Queue:** `72` pending · `25` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 43 | 2026-12-20 | Weightage & Comparison | NEET | NEET Biology weightage matrix: Class 11 vs Class 12 mar | 41.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 42 | 2026-12-20 | Weightage & Comparison | JEE | JEE Main Physics: top 8 chapters that carry 55% of the  | 33.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 41 | 2026-12-19 | Conceptual Insight | NEET | Cell Cycle & Division: the mitosis vs meiosis compariso | 41.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 40 | 2026-12-19 | Conceptual Insight | JEE | Vectors & 3D Geometry: how to visualize planes instead  | 35.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 31 | 2026-12-17 | Conceptual Insight | NEET | Genetics & Molecular Basis: the 4-concept map that lock | 48.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 30 | 2026-12-17 | Conceptual Insight | JEE | Electrostatics vs Gravitation: master one and get 50% o | 43.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 29 | 2026-12-17 | Conceptual Insight | NEET | Human Physiology vs Plant Physiology: why NEET tests NC | 44.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 28 | 2026-12-17 | Conceptual Insight | JEE | Why Rotational Motion breaks most JEE aspirants—and the | 51.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
