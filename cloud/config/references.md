@@ -10,7 +10,10 @@ The AI generator reads this file on every run and adapts the script + visual pac
   - **Motivation:** Raw, empathetic mentor talk + reality check + actionable 3-step system.
   - **Story:** Mini case-study of a real/archetype JEE or NEET aspirant turning a low mock score into a top rank.
   - **Viral:** Contrarian myth-buster, rank-vs-marks truth bomb, or "things toppers never do" list.
-  - **Concept:** High-yield Physics, Chemistry, Maths, or Biology concept explainer + exam-hall shortcut/trick (e.g., 10-second MCQ elimination, dimension check, organic reagent shortcut, NCERT exception trick) using `concept_web`, `split_compare`, `funnel`, and `checklist` beats.
+  - **Concept:** **Tricky Concept Question / Confusing MCQ Challenge** (high-engagement format):
+    1. Open with a tricky, counter-intuitive JEE/NEET question or **4-option MCQ (A/B/C/D)** where 80–90% of aspirants fall for a classic trap.
+    2. Use an `mcq_quiz` card with `reveal_answer: false` first so viewers pause & think ("Comment your answer before I reveal it!").
+    3. Break down **why the common trap options are WRONG** (the exact misconception) and **why the right option is CORRECT** using an `mcq_quiz` card with `reveal_answer: true`, plus `split_compare` / `checklist` beats.
   - **Queue:** Curated high-intent topics from the Neon PostgreSQL `topics_queue` table.
 
 ## Optional Reference Links / Notes

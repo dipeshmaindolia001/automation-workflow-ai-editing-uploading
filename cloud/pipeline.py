@@ -45,10 +45,14 @@ class VisualBeat(BaseModel):
     subtext: str = Field(..., description="Max 8-10 word supporting line in simple English/Hinglish")
     visual_type: str = Field(
         ...,
-        description="One of: image_card, vs_matrix, score_bars, story_scene, timeline, concept_web, split_compare, funnel, stat, bar_chart, checklist",
+        description="One of: mcq_quiz, image_card, vs_matrix, score_bars, story_scene, timeline, concept_web, split_compare, funnel, stat, bar_chart, checklist",
     )
     metric_label: str = Field(..., description="Short label for chart/stat")
     metric_value: int = Field(..., ge=10, le=100, description="Numeric percentage 10-100")
+    question: str | None = Field(default=None, description="Concise tricky question text for mcq_quiz")
+    options: list[str] | None = Field(default=None, description="Up to 4 short MCQ options for mcq_quiz (e.g. ['A) ...', 'B) ...', 'C) ...', 'D) ...'])")
+    correct_index: int | None = Field(default=None, ge=0, le=3, description="0-based index of the correct option in mcq_quiz")
+    reveal_answer: bool = Field(default=False, description="False in opening question beat; True in answer-reveal beat")
     left_title: str | None = None
     right_title: str | None = None
     left_points: list[str] | None = None
@@ -115,9 +119,12 @@ def generate_content(
         topic_instruction = f"Use this exact topic: {fixed_topic}"
     elif pillar.lower() in ("concept", "concept & tricks", "tricks"):
         topic_instruction = (
-            f"Invent a crisp, high-yield Physics/Chemistry/Maths/Biology concept explainer OR exam-hall shortcut trick "
-            f"for {exam} ({segment}) aspirants (teach the core rule + 1 concrete trick/example in simple English + Hinglish, "
-            f"using concept_web, split_compare, funnel, or checklist beats). Must be COMPLETELY DIFFERENT from already-used topics."
+            f"Create a high-engagement TRICKY CONCEPT QUESTION or CONFUSING MCQ CHALLENGE for {exam} ({segment}) aspirants "
+            f"(Physics, Chemistry, Maths, or Biology). Pick a classic exam trap where 80%+ students lose marks to negative marking. "
+            f"In some videos give 4 short options (A/B/C/D) using an 'mcq_quiz' beat with reveal_answer=false first, "
+            f"then explain WHY the trap options are wrong (the exact misconception), and reveal the right option using an 'mcq_quiz' beat "
+            f"with reveal_answer=true + explain WHY it is correct in simple English + Hinglish. End with a follow/comment CTA. "
+            f"Must be COMPLETELY DIFFERENT from already-used topics."
         )
     else:
         topic_instruction = (

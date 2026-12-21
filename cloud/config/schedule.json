@@ -12,12 +12,12 @@
   "whisper_model": "tiny",
   "youtube_privacy_status": "public",
   "content_mix": [
+    "Concept",
     "Queue",
     "Concept",
     "Motivation",
-    "Viral",
-    "Story",
-    "Concept"
+    "Concept",
+    "Viral"
   ],
   "default_exams": ["JEE", "NEET", "Both"],
   "default_segments": ["11th", "12th+Boards", "Dropper"],

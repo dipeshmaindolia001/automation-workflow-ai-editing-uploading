@@ -272,6 +272,41 @@ def _render_visual_graphic(beat: dict[str, Any], idx: int) -> tuple[str, str]:
         )
         return graphic, tween
 
+    if vtype == "mcq_quiz":
+        q_text = html.escape(fix_caption_acronyms(str(beat.get("question") or headline)))
+        opts = beat.get("options") or ["A) Option 1", "B) Option 2", "C) Option 3", "D) Option 4"]
+        c_idx = beat.get("correct_index")
+        reveal = bool(beat.get("reveal_answer", False))
+        opt_html: list[str] = []
+        opt_ids: list[str] = []
+        for oi, opt in enumerate(opts[:4]):
+            oid = f"mcq-{idx}-{oi}"
+            opt_ids.append(f'"#{oid}"')
+            cls = "mcq-opt"
+            badge = ""
+            if reveal and c_idx is not None:
+                if oi == int(c_idx):
+                    cls = "mcq-opt mcq-right"
+                    badge = '<span class="mcq-mark">✓</span>'
+                else:
+                    cls = "mcq-opt mcq-wrong"
+                    badge = '<span class="mcq-mark">✕</span>'
+            opt_html.append(
+                f'<div id="{oid}" class="{cls}"><span>{html.escape(fix_caption_acronyms(str(opt)))}</span>{badge}</div>'
+            )
+        graphic = f"""
+        <div class="story-layout">
+          <div class="metric-tag"><span class="pulse-dot"></span>{label}</div>
+          <h2 class="mcq-q">{q_text}</h2>
+          <div class="mcq-grid">{"".join(opt_html)}</div>
+          <p class="beat-sub" style="margin-top:14px; font-size:26px;">{subtext}</p>
+        </div>"""
+        tween = (
+            f'tl.fromTo([{", ".join(opt_ids)}], {{ y: 16, opacity: 0, scale: 0.96 }}, '
+            f'{{ y: 0, opacity: 1, scale: 1, duration: 0.28, stagger: 0.1, ease: "back.out(1.5)" }}, __START__ + 0.12);'
+        )
+        return graphic, tween
+
     if vtype == "image_card" and beat.get("image_asset"):
         img_src = html.escape(str(beat["image_asset"]))
         graphic = f"""
@@ -692,6 +727,12 @@ def _build_hyperframes_project(
     .card {{ width: 100%; background: rgba(255, 255, 255, 0.98); border-radius: 30px; padding: 46px 46px; {card_border} }}
     .photo-frame {{ width: 100%; height: 390px; border-radius: 22px; overflow: hidden; border: 2px solid #e2e8f0; margin-top: 12px; background: #f1f5f9; }}
     .photo-img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }}
+    .mcq-q {{ font-size: 36px; line-height: 1.22; font-weight: 900; color: var(--ink); margin-bottom: 18px; letter-spacing: -0.02em; }}
+    .mcq-grid {{ display: flex; flex-direction: column; gap: 12px; }}
+    .mcq-opt {{ display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-radius: 16px; border: 2px solid #cbd5e1; background: #f8fafc; font-size: 26px; font-weight: 700; color: var(--ink); }}
+    .mcq-right {{ border-color: #10b981; background: #ecfdf5; color: #064e3b; font-weight: 900; }}
+    .mcq-wrong {{ border-color: #fca5a5; background: #fef2f2; color: #991b1b; opacity: 0.85; }}
+    .mcq-mark {{ font-size: 26px; font-weight: 900; margin-left: 12px; }}
     .badge {{ display: inline-block; font-size: 23px; font-weight: 800; letter-spacing: 0.06em; color: var(--emerald-dark); background: var(--soft); padding: 10px 22px; border-radius: 999px; margin-bottom: 22px; }}
     .beat-meta {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }}
     .step-pill {{ font-size: 23px; font-weight: 800; color: #fff; background: var(--emerald-dark); padding: 8px 20px; border-radius: 999px; }}
