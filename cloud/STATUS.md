@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-21 15:09 UTC`
+**Last Updated:** `2026-12-21 15:14 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `70` pending · `29` done · `24` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `70` pending · `30` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 51 | 2026-12-21 | Concept | NEET | The NEET Biology 'Ploidy' Trap: Why 85% of 12th graders | 47.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/kX3K9sis40c) | — | `partial_ok` |
 | 50 | 2026-12-21 | Concept | NEET | Researching Concept topic... | — | — | — | — | `failed` |
 | 49 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
 | 48 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 39 | 2026-12-19 | Conceptual Insight | NEET | Biotechnology in NEET: why 2 small NCERT chapters give  | 34.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 38 | 2026-12-19 | Conceptual Insight | JEE | Modern Physics: the highest ROI 15-hour unit in JEE Mai | 39.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 37 | 2026-12-19 | Conceptual Insight | NEET | Why NCERT Biology diagrams hide 15+ direct NEET questio | 42.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 36 | 2026-12-18 | Conceptual Insight | JEE | Thermodynamics in Physics vs Chemistry: stop mixing up  | 33.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
