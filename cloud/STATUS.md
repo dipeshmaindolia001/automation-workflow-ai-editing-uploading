@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-21 16:01 UTC`
+**Last Updated:** `2026-12-21 19:19 UTC`
 
-### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
-- **Published Live Today:** 2
-- **Neon Queue:** `70` pending · `30` done · `24` failed
+### Today's Progress: `3 / 5` (`60%`) `██████░░░░`
+- **Published Live Today:** 3
+- **Neon Queue:** `70` pending · `31` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 53 | 2026-12-21 | Concept | NEET | The NEET Biology Genetics Test Cross vs Back Cross Trap | 43.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/ffrM2sl1m0E) | — | `partial_ok` |
 | 52 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
 | 51 | 2026-12-21 | Concept | NEET | The NEET Biology 'Ploidy' Trap: Why 85% of 12th graders | 47.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/kX3K9sis40c) | — | `partial_ok` |
 | 50 | 2026-12-21 | Concept | NEET | Researching Concept topic... | — | — | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 41 | 2026-12-19 | Conceptual Insight | NEET | Cell Cycle & Division: the mitosis vs meiosis compariso | 41.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 40 | 2026-12-19 | Conceptual Insight | JEE | Vectors & 3D Geometry: how to visualize planes instead  | 35.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 39 | 2026-12-19 | Conceptual Insight | NEET | Biotechnology in NEET: why 2 small NCERT chapters give  | 34.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 38 | 2026-12-19 | Conceptual Insight | JEE | Modern Physics: the highest ROI 15-hour unit in JEE Mai | 39.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
