@@ -108,9 +108,9 @@ def generate_content(
 
     client = genai.Client(api_key=api_key)
     primary_model = os.getenv("GEMINI_MODEL", schedule_cfg.get("gemini_model", "gemini-3.5-flash-lite"))
-    fallback_models = [primary_model, "gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-4-neon", "gemini-4-carbon"]
+    fallback_models = [primary_model, "gemini-4-hydrogen", "gemini-3.1-flash-lite"]
     unique_models = list(dict.fromkeys(fallback_models))
-    models_to_try = unique_models + unique_models
+    models_to_try = unique_models * 3
     now_str = datetime.now().strftime("%Y-%m-%d (%B %Y)")
     avoid_list = "\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none)"
     extra = schedule_cfg.get("custom_prompt_extra", "")
