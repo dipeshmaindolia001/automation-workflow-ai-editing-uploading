@@ -108,7 +108,7 @@ def generate_content(
 
     client = genai.Client(api_key=api_key)
     primary_model = os.getenv("GEMINI_MODEL", schedule_cfg.get("gemini_model", "gemini-3.5-flash-lite"))
-    fallback_models = [primary_model, "gemini-4-hydrogen", "gemini-3.1-flash-lite"]
+    fallback_models = [primary_model, "gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-4-argon", primary_model]
     # Deduplicate while preserving order
     models_to_try = list(dict.fromkeys(fallback_models))
     now_str = datetime.now().strftime("%Y-%m-%d (%B %Y)")
@@ -170,7 +170,10 @@ Return valid JSON matching the CloudVideoContent schema.
             return CloudVideoContent.model_validate_json(resp.text)
         except Exception as exc:
             last_err = exc
-            print(f"[CloudPipeline] Model {m_name} failed ({exc}); trying next fallback...")
+            print(f"[CloudPipeline] Model {m_name} failed ({exc}); sleeping 5s before next fallback...")
+            import time
+
+            time.sleep(5)
     assert last_err is not None
     raise last_err
 
