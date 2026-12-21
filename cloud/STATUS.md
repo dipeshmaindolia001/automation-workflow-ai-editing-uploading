@@ -1,6 +1,6 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-21 15:03 UTC`
+**Last Updated:** `2026-12-21 15:05 UTC`
 
 ### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
 - **Published Live Today:** 1
@@ -9,6 +9,7 @@
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 49 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
 | 48 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
 | 47 | 2026-12-21 | Weightage & Comparison | NEET | NEET Physics high-yield chapters: score 140+ without ma | 36.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/PegDG7nl57E) | — | `partial_ok` |
 | 46 | 2026-12-20 | Motivation | NEET | The NEET Dropper's 'Comparison Trap': Why Looking At Yo | 42.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/RgkKGJ7twsM) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 37 | 2026-12-19 | Conceptual Insight | NEET | Why NCERT Biology diagrams hide 15+ direct NEET questio | 42.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 36 | 2026-12-18 | Conceptual Insight | JEE | Thermodynamics in Physics vs Chemistry: stop mixing up  | 33.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 35 | 2026-12-18 | Conceptual Insight | NEET | Ray Optics sign convention trick that eliminates silly  | 41.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 34 | 2026-12-18 | Conceptual Insight | JEE | Calculus intuition: why solving 500 blind integrals fai | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
