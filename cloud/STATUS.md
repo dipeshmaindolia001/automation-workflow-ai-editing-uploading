@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-21 22:23 UTC`
+**Last Updated:** `2026-12-22 10:41 UTC`
 
-### Today's Progress: `5 / 5` (`100%`) `██████████`
-- **Published Live Today:** 5
-- **Neon Queue:** `70` pending · `33` done · `24` failed
+### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
+- **Published Live Today:** 1
+- **Neon Queue:** `70` pending · `34` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 56 | 2026-12-22 | Concept | JEE | The JEE Physics Capacitance Trap: Dielectric Slab Inser | 45.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/lj32FVuyk6s) | — | `partial_ok` |
 | 55 | 2026-12-21 | Concept | Both | The Physics 'Work Done by Friction' Trap | 40.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5PDE0_oJ-ts) | — | `partial_ok` |
 | 54 | 2026-12-21 | Motivation | NEET | The Class 11 Biological Clock Reset: Why Studying Till  | 41.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/T-N0rDgTfA0) | — | `partial_ok` |
 | 53 | 2026-12-21 | Concept | NEET | The NEET Biology Genetics Test Cross vs Back Cross Trap | 43.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/ffrM2sl1m0E) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 44 | 2026-12-20 | Weightage & Comparison | JEE | Class 11 vs Class 12 weightage in JEE Main: where to in | 35.8s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/W9UgHHVTVVA) | — | `partial_ok` |
 | 43 | 2026-12-20 | Weightage & Comparison | NEET | NEET Biology weightage matrix: Class 11 vs Class 12 mar | 41.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 42 | 2026-12-20 | Weightage & Comparison | JEE | JEE Main Physics: top 8 chapters that carry 55% of the  | 33.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 41 | 2026-12-19 | Conceptual Insight | NEET | Cell Cycle & Division: the mitosis vs meiosis compariso | 41.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
