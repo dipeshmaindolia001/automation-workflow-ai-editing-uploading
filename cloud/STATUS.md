@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-22 20:44 UTC`
+**Last Updated:** `2026-12-23 10:56 UTC`
 
-### Today's Progress: `5 / 5` (`100%`) `██████████`
-- **Published Live Today:** 5
-- **Neon Queue:** `69` pending · `38` done · `24` failed
+### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
+- **Published Live Today:** 1
+- **Neon Queue:** `69` pending · `39` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 61 | 2026-12-23 | Concept | Both | The Class 11 Physics Centripetal Force Trap | 45.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/DEMWf4esc84) | — | `partial_ok` |
 | 60 | 2026-12-22 | Concept | Both | The Class 11 Physics Spring Balance Trap: Why 85% Lose  | 43.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/gUssooGbBDE) | — | `partial_ok` |
 | 59 | 2026-12-22 | Motivation | NEET | The NEET Dropper's 'Syllabus Completion' Lie: Why Finis | 42.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/MSHJzKW5uy0) | — | `partial_ok` |
 | 58 | 2026-12-22 | Concept | Both | The Class 11 Chemistry Mole Concept Trap: Why 85 Percen | 51.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/1oGswKcCEUE) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 49 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
 | 48 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
 | 47 | 2026-12-21 | Weightage & Comparison | NEET | NEET Physics high-yield chapters: score 140+ without ma | 36.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/PegDG7nl57E) | — | `partial_ok` |
-| 46 | 2026-12-20 | Motivation | NEET | The NEET Dropper's 'Comparison Trap': Why Looking At Yo | 42.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/RgkKGJ7twsM) | — | `partial_ok` |
