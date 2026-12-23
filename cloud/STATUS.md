@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-23 10:56 UTC`
+**Last Updated:** `2026-12-23 14:16 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `69` pending · `39` done · `24` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `68` pending · `40` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 62 | 2026-12-23 | Weightage & Comparison | NEET | NEET Chemistry weightage: why NCERT Inorganic is still  | 45.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/FABFjPnpHy0) | — | `partial_ok` |
 | 61 | 2026-12-23 | Concept | Both | The Class 11 Physics Centripetal Force Trap | 45.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/DEMWf4esc84) | — | `partial_ok` |
 | 60 | 2026-12-22 | Concept | Both | The Class 11 Physics Spring Balance Trap: Why 85% Lose  | 43.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/gUssooGbBDE) | — | `partial_ok` |
 | 59 | 2026-12-22 | Motivation | NEET | The NEET Dropper's 'Syllabus Completion' Lie: Why Finis | 42.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/MSHJzKW5uy0) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 50 | 2026-12-21 | Concept | NEET | Researching Concept topic... | — | — | — | — | `failed` |
 | 49 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
 | 48 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
-| 47 | 2026-12-21 | Weightage & Comparison | NEET | NEET Physics high-yield chapters: score 140+ without ma | 36.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/PegDG7nl57E) | — | `partial_ok` |
