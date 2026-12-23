@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-23 14:16 UTC`
+**Last Updated:** `2026-12-23 16:52 UTC`
 
-### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
-- **Published Live Today:** 2
-- **Neon Queue:** `68` pending · `40` done · `24` failed
+### Today's Progress: `3 / 5` (`60%`) `██████░░░░`
+- **Published Live Today:** 3
+- **Neon Queue:** `68` pending · `41` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 63 | 2026-12-23 | Concept | JEE | The Class 11 Physics Friction Trap: Direction of Kineti | 42.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/y2CJxbgHiPY) | — | `partial_ok` |
 | 62 | 2026-12-23 | Weightage & Comparison | NEET | NEET Chemistry weightage: why NCERT Inorganic is still  | 45.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/FABFjPnpHy0) | — | `partial_ok` |
 | 61 | 2026-12-23 | Concept | Both | The Class 11 Physics Centripetal Force Trap | 45.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/DEMWf4esc84) | — | `partial_ok` |
 | 60 | 2026-12-22 | Concept | Both | The Class 11 Physics Spring Balance Trap: Why 85% Lose  | 43.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/gUssooGbBDE) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 51 | 2026-12-21 | Concept | NEET | The NEET Biology 'Ploidy' Trap: Why 85% of 12th graders | 47.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/kX3K9sis40c) | — | `partial_ok` |
 | 50 | 2026-12-21 | Concept | NEET | Researching Concept topic... | — | — | — | — | `failed` |
 | 49 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
-| 48 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
