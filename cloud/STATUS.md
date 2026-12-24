@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-24 10:51 UTC`
+**Last Updated:** `2026-12-24 14:19 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `68` pending · `44` done · `24` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `67` pending · `45` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 67 | 2026-12-24 | Weightage & Comparison | JEE | JEE Main vs JEE Advanced: how chapter weightage shifts  | 48.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/bdnZCGKt9mI) | — | `partial_ok` |
 | 66 | 2026-12-24 | Concept | NEET | The NEET Biology Cell Cycle DNA Content Trap: Why 85 Pe | 44.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/uaUEGzHYQ-U) | — | `partial_ok` |
 | 65 | 2026-12-23 | Concept | JEE | The JEE Physics Electrostatics Dipole Trap | 44.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/XjrnUc8ahXc) | — | `partial_ok` |
 | 64 | 2026-12-23 | Motivation | NEET | The 12th Board Practical Exam Distraction: Why Pre-Boar | 42.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/RqpVTMcQYSU) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 55 | 2026-12-21 | Concept | Both | The Physics 'Work Done by Friction' Trap | 40.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5PDE0_oJ-ts) | — | `partial_ok` |
 | 54 | 2026-12-21 | Motivation | NEET | The Class 11 Biological Clock Reset: Why Studying Till  | 41.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/T-N0rDgTfA0) | — | `partial_ok` |
 | 53 | 2026-12-21 | Concept | NEET | The NEET Biology Genetics Test Cross vs Back Cross Trap | 43.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/ffrM2sl1m0E) | — | `partial_ok` |
-| 52 | 2026-12-21 | Concept | Both | Researching Concept topic... | — | — | — | — | `failed` |
