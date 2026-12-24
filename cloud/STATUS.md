@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-24 14:19 UTC`
+**Last Updated:** `2026-12-24 16:43 UTC`
 
-### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
-- **Published Live Today:** 2
-- **Neon Queue:** `67` pending · `45` done · `24` failed
+### Today's Progress: `3 / 5` (`60%`) `██████░░░░`
+- **Published Live Today:** 3
+- **Neon Queue:** `67` pending · `46` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 68 | 2026-12-24 | Concept | JEE | The JEE Physics Rotational Motion Torque Trap about an  | 52.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/GjXCELT-0ys) | — | `partial_ok` |
 | 67 | 2026-12-24 | Weightage & Comparison | JEE | JEE Main vs JEE Advanced: how chapter weightage shifts  | 48.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/bdnZCGKt9mI) | — | `partial_ok` |
 | 66 | 2026-12-24 | Concept | NEET | The NEET Biology Cell Cycle DNA Content Trap: Why 85 Pe | 44.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/uaUEGzHYQ-U) | — | `partial_ok` |
 | 65 | 2026-12-23 | Concept | JEE | The JEE Physics Electrostatics Dipole Trap | 44.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/XjrnUc8ahXc) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 56 | 2026-12-22 | Concept | JEE | The JEE Physics Capacitance Trap: Dielectric Slab Inser | 45.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/lj32FVuyk6s) | — | `partial_ok` |
 | 55 | 2026-12-21 | Concept | Both | The Physics 'Work Done by Friction' Trap | 40.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5PDE0_oJ-ts) | — | `partial_ok` |
 | 54 | 2026-12-21 | Motivation | NEET | The Class 11 Biological Clock Reset: Why Studying Till  | 41.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/T-N0rDgTfA0) | — | `partial_ok` |
-| 53 | 2026-12-21 | Concept | NEET | The NEET Biology Genetics Test Cross vs Back Cross Trap | 43.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/ffrM2sl1m0E) | — | `partial_ok` |
