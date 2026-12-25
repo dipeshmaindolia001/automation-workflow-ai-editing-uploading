@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-25 11:01 UTC`
+**Last Updated:** `2026-12-25 14:15 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `67` pending · `49` done · `24` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `66` pending · `50` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 72 | 2026-12-25 | Weightage & Comparison | NEET | Top 10 NEET Biology chapters that alone give 180+ marks | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Bx6YnW2aMg0) | — | `partial_ok` |
 | 71 | 2026-12-25 | Concept | JEE | The JEE Mathematics Function Differentiability Trap at  | 50.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/DOBe359YHA8) | — | `partial_ok` |
 | 70 | 2026-12-24 | Concept | JEE | The JEE Physics Current Electricity Bulb Brightness Tra | 43.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/A-hNJs8ZCJ4) | — | `partial_ok` |
 | 69 | 2026-12-24 | Motivation | NEET | The NEET Organic Chemistry Name Reaction Illusion: Why  | 36.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/ejK1zfCNUBY) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 60 | 2026-12-22 | Concept | Both | The Class 11 Physics Spring Balance Trap: Why 85% Lose  | 43.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/gUssooGbBDE) | — | `partial_ok` |
 | 59 | 2026-12-22 | Motivation | NEET | The NEET Dropper's 'Syllabus Completion' Lie: Why Finis | 42.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/MSHJzKW5uy0) | — | `partial_ok` |
 | 58 | 2026-12-22 | Concept | Both | The Class 11 Chemistry Mole Concept Trap: Why 85 Percen | 51.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/1oGswKcCEUE) | — | `partial_ok` |
-| 57 | 2026-12-22 | Weightage & Comparison | JEE | Physical vs Organic vs Inorganic Chemistry in JEE: mark | 49.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/5wiXaQvjg0s) | — | `partial_ok` |
