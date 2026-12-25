@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-25 16:46 UTC`
+**Last Updated:** `2026-12-25 18:58 UTC`
 
-### Today's Progress: `3 / 5` (`60%`) `██████░░░░`
-- **Published Live Today:** 3
-- **Neon Queue:** `66` pending · `51` done · `24` failed
+### Today's Progress: `4 / 5` (`80%`) `████████░░`
+- **Published Live Today:** 4
+- **Neon Queue:** `66` pending · `52` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 74 | 2026-12-25 | Motivation | NEET | The Class 11 NEET Biology NCERT Line-by-Line Trap: Why  | 36.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/UUSoI9aNYeA) | — | `partial_ok` |
 | 73 | 2026-12-25 | Concept | Both | The Class 11 Chemistry Equilibrium Concentration Ratio  | 36.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/EUB4gUKO0l0) | — | `partial_ok` |
 | 72 | 2026-12-25 | Weightage & Comparison | NEET | Top 10 NEET Biology chapters that alone give 180+ marks | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Bx6YnW2aMg0) | — | `partial_ok` |
 | 71 | 2026-12-25 | Concept | JEE | The JEE Mathematics Function Differentiability Trap at  | 50.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/DOBe359YHA8) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 62 | 2026-12-23 | Weightage & Comparison | NEET | NEET Chemistry weightage: why NCERT Inorganic is still  | 45.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/FABFjPnpHy0) | — | `partial_ok` |
 | 61 | 2026-12-23 | Concept | Both | The Class 11 Physics Centripetal Force Trap | 45.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/DEMWf4esc84) | — | `partial_ok` |
 | 60 | 2026-12-22 | Concept | Both | The Class 11 Physics Spring Balance Trap: Why 85% Lose  | 43.2s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/gUssooGbBDE) | — | `partial_ok` |
-| 59 | 2026-12-22 | Motivation | NEET | The NEET Dropper's 'Syllabus Completion' Lie: Why Finis | 42.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/MSHJzKW5uy0) | — | `partial_ok` |
