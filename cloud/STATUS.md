@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-26 17:52 UTC`
+**Last Updated:** `2026-12-26 19:16 UTC`
 
-### Today's Progress: `4 / 5` (`80%`) `████████░░`
-- **Published Live Today:** 4
-- **Neon Queue:** `65` pending · `57` done · `24` failed
+### Today's Progress: `5 / 5` (`100%`) `██████████`
+- **Published Live Today:** 5
+- **Neon Queue:** `65` pending · `58` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 80 | 2026-12-26 | Concept | NEET | The NEET Biology Anatomy of Flowering Plants Vascular B | 43.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/XkVXP7QaLpE) | — | `partial_ok` |
 | 79 | 2026-12-26 | Motivation | JEE | The Class 11 Backlog Panic: Why Trying to Finish Everyt | 43.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/2orFeimarOs) | — | `partial_ok` |
 | 78 | 2026-12-26 | Concept | JEE | The JEE Physics Wave Optics Interference Fringe Shift T | 47.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/_2vLHk8edek) | — | `partial_ok` |
 | 77 | 2026-12-26 | Weightage & Comparison | JEE | Maths in JEE Main: why Coordinate Geometry + Vectors be | 36.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/hwe0QI-lwh8) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 68 | 2026-12-24 | Concept | JEE | The JEE Physics Rotational Motion Torque Trap about an  | 52.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/GjXCELT-0ys) | — | `partial_ok` |
 | 67 | 2026-12-24 | Weightage & Comparison | JEE | JEE Main vs JEE Advanced: how chapter weightage shifts  | 48.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/bdnZCGKt9mI) | — | `partial_ok` |
 | 66 | 2026-12-24 | Concept | NEET | The NEET Biology Cell Cycle DNA Content Trap: Why 85 Pe | 44.1s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/uaUEGzHYQ-U) | — | `partial_ok` |
-| 65 | 2026-12-23 | Concept | JEE | The JEE Physics Electrostatics Dipole Trap | 44.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/XjrnUc8ahXc) | — | `partial_ok` |
