@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-26 10:33 UTC`
+**Last Updated:** `2026-12-26 13:40 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `66` pending · `54` done · `24` failed
+### Today's Progress: `2 / 5` (`40%`) `████░░░░░░`
+- **Published Live Today:** 2
+- **Neon Queue:** `65` pending · `55` done · `24` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 77 | 2026-12-26 | Weightage & Comparison | JEE | Maths in JEE Main: why Coordinate Geometry + Vectors be | 36.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/hwe0QI-lwh8) | — | `partial_ok` |
 | 76 | 2026-12-26 | Concept | JEE | The JEE Physics Optics Lens Formula Sign Convention Tra | 52.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/GMt3vtjmOEs) | — | `partial_ok` |
 | 75 | 2026-12-25 | Concept | NEET | The NEET Biology Plant Physiology Photosynthesis C3 vs  | 44.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/2mKgmt0_WJk) | — | `partial_ok` |
 | 74 | 2026-12-25 | Motivation | NEET | The Class 11 NEET Biology NCERT Line-by-Line Trap: Why  | 36.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/UUSoI9aNYeA) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 65 | 2026-12-23 | Concept | JEE | The JEE Physics Electrostatics Dipole Trap | 44.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/XjrnUc8ahXc) | — | `partial_ok` |
 | 64 | 2026-12-23 | Motivation | NEET | The 12th Board Practical Exam Distraction: Why Pre-Boar | 42.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/RqpVTMcQYSU) | — | `partial_ok` |
 | 63 | 2026-12-23 | Concept | JEE | The Class 11 Physics Friction Trap: Direction of Kineti | 42.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/y2CJxbgHiPY) | — | `partial_ok` |
-| 62 | 2026-12-23 | Weightage & Comparison | NEET | NEET Chemistry weightage: why NCERT Inorganic is still  | 45.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/FABFjPnpHy0) | — | `partial_ok` |
