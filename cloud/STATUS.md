@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-27 10:40 UTC`
+**Last Updated:** `2026-12-27 13:53 UTC`
 
 ### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
 - **Published Live Today:** 1
-- **Neon Queue:** `65` pending · `59` done · `24` failed
+- **Neon Queue:** `64` pending · `59` done · `25` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 82 | 2026-12-27 | Weightage & Comparison | NEET | 600+ vs 650+ in NEET: the exact subject-wise score matr | 38.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 81 | 2026-12-27 | Concept | NEET | The NEET Biology Animal Kingdom Phylum Chordata Trap | 39.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/gmFtvsts5A0) | — | `partial_ok` |
 | 80 | 2026-12-26 | Concept | NEET | The NEET Biology Anatomy of Flowering Plants Vascular B | 43.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/XkVXP7QaLpE) | — | `partial_ok` |
 | 79 | 2026-12-26 | Motivation | JEE | The Class 11 Backlog Panic: Why Trying to Finish Everyt | 43.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/2orFeimarOs) | — | `partial_ok` |
@@ -23,4 +24,3 @@
 | 70 | 2026-12-24 | Concept | JEE | The JEE Physics Current Electricity Bulb Brightness Tra | 43.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/A-hNJs8ZCJ4) | — | `partial_ok` |
 | 69 | 2026-12-24 | Motivation | NEET | The NEET Organic Chemistry Name Reaction Illusion: Why  | 36.5s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/ejK1zfCNUBY) | — | `partial_ok` |
 | 68 | 2026-12-24 | Concept | JEE | The JEE Physics Rotational Motion Torque Trap about an  | 52.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/GjXCELT-0ys) | — | `partial_ok` |
-| 67 | 2026-12-24 | Weightage & Comparison | JEE | JEE Main vs JEE Advanced: how chapter weightage shifts  | 48.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/bdnZCGKt9mI) | — | `partial_ok` |
