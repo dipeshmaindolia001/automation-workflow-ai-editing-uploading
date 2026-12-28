@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-28 12:09 UTC`
+**Last Updated:** `2026-12-28 17:12 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `28` failed
+- **Neon Queue:** `61` pending · `59` done · `29` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 87 | 2026-12-28 | Concept | JEE | The JEE Physics Centre of Mass Velocity Trap: Why 85 Pe | 43.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 86 | 2026-12-28 | Concept | NEET | The NEET Biology Morphological Root Modification Trap | 51.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 85 | 2026-12-27 | Weightage & Comparison | NEET | Ecology and Environment: 4 easy chapters worth 40+ mark | — | — | — | — | `running` |
 | 84 | 2026-12-27 | Weightage & Comparison | JEE | Mechanics weightage truth: why 35% of JEE Physics start | 33.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 75 | 2026-12-25 | Concept | NEET | The NEET Biology Plant Physiology Photosynthesis C3 vs  | 44.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/2mKgmt0_WJk) | — | `partial_ok` |
 | 74 | 2026-12-25 | Motivation | NEET | The Class 11 NEET Biology NCERT Line-by-Line Trap: Why  | 36.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/UUSoI9aNYeA) | — | `partial_ok` |
 | 73 | 2026-12-25 | Concept | Both | The Class 11 Chemistry Equilibrium Concentration Ratio  | 36.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/EUB4gUKO0l0) | — | `partial_ok` |
-| 72 | 2026-12-25 | Weightage & Comparison | NEET | Top 10 NEET Biology chapters that alone give 180+ marks | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Bx6YnW2aMg0) | — | `partial_ok` |
