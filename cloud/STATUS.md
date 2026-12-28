@@ -1,14 +1,16 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-27 18:15 UTC`
+**Last Updated:** `2026-12-28 12:09 UTC`
 
-### Today's Progress: `1 / 5` (`20%`) `██░░░░░░░░`
-- **Published Live Today:** 1
-- **Neon Queue:** `62` pending · `59` done · `27` failed
+### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
+- **Published Live Today:** 0
+- **Neon Queue:** `61` pending · `59` done · `28` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 86 | 2026-12-28 | Concept | NEET | The NEET Biology Morphological Root Modification Trap | 51.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
+| 85 | 2026-12-27 | Weightage & Comparison | NEET | Ecology and Environment: 4 easy chapters worth 40+ mark | — | — | — | — | `running` |
 | 84 | 2026-12-27 | Weightage & Comparison | JEE | Mechanics weightage truth: why 35% of JEE Physics start | 33.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 83 | 2026-12-27 | Weightage & Comparison | Both | CBSE Boards vs JEE/NEET 2027: overlapping chapters you  | 46.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 82 | 2026-12-27 | Weightage & Comparison | NEET | 600+ vs 650+ in NEET: the exact subject-wise score matr | 38.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -22,5 +24,3 @@
 | 74 | 2026-12-25 | Motivation | NEET | The Class 11 NEET Biology NCERT Line-by-Line Trap: Why  | 36.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/UUSoI9aNYeA) | — | `partial_ok` |
 | 73 | 2026-12-25 | Concept | Both | The Class 11 Chemistry Equilibrium Concentration Ratio  | 36.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/EUB4gUKO0l0) | — | `partial_ok` |
 | 72 | 2026-12-25 | Weightage & Comparison | NEET | Top 10 NEET Biology chapters that alone give 180+ marks | 37.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/Bx6YnW2aMg0) | — | `partial_ok` |
-| 71 | 2026-12-25 | Concept | JEE | The JEE Mathematics Function Differentiability Trap at  | 50.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/DOBe359YHA8) | — | `partial_ok` |
-| 70 | 2026-12-24 | Concept | JEE | The JEE Physics Current Electricity Bulb Brightness Tra | 43.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/A-hNJs8ZCJ4) | — | `partial_ok` |
