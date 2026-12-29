@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-28 22:56 UTC`
+**Last Updated:** `2026-12-29 00:19 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `31` failed
+- **Neon Queue:** `61` pending · `59` done · `32` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 90 | 2026-12-29 | Concept | JEE | The Class 11 Chemistry Chemical Bonding Molecular Orbit | 49.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 89 | 2026-12-28 | Concept | NEET | The NEET Biology Biomolecules Enzyme Inhibition Trap: W | 58.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 88 | 2026-12-28 | Concept | JEE | The Class 11 Physics Projectile Motion Velocity Vector  | 39.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 87 | 2026-12-28 | Concept | JEE | The JEE Physics Centre of Mass Velocity Trap: Why 85 Pe | 43.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 78 | 2026-12-26 | Concept | JEE | The JEE Physics Wave Optics Interference Fringe Shift T | 47.6s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/_2vLHk8edek) | — | `partial_ok` |
 | 77 | 2026-12-26 | Weightage & Comparison | JEE | Maths in JEE Main: why Coordinate Geometry + Vectors be | 36.3s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/hwe0QI-lwh8) | — | `partial_ok` |
 | 76 | 2026-12-26 | Concept | JEE | The JEE Physics Optics Lens Formula Sign Convention Tra | 52.0s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/GMt3vtjmOEs) | — | `partial_ok` |
-| 75 | 2026-12-25 | Concept | NEET | The NEET Biology Plant Physiology Photosynthesis C3 vs  | 44.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/2mKgmt0_WJk) | — | `partial_ok` |
