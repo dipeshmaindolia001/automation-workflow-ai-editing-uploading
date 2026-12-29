@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-29 17:29 UTC`
+**Last Updated:** `2026-12-29 20:26 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `35` failed
+- **Neon Queue:** `61` pending · `59` done · `36` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 94 | 2026-12-29 | Concept | JEE | The Class 11 JEE Maths Logarithm Domain Trap: Why 85% S | 45.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 93 | 2026-12-29 | Concept | Both | The Class 11 Chemistry Thermodynamics Sign Convention T | 50.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 92 | 2026-12-29 | Concept | NEET | The Class 11 Physics Newton's Laws Connected Bodies Mas | 44.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 91 | 2026-12-29 | Concept | NEET | The NEET Biology Human Reproduction Menstrual Cycle Hor | 44.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 82 | 2026-12-27 | Weightage & Comparison | NEET | 600+ vs 650+ in NEET: the exact subject-wise score matr | 38.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 81 | 2026-12-27 | Concept | NEET | The NEET Biology Animal Kingdom Phylum Chordata Trap | 39.4s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/gmFtvsts5A0) | — | `partial_ok` |
 | 80 | 2026-12-26 | Concept | NEET | The NEET Biology Anatomy of Flowering Plants Vascular B | 43.7s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/XkVXP7QaLpE) | — | `partial_ok` |
-| 79 | 2026-12-26 | Motivation | JEE | The Class 11 Backlog Panic: Why Trying to Finish Everyt | 43.9s | gemini-3.8-flash-tts (Kore) | [Watch](https://youtube.com/shorts/2orFeimarOs) | — | `partial_ok` |
