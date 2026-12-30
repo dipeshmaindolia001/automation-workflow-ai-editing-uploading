@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-30 19:55 UTC`
+**Last Updated:** `2026-12-30 21:02 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `41` failed
+- **Neon Queue:** `61` pending · `59` done · `42` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 100 | 2026-12-30 | Concept | JEE | The Class 12 JEE Physics Alternating Current Impedance  | 43.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 99 | 2026-12-30 | Concept | JEE | The Class 11 JEE Physics Buoyancy Ice-Nail Trap: Why 90 | 42.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 98 | 2026-12-30 | Concept | NEET | The NEET Biology Genetics Dihybrid Cross Recombination  | 50.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 97 | 2026-12-30 | Concept | Both | The Class 12 Physics Moving Charges Time Period Trap: W | 46.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 88 | 2026-12-28 | Concept | JEE | The Class 11 Physics Projectile Motion Velocity Vector  | 39.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 87 | 2026-12-28 | Concept | JEE | The JEE Physics Centre of Mass Velocity Trap: Why 85 Pe | 43.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 86 | 2026-12-28 | Concept | NEET | The NEET Biology Morphological Root Modification Trap | 51.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 85 | 2026-12-27 | Weightage & Comparison | NEET | Ecology and Environment: 4 easy chapters worth 40+ mark | — | — | — | — | `running` |
