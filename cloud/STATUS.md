@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2027-01-01 20:21 UTC`
+**Last Updated:** `2027-01-01 21:35 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `51` failed
+- **Neon Queue:** `61` pending · `59` done · `52` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 110 | 2027-01-01 | Concept | Both | The Class 11 Chemistry Redox Reaction Oxidation Number  | 47.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 109 | 2027-01-01 | Concept | JEE | The Class 11 JEE Physics Circular Motion Banking of Roa | 47.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 108 | 2027-01-01 | Concept | JEE | The Class 11 JEE Physics Work Energy Theorem Conservati | 65.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 107 | 2027-01-01 | Concept | Both | The Class 12 Physics Electromagnetic Induction Magnetic | 54.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 98 | 2026-12-30 | Concept | NEET | The NEET Biology Genetics Dihybrid Cross Recombination  | 50.1s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 97 | 2026-12-30 | Concept | Both | The Class 12 Physics Moving Charges Time Period Trap: W | 46.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 96 | 2026-12-30 | Concept | Both | The Chemistry Rate Law vs Stoichiometry Trap | 47.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 95 | 2026-12-29 | Concept | NEET | The NEET Biology Plant Kingdom Algae Pigment Trap: Why  | 48.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
