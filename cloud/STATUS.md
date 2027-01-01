@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2026-12-31 21:14 UTC`
+**Last Updated:** `2027-01-01 11:41 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `47` failed
+- **Neon Queue:** `61` pending · `59` done · `48` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 106 | 2027-01-01 | Concept | JEE | The Class 11 JEE Physics Kinematics Graph Slope Trap: W | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 105 | 2026-12-31 | Concept | JEE | The Class 12 JEE Mathematics Inverse Trigonometry Princ | 48.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 104 | 2026-12-31 | Concept | JEE | The Class 11 Physics Relative Motion River Boat Crossin | 48.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 103 | 2026-12-31 | Concept | Both | The Class 11 Chemistry Periodic Table Ionization Energy | 58.7s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 94 | 2026-12-29 | Concept | JEE | The Class 11 JEE Maths Logarithm Domain Trap: Why 85% S | 45.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 93 | 2026-12-29 | Concept | Both | The Class 11 Chemistry Thermodynamics Sign Convention T | 50.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 92 | 2026-12-29 | Concept | NEET | The Class 11 Physics Newton's Laws Connected Bodies Mas | 44.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 91 | 2026-12-29 | Concept | NEET | The NEET Biology Human Reproduction Menstrual Cycle Hor | 44.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
