@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2027-01-01 11:41 UTC`
+**Last Updated:** `2027-01-01 15:20 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `48` failed
+- **Neon Queue:** `61` pending · `59` done · `49` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 107 | 2027-01-01 | Concept | Both | The Class 12 Physics Electromagnetic Induction Magnetic | 54.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 106 | 2027-01-01 | Concept | JEE | The Class 11 JEE Physics Kinematics Graph Slope Trap: W | 41.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 105 | 2026-12-31 | Concept | JEE | The Class 12 JEE Mathematics Inverse Trigonometry Princ | 48.2s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 104 | 2026-12-31 | Concept | JEE | The Class 11 Physics Relative Motion River Boat Crossin | 48.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 95 | 2026-12-29 | Concept | NEET | The NEET Biology Plant Kingdom Algae Pigment Trap: Why  | 48.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 94 | 2026-12-29 | Concept | JEE | The Class 11 JEE Maths Logarithm Domain Trap: Why 85% S | 45.3s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 93 | 2026-12-29 | Concept | Both | The Class 11 Chemistry Thermodynamics Sign Convention T | 50.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 92 | 2026-12-29 | Concept | NEET | The Class 11 Physics Newton's Laws Connected Bodies Mas | 44.8s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
