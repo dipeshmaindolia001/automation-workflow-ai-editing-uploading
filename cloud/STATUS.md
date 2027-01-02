@@ -1,14 +1,15 @@
 # Mentskool Cloud Automation — Live Status
 
-**Last Updated:** `2027-01-02 18:43 UTC`
+**Last Updated:** `2027-01-02 19:50 UTC`
 
 ### Today's Progress: `0 / 5` (`0%`) `░░░░░░░░░░`
 - **Published Live Today:** 0
-- **Neon Queue:** `61` pending · `59` done · `56` failed
+- **Neon Queue:** `61` pending · `59` done · `57` failed
 
 ### Recent Cloud Runs
 | # | Date | Pillar | Exam | Topic | Duration | TTS | YouTube | IG | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| 115 | 2027-01-02 | Concept | NEET | The NEET Biology Plant Physiology Respiration Electron  | 44.7s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 114 | 2027-01-02 | Concept | NEET | The Class 12 NEET Biology Molecular Basis of Inheritanc | 41.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 113 | 2027-01-02 | Concept | JEE | The Class 12 JEE Mathematics Complex Numbers Argument T | 57.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 112 | 2027-01-02 | Concept | NEET | The Class 11 NEET Biology Cell Division Meiosis Bivalen | 39.0s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
@@ -23,4 +24,3 @@
 | 103 | 2026-12-31 | Concept | Both | The Class 11 Chemistry Periodic Table Ionization Energy | 58.7s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 102 | 2026-12-31 | Concept | JEE | The Class 12 JEE Mathematics Definite Integration Prope | 44.4s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
 | 101 | 2026-12-31 | Concept | JEE | The Class 11 JEE Physics Gravitational Potential Energy | 45.9s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
-| 100 | 2026-12-30 | Concept | JEE | The Class 12 JEE Physics Alternating Current Impedance  | 43.5s | gemini-3.8-flash-tts (Kore) | — | — | `failed` |
